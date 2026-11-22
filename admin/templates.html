@@ -1757,6 +1757,57 @@
     let isEditingNew = false;
     let isUnsaved = false;
     let broadcastDebounceTimer = null;
+    let initialTemplateSavedUrls = new Set();
+    const sessionAdminUploadedUrls = new Set();
+
+    function collectTemplateStorageUrls(obj) {
+      const urls = new Set();
+      function walk(val) {
+        if (!val) return;
+        if (typeof val === 'string') {
+          const clean = val.trim();
+          if (clean && typeof window.extractStoragePathFromUrl === 'function' && window.extractStoragePathFromUrl(clean)) {
+            urls.add(clean);
+          }
+          return;
+        }
+        if (Array.isArray(val)) {
+          val.forEach(walk);
+          return;
+        }
+        if (typeof val === 'object') {
+          Object.values(val).forEach(walk);
+        }
+      }
+      if (obj) {
+        walk(obj.preview_url);
+        walk(obj.config_json);
+      }
+      return urls;
+    }
+
+    function isUrlReferencedByOtherTemplates(url, excludeTemplateId) {
+      if (!url || !Array.isArray(templates)) return false;
+      for (const tpl of templates) {
+        if (excludeTemplateId !== null && excludeTemplateId !== undefined && tpl.id === excludeTemplateId) continue;
+        if (collectTemplateStorageUrls(tpl).has(url)) return true;
+      }
+      return false;
+    }
+
+    async function cleanupOrphanAdminUrlImmediate(oldUrl) {
+      if (!oldUrl || typeof oldUrl !== 'string') return;
+      const cleanOld = oldUrl.trim();
+      if (!cleanOld) return;
+      // Hanya hapus langsung jika file tersebut baru diunggah di sesi ini (belum ada di DB)
+      if (!sessionAdminUploadedUrls.has(cleanOld) || initialTemplateSavedUrls.has(cleanOld)) return;
+      if (collectTemplateStorageUrls(templateState).has(cleanOld)) return;
+      if (isUrlReferencedByOtherTemplates(cleanOld, templateState.id)) return;
+      sessionAdminUploadedUrls.delete(cleanOld);
+      if (typeof window.deleteStorageFileSafe === 'function') {
+        await window.deleteStorageFileSafe(cleanOld, { scope: 'admin' });
+      }
+    }
 
     // Struktur Data Default Template State
     let templateState = {
@@ -2102,6 +2153,8 @@
         const client = window.supabaseClient;
         if (!client) throw new Error('Supabase client tidak siap');
 
+        const deletedUrls = collectTemplateStorageUrls(t);
+
         const { error } = await client
           .from('templates')
           .delete()
@@ -2110,6 +2163,11 @@
         if (error) throw error;
 
         templates = templates.filter(x => x.id !== id);
+        for (const url of deletedUrls) {
+          if (!isUrlReferencedByOtherTemplates(url, id) && typeof window.deleteStorageFileSafe === 'function') {
+            await window.deleteStorageFileSafe(url, { scope: 'admin' });
+          }
+        }
         renderMetrics();
         renderTemplatesGrid();
         showToast(`Template "${t.name}" berhasil dihapus.`, 'info');
@@ -2243,6 +2301,8 @@
         }
       };
 
+      initialTemplateSavedUrls = new Set();
+      sessionAdminUploadedUrls.clear();
       populateStudioForm();
       showStudioView();
     }
@@ -2346,6 +2406,8 @@
         }
       };
 
+      initialTemplateSavedUrls = collectTemplateStorageUrls(t);
+      sessionAdminUploadedUrls.clear();
       populateStudioForm();
       showStudioView();
     }
@@ -2379,12 +2441,21 @@
       lucide.createIcons();
     }
 
-    function closeStudioView() {
+    async function closeStudioView() {
       if (isUnsaved) {
         if (!confirm('Anda memiliki perubahan desain yang belum disimpan. Yakin ingin kembali ke katalog?')) {
           return;
         }
+        // Bersihkan file temp sesi ini yang batal disimpan agar tidak menjadi orphan
+        for (const url of Array.from(sessionAdminUploadedUrls)) {
+          if (!initialTemplateSavedUrls.has(url) && !isUrlReferencedByOtherTemplates(url, templateState.id)) {
+            if (typeof window.deleteStorageFileSafe === 'function') {
+              await window.deleteStorageFileSafe(url, { scope: 'admin' });
+            }
+          }
+        }
       }
+      sessionAdminUploadedUrls.clear();
       stopMasterTestAudio();
       const catEl = document.getElementById('view-catalog');
       const studioEl = document.getElementById('view-studio');
@@ -2775,9 +2846,11 @@
 
       try {
         const slug = templateState.slug || 'theme';
+        const oldAudioUrl = templateState.config_json?.default_audio_url || null;
         const res = await uploadTemplateAssetDirect(file, slug, 'audio');
         if (!templateState.config_json) templateState.config_json = {};
         templateState.config_json.default_audio_url = res.url;
+        cleanupOrphanAdminUrlImmediate(oldAudioUrl);
         document.getElementById('tpl-default-audio-url').value = res.url;
         document.getElementById('tpl-default-audio-select').value = 'custom';
         document.getElementById('master-custom-audio-box').classList.remove('hidden');
@@ -2910,7 +2983,9 @@
           onComplete: (res) => {
             if (!res || !res.url) return;
             if (!templateState.config_json) templateState.config_json = {};
+            const oldUrl = templateState.config_json.default_cover_photo || null;
             templateState.config_json.default_cover_photo = res.url;
+            cleanupOrphanAdminUrlImmediate(oldUrl);
             setMasterCoverPhotoPreview(res.url);
             markAsUnsaved();
             scheduleBroadcast();
@@ -2921,7 +2996,9 @@
         // Fallback langsung
         uploadTemplateAssetDirect(file, templateState.slug || 'theme', 'sample_cover').then(res => {
           if (!templateState.config_json) templateState.config_json = {};
+          const oldUrl = templateState.config_json.default_cover_photo || null;
           templateState.config_json.default_cover_photo = res.url;
+          cleanupOrphanAdminUrlImmediate(oldUrl);
           setMasterCoverPhotoPreview(res.url);
           markAsUnsaved();
           scheduleBroadcast();
@@ -2935,7 +3012,9 @@
 
     function removeMasterCoverPhoto() {
       if (!templateState.config_json) templateState.config_json = {};
+      const oldUrl = templateState.config_json.default_cover_photo || null;
       templateState.config_json.default_cover_photo = null;
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       setMasterCoverPhotoPreview(null);
       const input = document.getElementById('master-cover-photo-file');
       if (input) input.value = '';
@@ -3016,8 +3095,10 @@
       try {
         showToast('Mengompresi & mengunggah thumbnail...', 'info');
         const slug = templateState.slug || 'template';
+        const oldUrl = templateState.preview_url || null;
         const res = await uploadTemplateAssetDirect(file, slug, 'thumb');
         templateState.preview_url = res.url;
+        cleanupOrphanAdminUrlImmediate(oldUrl);
         setThumbnailPreview(res.url);
         markAsUnsaved();
         showToast('Thumbnail tema berhasil diunggah!', 'success');
@@ -3034,7 +3115,9 @@
     }
 
     function removeTemplateThumbnail() {
+      const oldUrl = templateState.preview_url || null;
       templateState.preview_url = null;
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       setThumbnailPreview(null);
       markAsUnsaved();
       showToast('Thumbnail dihapus.', 'info');
@@ -3116,13 +3199,18 @@
         } else {
           const { data: pubData } = client.storage.from('wedding-media').getPublicUrl(storageFileName);
           videoUrl = pubData?.publicUrl || '';
+          if (videoUrl) sessionAdminUploadedUrls.add(videoUrl);
         }
 
         if (!templateState.config_json) templateState.config_json = {};
+        const oldVideoUrl = templateState.config_json.bg_video_url || null;
+        const oldImageUrl = templateState.config_json.bg_image_url || null;
         templateState.config_json.bg_video_url = videoUrl;
         templateState.config_json.bg_image_url = null;
         templateState.config_json.bg_gif_url = null;
         templateState.config_json.bg_type = 'video';
+        cleanupOrphanAdminUrlImmediate(oldVideoUrl);
+        cleanupOrphanAdminUrlImmediate(oldImageUrl);
         setAssetPreview('bg_image_url', null);
 
         const urlInput = document.getElementById('asset-url-bg_video');
@@ -3376,6 +3464,8 @@
       try {
         showToast(mediaType === 'video' ? 'Mengunggah video latar cover...' : 'Mengunggah gambar latar cover...', 'info');
         const slug = templateState.slug || 'theme';
+        const oldVideo = templateState.config_json?.cover_default_bg_video_url || null;
+        const oldImg = templateState.config_json?.cover_default_bg_image_url || null;
         const res = await uploadTemplateAssetDirect(file, slug, mediaType === 'video' ? 'cover_default_video' : 'cover_default_bg');
         if (!templateState.config_json) templateState.config_json = {};
         if (mediaType === 'video') {
@@ -3385,6 +3475,8 @@
           templateState.config_json.cover_default_bg_image_url = res.url;
           templateState.config_json.cover_default_bg_video_url = null;
         }
+        cleanupOrphanAdminUrlImmediate(oldVideo);
+        cleanupOrphanAdminUrlImmediate(oldImg);
         const urlInput = document.getElementById('input-cover-default-bg-url');
         if (urlInput) urlInput.value = res.url;
         const delBtn = document.getElementById('btn-del-cover-default-bg');
@@ -3421,8 +3513,12 @@
 
     function removeMasterCoverDefaultBg() {
       if (!templateState.config_json) templateState.config_json = {};
+      const oldVideo = templateState.config_json.cover_default_bg_video_url || null;
+      const oldImg = templateState.config_json.cover_default_bg_image_url || null;
       templateState.config_json.cover_default_bg_image_url = null;
       templateState.config_json.cover_default_bg_video_url = null;
+      cleanupOrphanAdminUrlImmediate(oldVideo);
+      cleanupOrphanAdminUrlImmediate(oldImg);
       const urlInput = document.getElementById('input-cover-default-bg-url');
       if (urlInput) urlInput.value = '';
       const delBtn = document.getElementById('btn-del-cover-default-bg');
@@ -3452,22 +3548,17 @@
         targetType: 'logo',
         aspectRatio: '1:1',
         shapeGuide: currentShape === 'circle' ? 'circle' : 'rect',
-        onComplete: async (croppedFile) => {
-          try {
-            showToast('Mengunggah logo monogram hasil crop...', 'info');
-            const slug = templateState.slug || 'theme';
-            const res = await uploadTemplateAssetDirect(croppedFile, slug, 'cover_header_png');
-            if (!templateState.config_json) templateState.config_json = {};
-            if (!templateState.config_json.ornaments) templateState.config_json.ornaments = {};
-            templateState.config_json.ornaments.cover_header_png = res.url;
-            setAssetPreview('cover_header_png', res.url);
-            markAsUnsaved();
-            scheduleBroadcast();
-            showToast('Logo monogram berhasil dipotong & disimpan!', 'success');
-          } catch (err) {
-            console.error('Upload logo crop error:', err);
-            showToast('Gagal mengunggah logo monogram.', 'error');
-          }
+        onComplete: (res) => {
+          if (!res || !res.url) return;
+          if (!templateState.config_json) templateState.config_json = {};
+          if (!templateState.config_json.ornaments) templateState.config_json.ornaments = {};
+          const oldUrl = templateState.config_json.ornaments.cover_header_png || null;
+          templateState.config_json.ornaments.cover_header_png = res.url;
+          cleanupOrphanAdminUrlImmediate(oldUrl);
+          setAssetPreview('cover_header_png', res.url);
+          markAsUnsaved();
+          scheduleBroadcast();
+          showToast('Logo monogram berhasil dipotong & disimpan!', 'success');
         }
       });
       e.target.value = '';
@@ -3478,26 +3569,22 @@
       if (!currentUrl || typeof window.openImageCropper !== 'function') return;
       const currentShape = templateState.config_json?.cover_logo_shape || 'original';
       openImageCropper({
+        source: currentUrl,
         file: currentUrl,
         targetType: 'logo',
         aspectRatio: '1:1',
         shapeGuide: currentShape === 'circle' ? 'circle' : 'rect',
-        onComplete: async (croppedFile) => {
-          try {
-            showToast('Menyimpan potongan baru logo monogram...', 'info');
-            const slug = templateState.slug || 'theme';
-            const res = await uploadTemplateAssetDirect(croppedFile, slug, 'cover_header_png');
-            if (!templateState.config_json) templateState.config_json = {};
-            if (!templateState.config_json.ornaments) templateState.config_json.ornaments = {};
-            templateState.config_json.ornaments.cover_header_png = res.url;
-            setAssetPreview('cover_header_png', res.url);
-            markAsUnsaved();
-            scheduleBroadcast();
-            showToast('Logo monogram berhasil diperbarui!', 'success');
-          } catch (err) {
-            console.error('Re-crop logo error:', err);
-            showToast('Gagal memproses ulang logo monogram.', 'error');
-          }
+        onComplete: (res) => {
+          if (!res || !res.url) return;
+          if (!templateState.config_json) templateState.config_json = {};
+          if (!templateState.config_json.ornaments) templateState.config_json.ornaments = {};
+          const oldUrl = templateState.config_json.ornaments.cover_header_png || null;
+          templateState.config_json.ornaments.cover_header_png = res.url;
+          cleanupOrphanAdminUrlImmediate(oldUrl);
+          setAssetPreview('cover_header_png', res.url);
+          markAsUnsaved();
+          scheduleBroadcast();
+          showToast('Logo monogram berhasil diperbarui!', 'success');
         }
       });
     }
@@ -3652,9 +3739,13 @@
       try {
         showToast(`Mengunggah ilustrasi ${key}...`, 'info');
         const slug = templateState.slug || 'template';
+        const oldUrl = key === 'bg_image_url'
+          ? (templateState.config_json?.bg_image_url || null)
+          : (templateState.config_json?.ornaments?.[key] || null);
         const res = await uploadTemplateAssetDirect(file, slug, key);
         
         applyAssetUrlToState(key, res.url);
+        cleanupOrphanAdminUrlImmediate(oldUrl);
         setAssetPreview(key, res.url);
         markAsUnsaved();
         scheduleBroadcast();
@@ -3667,14 +3758,22 @@
 
     function handleAssetUrlInput(key, val) {
       const cleanVal = val.trim() || null;
+      const oldUrl = key === 'bg_image_url'
+        ? (templateState.config_json?.bg_image_url || null)
+        : (templateState.config_json?.ornaments?.[key] || null);
       applyAssetUrlToState(key, cleanVal);
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       setAssetPreview(key, cleanVal);
       markAsUnsaved();
       scheduleBroadcast();
     }
 
     function removeAssetUrl(key) {
+      const oldUrl = key === 'bg_image_url'
+        ? (templateState.config_json?.bg_image_url || null)
+        : (templateState.config_json?.ornaments?.[key] || null);
       applyAssetUrlToState(key, null);
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       setAssetPreview(key, null);
       markAsUnsaved();
       scheduleBroadcast();
@@ -3702,7 +3801,18 @@
       templateState.config_json.ornaments[key] = url;
     }
 
-    // Bridge untuk modul Cropper (openImageCropper) agar foto crop Admin terunggah ke Supabase Storage
+    // Bridge untuk modul Cropper (openImageCropper) agar foto crop Admin terunggah ke folder template Supabase Storage
+    window.uploadCroppedBlob = async function(blob, folder = 'sample') {
+      const slug = templateState.slug || 'theme';
+      const file = new File([blob], `${folder}_${Date.now()}.webp`, { type: 'image/webp' });
+      const res = await uploadTemplateAssetDirect(file, slug, folder);
+      return {
+        url: res.url,
+        publicUrl: res.url,
+        infoText: `WebP Cropped: ${Math.round((blob.size || 0) / 1024)}KB`
+      };
+    };
+
     window.uploadWeddingImage = async function(file, folder = 'sample', maxWidth = 1000, quality = 0.82) {
       let fileToUpload = file;
       let infoText = '';
@@ -3842,7 +3952,9 @@
       const field = role === 'groom' ? 'groom_photo' : 'bride_photo';
 
       const applyUrl = (url) => {
+        const oldUrl = ph[field] || null;
         ph[field] = url;
+        cleanupOrphanAdminUrlImmediate(oldUrl);
         const img = document.getElementById(`preview-ph-${role}-photo`);
         if (img) img.src = url;
         const del = document.getElementById(`btn-del-ph-${role}-photo`);
@@ -3870,7 +3982,9 @@
       const ph = ensurePlaceholderData();
       const def = getDefaultPlaceholderData();
       const field = role === 'groom' ? 'groom_photo' : 'bride_photo';
+      const oldUrl = ph[field] || null;
       ph[field] = def[field];
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       const img = document.getElementById(`preview-ph-${role}-photo`);
       if (img) img.src = def[field];
       const del = document.getElementById(`btn-del-ph-${role}-photo`);
@@ -3926,7 +4040,9 @@
 
     function removePlaceholderStory(idx) {
       const ph = ensurePlaceholderData();
+      const oldUrl = ph.love_story_json?.[idx]?.photo_url || null;
       ph.love_story_json.splice(idx, 1);
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       renderPlaceholderStories();
       markAsUnsaved();
       scheduleBroadcast();
@@ -3935,8 +4051,11 @@
     async function handlePlaceholderStoryPhotoUpload(e, idx) {
       const file = e.target.files?.[0];
       if (!file) return;
+      const ph = ensurePlaceholderData();
+      const oldUrl = ph.love_story_json?.[idx]?.photo_url || null;
       const res = await uploadTemplateAssetDirect(file, templateState.slug || 'theme', 'sample_story');
       updatePlaceholderStory(idx, 'photo_url', res.url);
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       renderPlaceholderStories();
       e.target.value = '';
     }
@@ -3981,7 +4100,9 @@
 
     function removePlaceholderGalleryPhoto(idx) {
       const ph = ensurePlaceholderData();
+      const oldUrl = ph.gallery_json?.[idx] || null;
       ph.gallery_json.splice(idx, 1);
+      cleanupOrphanAdminUrlImmediate(oldUrl);
       renderPlaceholderGallery();
       markAsUnsaved();
       scheduleBroadcast();
@@ -4105,9 +4226,12 @@
         .from('wedding-media')
         .getPublicUrl(fileName);
 
+      const finalUrl = publicUrlData?.publicUrl || '';
+      if (finalUrl) sessionAdminUploadedUrls.add(finalUrl);
+
       return {
         success: true,
-        url: publicUrlData?.publicUrl || ''
+        url: finalUrl
       };
     }
 
@@ -4315,6 +4439,19 @@
           isEditingNew = false;
           showToast(`Template baru "${name}" (#${data.id}) berhasil dibuat & disimpan!`, 'success');
         }
+
+        // Hapus file orphan di Storage yang sudah diganti/dihapus setelah DB sukses tersimpan
+        const afterSaveUrls = collectTemplateStorageUrls(currentTemplate || payload);
+        const candidates = new Set([...initialTemplateSavedUrls, ...sessionAdminUploadedUrls]);
+        for (const oldUrl of candidates) {
+          if (!afterSaveUrls.has(oldUrl) && !isUrlReferencedByOtherTemplates(oldUrl, templateState.id)) {
+            if (typeof window.deleteStorageFileSafe === 'function') {
+              await window.deleteStorageFileSafe(oldUrl, { scope: 'admin' });
+            }
+          }
+        }
+        initialTemplateSavedUrls = afterSaveUrls;
+        sessionAdminUploadedUrls.clear();
 
         isUnsaved = false;
         updateUnsavedIndicator();

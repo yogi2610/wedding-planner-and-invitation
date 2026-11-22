@@ -665,44 +665,59 @@
       // Upload langsung WebP blob ke Supabase Storage bucket 'wedding-media'
       let finalUrl = null;
       let infoText = 'WebP Cropped (Tersimpan)';
-      const client = window.supabaseClient;
 
-      let userId = 'guest';
-      try {
-        if (typeof window.getCurrentUser === 'function') {
-          const u = window.getCurrentUser();
-          if (u?.id) userId = u.id;
-        }
-      } catch (e) {}
-
-      const cleanTarget = (state.targetType || 'crop').replace(/[^a-z0-9_-]/gi, '');
-      const timestamp = Date.now();
-      const randomSuffix = Math.floor(100 + Math.random() * 900);
-      const filePath = `users/${userId}/${cleanTarget}_${timestamp}_${randomSuffix}.webp`;
-
-      if (blob && client && client.storage) {
+      if (blob && typeof window.uploadCroppedBlob === 'function') {
         try {
-          const { data, error } = await client.storage
-            .from('wedding-media')
-            .upload(filePath, blob, {
-              contentType: 'image/webp',
-              upsert: true
-            });
-
-          if (!error) {
-            const { data: publicData } = client.storage
-              .from('wedding-media')
-              .getPublicUrl(filePath);
-
-            if (publicData?.publicUrl) {
-              finalUrl = publicData.publicUrl;
-              infoText = `WebP Cropped: ${Math.round(blob.size / 1024)}KB`;
-            }
-          } else {
-            console.warn('Supabase storage upload error in cropper:', error);
+          const customRes = await window.uploadCroppedBlob(blob, state.targetType);
+          if (customRes?.url) {
+            finalUrl = customRes.url;
+            infoText = customRes.infoText || `WebP Cropped: ${Math.round(blob.size / 1024)}KB`;
           }
-        } catch (uploadErr) {
-          console.warn('Cropper storage upload failed, using DataURL fallback:', uploadErr);
+        } catch (customErr) {
+          console.warn('Custom crop uploader failed:', customErr);
+        }
+      }
+
+      if (!finalUrl) {
+        const client = window.supabaseClient;
+
+        let userId = 'guest';
+        try {
+          if (typeof window.getCurrentUser === 'function') {
+            const u = window.getCurrentUser();
+            if (u?.id) userId = u.id;
+          }
+        } catch (e) {}
+
+        const cleanTarget = (state.targetType || 'crop').replace(/[^a-z0-9_-]/gi, '');
+        const timestamp = Date.now();
+        const randomSuffix = Math.floor(100 + Math.random() * 900);
+        const filePath = `users/${userId}/${cleanTarget}_${timestamp}_${randomSuffix}.webp`;
+
+        if (blob && client && client.storage) {
+          try {
+            const { data, error } = await client.storage
+              .from('wedding-media')
+              .upload(filePath, blob, {
+                contentType: 'image/webp',
+                upsert: true
+              });
+
+            if (!error) {
+              const { data: publicData } = client.storage
+                .from('wedding-media')
+                .getPublicUrl(filePath);
+
+              if (publicData?.publicUrl) {
+                finalUrl = publicData.publicUrl;
+                infoText = `WebP Cropped: ${Math.round(blob.size / 1024)}KB`;
+              }
+            } else {
+              console.warn('Supabase storage upload error in cropper:', error);
+            }
+          } catch (uploadErr) {
+            console.warn('Cropper storage upload failed, using DataURL fallback:', uploadErr);
+          }
         }
       }
 

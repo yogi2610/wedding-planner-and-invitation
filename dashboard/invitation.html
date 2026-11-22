@@ -1984,6 +1984,74 @@
     let livePreviewWindow = null;
     let hasUnsavedChanges = false;
     let currentTestAudio = null;
+    const sessionUserUploadedUrls = new Set();
+    const pendingUserDeleteUrls = new Set();
+
+    function collectActiveUserStorageUrls() {
+      const urls = new Set();
+      const addIfStr = (v) => {
+        if (typeof v === 'string' && v.trim()) urls.add(v.trim());
+      };
+      if (currentWedding) {
+        addIfStr(currentWedding.cover_photo);
+        addIfStr(currentWedding.groom_photo);
+        addIfStr(currentWedding.bride_photo);
+        addIfStr(currentWedding.audio_url);
+      }
+      addIfStr(document.getElementById('audio-url')?.value);
+      if (customTheme) {
+        addIfStr(customTheme.cover_photo);
+        addIfStr(customTheme.cover_logo_url);
+        addIfStr(customTheme.custom_ornament_url);
+        if (Array.isArray(customTheme.cover_collage_photos)) {
+          customTheme.cover_collage_photos.forEach(addIfStr);
+        }
+        if (customTheme.ornaments && typeof customTheme.ornaments === 'object') {
+          Object.values(customTheme.ornaments).forEach(addIfStr);
+        }
+      }
+      if (Array.isArray(galleryPhotos)) galleryPhotos.forEach(addIfStr);
+      if (Array.isArray(loveStories)) {
+        loveStories.forEach(item => addIfStr(item?.photo_url));
+      }
+      return urls;
+    }
+
+    async function safeDeleteOldUserFile(oldUrl, options = {}) {
+      if (!oldUrl || typeof oldUrl !== 'string') return;
+      const cleanOld = oldUrl.trim();
+      if (!cleanOld || cleanOld === (options.newUrl || '').trim()) return;
+      if (collectActiveUserStorageUrls().has(cleanOld)) return;
+
+      const isSessionTemp = sessionUserUploadedUrls.has(cleanOld);
+      if (options.immediate || isSessionTemp) {
+        sessionUserUploadedUrls.delete(cleanOld);
+        pendingUserDeleteUrls.delete(cleanOld);
+        if (typeof window.deleteStorageFileSafe === 'function') {
+          await window.deleteStorageFileSafe(cleanOld, {
+            scope: 'user',
+            userId: currentUser?.id
+          });
+        }
+      } else {
+        pendingUserDeleteUrls.add(cleanOld);
+      }
+    }
+
+    async function flushPendingUserDeletes() {
+      if (!pendingUserDeleteUrls.size) return;
+      const active = collectActiveUserStorageUrls();
+      const list = Array.from(pendingUserDeleteUrls);
+      pendingUserDeleteUrls.clear();
+      for (const oldUrl of list) {
+        if (!active.has(oldUrl) && typeof window.deleteStorageFileSafe === 'function') {
+          await window.deleteStorageFileSafe(oldUrl, {
+            scope: 'user',
+            userId: currentUser?.id
+          });
+        }
+      }
+    }
 
     // ==========================================
     // INITIALIZATION
@@ -2853,6 +2921,7 @@
           });
         if (error) throw error;
         const { data: pubData } = client.storage.from('wedding-media').getPublicUrl(filePath);
+        if (pubData?.publicUrl) sessionUserUploadedUrls.add(pubData.publicUrl);
         return pubData.publicUrl;
       } catch (err) {
         console.warn('Storage upload asset fallback to DataURL:', err);
@@ -2930,6 +2999,7 @@
       if (!file) return;
       try {
         showToast('Mengunggah ornamen PNG...', 'info');
+        const oldUrl = customTheme.ornaments?.[key] || null;
         const url = await uploadRawUserAsset(file, key);
         if (!customTheme.ornaments) customTheme.ornaments = {};
         customTheme.ornaments[key] = url;
@@ -2939,6 +3009,7 @@
         setUserCornerAssetPreview(key, url);
         setUserCornerMode(customTheme.ornaments.mode, true);
         await persistCustomThemeImmediate();
+        await safeDeleteOldUserFile(oldUrl, { newUrl: url, immediate: true });
         showToast('✓ Ornamen sudut tersimpan & diterapkan!', 'success');
       } catch (err) {
         showToast('Gagal mengunggah ornamen: ' + err.message, 'error');
@@ -2957,10 +3028,12 @@
 
     async function removeUserCornerAsset(key) {
       if (!customTheme.ornaments) customTheme.ornaments = {};
+      const oldUrl = customTheme.ornaments[key] || null;
       customTheme.ornaments[key] = null;
       setUserCornerAssetPreview(key, null);
       broadcastToIframe();
       await persistCustomThemeImmediate();
+      await safeDeleteOldUserFile(oldUrl, { immediate: true });
       showToast('Ornamen sudut dihapus.', 'info');
     }
 
@@ -3013,6 +3086,7 @@
       if (!file) return;
 
       const saveLogoUrl = async (url) => {
+        const oldUrl = customTheme.cover_logo_url || null;
         customTheme.cover_logo_url = url;
         customTheme.hide_cover_logo = false;
         const toggleEl = document.getElementById('toggle-show-cover-logo');
@@ -3020,6 +3094,7 @@
         setCoverLogoPreview(url);
         broadcastToIframe();
         await persistCustomThemeImmediate();
+        await safeDeleteOldUserFile(oldUrl, { newUrl: url, immediate: true });
         showToast('✓ Logo monogram tersimpan & tampil di cover!', 'success');
       };
 
@@ -3062,10 +3137,12 @@
           title: 'Sesuaikan & Potong Logo Monogram',
           onComplete: async (res) => {
             if (!res?.url) return;
+            const oldUrl = customTheme.cover_logo_url || null;
             customTheme.cover_logo_url = res.url;
             setCoverLogoPreview(res.url);
             broadcastToIframe();
             await persistCustomThemeImmediate();
+            await safeDeleteOldUserFile(oldUrl, { newUrl: res.url, immediate: true });
             showToast('✓ Hasil crop logo monogram berhasil disimpan!', 'success');
           }
         });
@@ -3088,10 +3165,12 @@
     }
 
     async function removeCoverLogo() {
+      const oldUrl = customTheme.cover_logo_url || null;
       customTheme.cover_logo_url = null;
       setCoverLogoPreview(null);
       broadcastToIframe();
       await persistCustomThemeImmediate();
+      await safeDeleteOldUserFile(oldUrl, { immediate: true });
       showToast('Logo kustom dihapus, kembali menggunakan placeholder tema.', 'info');
     }
 
@@ -3300,10 +3379,12 @@
 
     async function removeUserCollagePhoto(idx) {
       if (!Array.isArray(customTheme.cover_collage_photos)) return;
+      const oldUrl = customTheme.cover_collage_photos[idx] || null;
       customTheme.cover_collage_photos.splice(idx, 1);
       renderUserCollagePhotos();
       broadcastToIframe();
       await persistCustomThemeImmediate();
+      await safeDeleteOldUserFile(oldUrl, { immediate: true });
     }
 
     function renderUserCollagePhotos() {
@@ -3525,6 +3606,7 @@
     async function savePhotoToDatabase(type, url, infoText = '') {
       if (!currentWedding) return;
       const colName = type === 'cover' ? 'cover_photo' : (type === 'groom' ? 'groom_photo' : 'bride_photo');
+      const oldUrl = currentWedding[colName] || (type === 'cover' ? currentWedding.custom_theme_json?.cover_photo : null) || null;
       currentWedding[colName] = url;
 
       const updatePayload = { [colName]: url };
@@ -3560,6 +3642,7 @@
             console.error('Auto-save photo error:', error);
             showToast('Foto terunggah, gagal simpan ke DB: ' + error.message, 'warning');
           } else {
+            await safeDeleteOldUserFile(oldUrl, { newUrl: url, immediate: true });
             const photoLabel = type === 'cover' ? 'Sampul Depan' : (type === 'groom' ? 'Mempelai Pria' : 'Mempelai Wanita');
             showToast(`✓ Foto ${photoLabel} berhasil diunggah dan disimpan!`, 'success');
           }
@@ -3603,6 +3686,7 @@
     async function removePhoto(type) {
       if (!currentWedding) return;
       const colName = type === 'cover' ? 'cover_photo' : (type === 'groom' ? 'groom_photo' : 'bride_photo');
+      const oldUrl = currentWedding[colName] || (type === 'cover' ? currentWedding.custom_theme_json?.cover_photo : null) || null;
       currentWedding[colName] = null;
 
       const updatePayload = { [colName]: null };
@@ -3633,6 +3717,7 @@
           }
           await query;
         }
+        await safeDeleteOldUserFile(oldUrl, { immediate: true });
         const photoLabel = type === 'cover' ? 'Sampul' : (type === 'groom' ? 'Pria' : 'Wanita');
         showToast(`Foto ${photoLabel} berhasil dihapus.`, 'info');
       } catch (err) {
@@ -3787,6 +3872,7 @@
     }
 
     async function removeGalleryPhoto(idx) {
+      const oldUrl = galleryPhotos[idx] || null;
       galleryPhotos.splice(idx, 1);
       renderGallery();
       broadcastToIframe();
@@ -3799,6 +3885,7 @@
             .eq('id', currentWedding.id)
             .eq('user_id', currentUser.id);
           currentWedding.gallery_json = galleryPhotos;
+          await safeDeleteOldUserFile(oldUrl, { immediate: true });
         } catch (err) {
           console.warn('Auto-save gallery remove error:', err);
         }
@@ -3896,8 +3983,10 @@
 
       showToast('Mengompresi & mengunggah foto momen...', 'info');
       try {
+        const oldUrl = loveStories[idx].photo_url || null;
         const res = await uploadWeddingImage(file, 'story', 850, 0.78);
         loveStories[idx].photo_url = res.url;
+        await safeDeleteOldUserFile(oldUrl, { newUrl: res.url });
         renderLoveStory();
         broadcastToIframe();
         showToast('✓ Foto momen perjalanan cinta ditambahkan!', 'success');
@@ -3911,7 +4000,9 @@
 
     function removeLoveStoryPhoto(idx) {
       if (!loveStories[idx]) return;
+      const oldUrl = loveStories[idx].photo_url || null;
       loveStories[idx].photo_url = '';
+      safeDeleteOldUserFile(oldUrl);
       renderLoveStory();
       broadcastToIframe();
     }
@@ -3924,7 +4015,9 @@
     }
 
     function removeLoveStoryItem(idx) {
+      const oldUrl = loveStories[idx]?.photo_url || null;
       loveStories.splice(idx, 1);
+      if (oldUrl) safeDeleteOldUserFile(oldUrl);
       renderLoveStory();
       broadcastToIframe();
     }
@@ -4009,6 +4102,7 @@
     function handlePresetAudioChange(val) {
       const customWrapper = document.getElementById('custom-audio-wrapper');
       const audioUrlInput = document.getElementById('audio-url');
+      const oldAudioUrl = audioUrlInput?.value?.trim() || null;
 
       if (val === 'default') {
         customWrapper.classList.add('hidden');
@@ -4018,6 +4112,9 @@
       } else {
         customWrapper.classList.add('hidden');
         audioUrlInput.value = val;
+      }
+      if (val !== 'custom' && oldAudioUrl) {
+        safeDeleteOldUserFile(oldAudioUrl);
       }
       stopTestAudio();
       broadcastToIframe();
@@ -4111,8 +4208,11 @@
           .getPublicUrl(filePath);
 
         const audioUrl = publicData.publicUrl;
+        if (audioUrl) sessionUserUploadedUrls.add(audioUrl);
         const audioInput = document.getElementById('audio-url');
+        const oldAudioUrl = audioInput?.value?.trim() || null;
         if (audioInput) audioInput.value = audioUrl;
+        await safeDeleteOldUserFile(oldAudioUrl, { newUrl: audioUrl });
         const presetSelect = document.getElementById('preset-audio-select');
         if (presetSelect) presetSelect.value = 'custom';
         document.getElementById('custom-audio-wrapper')?.classList.remove('hidden');
@@ -4360,6 +4460,8 @@
         currentWedding = data || { ...currentWedding, ...payload };
         localStorage.setItem(STORAGE_KEYS.WEDDING, JSON.stringify(currentWedding));
 
+        await flushPendingUserDeletes();
+        sessionUserUploadedUrls.clear();
         markAsSaved();
         showToast('Seluruh kustomisasi studio berhasil disimpan!', 'success', 3500);
 
@@ -4410,6 +4512,7 @@
           .getPublicUrl(filePath);
 
         finalUrl = publicData.publicUrl;
+        if (finalUrl) sessionUserUploadedUrls.add(finalUrl);
       } catch (storageErr) {
         console.warn('Supabase storage upload failed, using DataURL WebP fallback:', storageErr);
         finalUrl = compressed.dataUrl;

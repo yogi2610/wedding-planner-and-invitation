@@ -259,7 +259,133 @@ function startLiveCountdown(targetDateStr, callback, timeStr = '08:00:00') {
   return setInterval(tick, 1000);
 }
 
-// 6. Helper Handle RLS Error
+// 6. Helper Storage Cleanup & Storage Usage Calculation
+function extractStoragePathFromUrl(fileUrl, bucket = 'wedding-media') {
+  if (!fileUrl || typeof fileUrl !== 'string') return null;
+  const trimmed = fileUrl.trim();
+  if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:') || trimmed.startsWith('/')) {
+    return null;
+  }
+  const markers = [
+    `/storage/v1/object/public/${bucket}/`,
+    `/storage/v1/object/sign/${bucket}/`,
+    `/storage/v1/object/authenticated/${bucket}/`
+  ];
+  for (const marker of markers) {
+    const idx = trimmed.indexOf(marker);
+    if (idx !== -1) {
+      let rel = trimmed.slice(idx + marker.length);
+      const qIdx = rel.indexOf('?');
+      if (qIdx !== -1) rel = rel.slice(0, qIdx);
+      const hIdx = rel.indexOf('#');
+      if (hIdx !== -1) rel = rel.slice(0, hIdx);
+      try {
+        rel = decodeURIComponent(rel);
+      } catch (e) {}
+      return rel.replace(/^\/+/, '') || null;
+    }
+  }
+  return null;
+}
+
+/**
+ * Hapus file lama di Supabase Storage dengan perlindungan ketat:
+ * - scope 'user' : HANYA boleh menghapus file milik user di folder `users/{userId}/...`
+ *                  TIDAK PERNAH menghapus file master template (`templates/...`, `admin/...`, `/assets/...`).
+ * - scope 'admin': Boleh menghapus file di `templates/...` atau `admin/...` (serta `users/...` jika `allowUserFolder: true`).
+ */
+async function deleteStorageFileSafe(fileUrl, options = {}) {
+  const bucket = options.bucket || 'wedding-media';
+  const scope = options.scope === 'admin' ? 'admin' : 'user';
+  const path = extractStoragePathFromUrl(fileUrl, bucket);
+  if (!path) return { skipped: true, reason: 'not-storage-url' };
+
+  if (scope === 'user') {
+    if (!path.startsWith('users/')) {
+      return { skipped: true, reason: 'protected-master-or-default' };
+    }
+    if (options.userId && !path.startsWith(`users/${options.userId}/`)) {
+      return { skipped: true, reason: 'foreign-user-file' };
+    }
+  } else {
+    const isAdminOwned = path.startsWith('templates/') || path.startsWith('admin/');
+    const isAllowedUser = Boolean(options.allowUserFolder) && path.startsWith('users/');
+    if (!isAdminOwned && !isAllowedUser) {
+      return { skipped: true, reason: 'protected-path' };
+    }
+  }
+
+  try {
+    const client = window.supabaseClient;
+    if (!client || !client.storage) return { skipped: true, reason: 'no-client' };
+    const { error } = await client.storage.from(bucket).remove([path]);
+    if (error) {
+      console.warn('Storage delete notice:', path, error.message);
+      return { deleted: false, path, error };
+    }
+    return { deleted: true, path };
+  } catch (err) {
+    console.warn('Storage delete exception:', path, err);
+    return { deleted: false, path, error: err };
+  }
+}
+
+async function listStorageFolderRecursive(prefix, bucket = 'wedding-media') {
+  const client = window.supabaseClient;
+  if (!client || !client.storage) return { files: [], totalBytes: 0 };
+
+  const files = [];
+  let totalBytes = 0;
+
+  async function walk(currentPrefix) {
+    let offset = 0;
+    const limit = 1000;
+    while (true) {
+      const { data, error } = await client.storage.from(bucket).list(currentPrefix, {
+        limit,
+        offset,
+        sortBy: { column: 'name', order: 'asc' }
+      });
+      if (error || !Array.isArray(data) || data.length === 0) break;
+
+      for (const item of data) {
+        if (!item || !item.name || item.name === '.emptyFolderPlaceholder') continue;
+        const fullPath = currentPrefix ? `${currentPrefix}/${item.name}` : item.name;
+        if (item.id === null) {
+          await walk(fullPath);
+        } else {
+          const size = Number(item.metadata?.size || item.size || 0);
+          totalBytes += Number.isFinite(size) ? size : 0;
+          files.push({ path: fullPath, size });
+        }
+      }
+
+      if (data.length < limit) break;
+      offset += limit;
+    }
+  }
+
+  await walk(String(prefix || '').replace(/^\/+|\/+$/g, ''));
+  return { files, totalBytes };
+}
+
+async function deleteStorageFolderRecursive(prefix, bucket = 'wedding-media') {
+  const client = window.supabaseClient;
+  if (!client || !client.storage) return { deletedCount: 0 };
+  const { files } = await listStorageFolderRecursive(prefix, bucket);
+  if (!files.length) return { deletedCount: 0 };
+
+  let deletedCount = 0;
+  const paths = files.map(f => f.path);
+  for (let i = 0; i < paths.length; i += 100) {
+    const chunk = paths.slice(i, i + 100);
+    const { error } = await client.storage.from(bucket).remove(chunk);
+    if (!error) deletedCount += chunk.length;
+  }
+  return { deletedCount };
+}
+
+// 7. Helper Handle RLS Error
 function checkRlsError(error) {
   if (error && (error.code === '42501' || (error.message && error.message.includes('row-level security')))) {
     showToast(
@@ -287,6 +413,10 @@ window.formatDateIndo = formatDateIndo;
 window.getDaysUntil = getDaysUntil;
 window.getCountdownDetailed = getCountdownDetailed;
 window.startLiveCountdown = startLiveCountdown;
+window.extractStoragePathFromUrl = extractStoragePathFromUrl;
+window.deleteStorageFileSafe = deleteStorageFileSafe;
+window.listStorageFolderRecursive = listStorageFolderRecursive;
+window.deleteStorageFolderRecursive = deleteStorageFolderRecursive;
 window.checkRlsError = checkRlsError;
 window.PRIMARY_DOMAIN = PRIMARY_DOMAIN;
 window.getAppOrigin = getAppOrigin;
