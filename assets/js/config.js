@@ -356,7 +356,14 @@ async function listStorageFolderRecursive(prefix, bucket = 'wedding-media') {
         } else {
           const size = Number(item.metadata?.size || item.size || 0);
           totalBytes += Number.isFinite(size) ? size : 0;
-          files.push({ path: fullPath, size });
+          files.push({
+            path: fullPath,
+            name: item.name,
+            size,
+            mimetype: item.metadata?.mimetype || '',
+            created_at: item.created_at || null,
+            updated_at: item.updated_at || null
+          });
         }
       }
 
