@@ -938,6 +938,118 @@
             </div>
           </div>
 
+          <!-- 1C. Settingan Khusus Cover E: Editorial Majalah (editorial_split) -->
+          <div id="master-cover-editorial-settings" class="hidden bg-white p-5 rounded-2xl border border-amber-300/80 shadow-2xs space-y-4">
+            <div class="border-b border-slate-100 pb-2.5">
+              <h3 class="font-serif text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="newspaper" class="w-4 h-4 text-amber-600"></i>
+                <span>Pengaturan Khusus Cover Editorial Majalah (E)</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ubah teks pembuka, teks ajakan di bawah foto, serta ornamen bunga/logo sudut kanan atas.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Teks Atas Monogram:</label>
+                <input type="text" id="input-cover-editorial-top-text" oninput="handleMasterCoverCustomTextChange('cover_editorial_top_text', this.value)" placeholder="Together with their families" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Teks Miring di Bawah Foto:</label>
+                <input type="text" id="input-cover-editorial-bottom-text" oninput="handleMasterCoverCustomTextChange('cover_editorial_bottom_text', this.value)" placeholder="Invite you to celebrate their wedding" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">Ornamen Bunga / Aksen Sudut Kanan Atas (Opsional)</span>
+                <button type="button" id="btn-del-cover_editorial_ornament_png" onclick="removeAssetUrl('cover_editorial_ornament_png')" class="hidden text-[11px] font-bold text-rose-600 cursor-pointer">Hapus</button>
+              </div>
+              <div class="w-full h-20 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                <img id="preview-cover_editorial_ornament_png" src="" alt="Ornamen Editorial" class="w-full h-full object-contain hidden">
+                <span id="placeholder-cover_editorial_ornament_png" class="text-[11px] text-slate-400">Polos (Tanpa Ornamen)</span>
+              </div>
+              <input type="file" id="file-cover_editorial_ornament_png" accept="image/png,image/webp,image/svg+xml" class="hidden" onchange="handleAssetUpload(event, 'cover_editorial_ornament_png')">
+              <button type="button" onclick="document.getElementById('file-cover_editorial_ornament_png').click()" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Unggah Ornamen Bunga PNG</button>
+              <input type="url" id="asset-url-cover_editorial_ornament_png" oninput="handleAssetUrlInput('cover_editorial_ornament_png', this.value)" placeholder="Atau URL PNG Ornamen Editorial..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono bg-white">
+            </div>
+          </div>
+
+          <!-- 1D. Settingan Khusus Cover F: Full-Bleed Foto + Ornamen Daun & Bunga (fullbleed_floral) -->
+          <div id="master-cover-fullbleed-settings" class="hidden bg-white p-5 rounded-2xl border border-amber-300/80 shadow-2xs space-y-4">
+            <div class="border-b border-slate-100 pb-2.5">
+              <h3 class="font-serif text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="image" class="w-4 h-4 text-amber-600"></i>
+                <span>Pengaturan Khusus Cover Full-Bleed Floral (F)</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ubah teks pembuka di atas nama mempelai serta ganti ornamen daun kanan atas &amp; buket bunga kiri bawah.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Teks di Atas Nama Mempelai:</label>
+              <input type="text" id="input-cover-fullbleed-top-text" oninput="handleMasterCoverCustomTextChange('cover_fullbleed_top_text', this.value)" placeholder="The Wedding Of" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Ornamen Daun Kanan Atas</span>
+                  <button type="button" id="btn-del-cover_fullbleed_top_ornament_png" onclick="removeAssetUrl('cover_fullbleed_top_ornament_png')" class="hidden text-[11px] font-bold text-rose-600 cursor-pointer">Hapus</button>
+                </div>
+                <div class="w-full h-20 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                  <img id="preview-cover_fullbleed_top_ornament_png" src="" alt="Ornamen Atas" class="w-full h-full object-contain hidden">
+                  <span id="placeholder-cover_fullbleed_top_ornament_png" class="text-[11px] text-slate-400">SVG Daun Default</span>
+                </div>
+                <input type="file" id="file-cover_fullbleed_top_ornament_png" accept="image/png,image/webp,image/svg+xml" class="hidden" onchange="handleAssetUpload(event, 'cover_fullbleed_top_ornament_png')">
+                <button type="button" onclick="document.getElementById('file-cover_fullbleed_top_ornament_png').click()" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Unggah Ornamen Atas</button>
+                <input type="url" id="asset-url-cover_fullbleed_top_ornament_png" oninput="handleAssetUrlInput('cover_fullbleed_top_ornament_png', this.value)" placeholder="Atau URL PNG Ornamen Atas..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono bg-white">
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Ornamen Bunga Kiri Bawah</span>
+                  <button type="button" id="btn-del-cover_fullbleed_bottom_ornament_png" onclick="removeAssetUrl('cover_fullbleed_bottom_ornament_png')" class="hidden text-[11px] font-bold text-rose-600 cursor-pointer">Hapus</button>
+                </div>
+                <div class="w-full h-20 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                  <img id="preview-cover_fullbleed_bottom_ornament_png" src="" alt="Ornamen Bawah" class="w-full h-full object-contain hidden">
+                  <span id="placeholder-cover_fullbleed_bottom_ornament_png" class="text-[11px] text-slate-400">SVG Bunga Default</span>
+                </div>
+                <input type="file" id="file-cover_fullbleed_bottom_ornament_png" accept="image/png,image/webp,image/svg+xml" class="hidden" onchange="handleAssetUpload(event, 'cover_fullbleed_bottom_ornament_png')">
+                <button type="button" onclick="document.getElementById('file-cover_fullbleed_bottom_ornament_png').click()" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Unggah Ornamen Bawah</button>
+                <input type="url" id="asset-url-cover_fullbleed_bottom_ornament_png" oninput="handleAssetUrlInput('cover_fullbleed_bottom_ornament_png', this.value)" placeholder="Atau URL PNG Ornamen Bawah..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono bg-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- 1E. Settingan Khusus Cover G: Kertas Sobek & Pressed Flower (torn_paper) -->
+          <div id="master-cover-tornpaper-settings" class="hidden bg-white p-5 rounded-2xl border border-amber-300/80 shadow-2xs space-y-4">
+            <div class="border-b border-slate-100 pb-2.5">
+              <h3 class="font-serif text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                <span>Pengaturan Khusus Cover Kertas Sobek (G)</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">Ubah label judul, teks undangan di kertas, serta ganti bunga kering di sisi kiri.</p>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Label Kecil di Atas Nama Mempelai:</label>
+                <input type="text" id="input-cover-tornpaper-top-text" oninput="handleMasterCoverCustomTextChange('cover_tornpaper_top_text', this.value)" placeholder="The Wedding Of" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Teks Undangan di Bawah Nama Mempelai:</label>
+                <textarea id="input-cover-tornpaper-sub-text" rows="2" oninput="handleMasterCoverCustomTextChange('cover_tornpaper_sub_text', this.value)" placeholder="Tanpa mengurangi rasa hormat, kami mengundang Anda menghadiri acara pernikahan kami." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">Ornamen Bunga Kering Sisi Kiri</span>
+                <button type="button" id="btn-del-cover_tornpaper_flower_png" onclick="removeAssetUrl('cover_tornpaper_flower_png')" class="hidden text-[11px] font-bold text-rose-600 cursor-pointer">Hapus</button>
+              </div>
+              <div class="w-full h-20 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                <img id="preview-cover_tornpaper_flower_png" src="" alt="Ornamen Bunga Kering" class="w-full h-full object-contain hidden">
+                <span id="placeholder-cover_tornpaper_flower_png" class="text-[11px] text-slate-400">SVG Bunga Kering Default</span>
+              </div>
+              <input type="file" id="file-cover_tornpaper_flower_png" accept="image/png,image/webp,image/svg+xml" class="hidden" onchange="handleAssetUpload(event, 'cover_tornpaper_flower_png')">
+              <button type="button" onclick="document.getElementById('file-cover_tornpaper_flower_png').click()" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Unggah Bunga Kering PNG</button>
+              <input type="url" id="asset-url-cover_tornpaper_flower_png" oninput="handleAssetUrlInput('cover_tornpaper_flower_png', this.value)" placeholder="Atau URL PNG Bunga Kering..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono bg-white">
+            </div>
+          </div>
+
           <!-- 2. Background Layar Cover (Default Tema vs Lava Lamp vs Foto Upload + Dim Level) -->
           <div id="master-cover-bg-section" class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs space-y-3.5">
             <div class="border-b border-slate-100 pb-2.5">
@@ -2673,6 +2785,18 @@
       setAssetPreview('cover_botanical_top_png', templateState.config_json?.ornaments?.cover_botanical_top_png);
       setAssetPreview('cover_botanical_bottom_png', templateState.config_json?.ornaments?.cover_botanical_bottom_png);
 
+      // Cover E, F, G custom text & ornament previews
+      const setValSafe = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+      setValSafe('input-cover-editorial-top-text', templateState.config_json?.cover_editorial_top_text);
+      setValSafe('input-cover-editorial-bottom-text', templateState.config_json?.cover_editorial_bottom_text);
+      setValSafe('input-cover-fullbleed-top-text', templateState.config_json?.cover_fullbleed_top_text);
+      setValSafe('input-cover-tornpaper-top-text', templateState.config_json?.cover_tornpaper_top_text);
+      setValSafe('input-cover-tornpaper-sub-text', templateState.config_json?.cover_tornpaper_sub_text);
+      setAssetPreview('cover_editorial_ornament_png', templateState.config_json?.ornaments?.cover_editorial_ornament_png);
+      setAssetPreview('cover_fullbleed_top_ornament_png', templateState.config_json?.ornaments?.cover_fullbleed_top_ornament_png);
+      setAssetPreview('cover_fullbleed_bottom_ornament_png', templateState.config_json?.ornaments?.cover_fullbleed_bottom_ornament_png);
+      setAssetPreview('cover_tornpaper_flower_png', templateState.config_json?.ornaments?.cover_tornpaper_flower_png);
+
       const showFrame = templateState.config_json?.cover_show_frame !== undefined
         ? Boolean(templateState.config_json.cover_show_frame)
         : (templateState.config_json?.cover_frame_shape !== 'none');
@@ -3510,10 +3634,23 @@
       const bgSection = document.getElementById('master-cover-bg-section');
       const collageBox = document.getElementById('master-cover-collage-box');
       const botanicalBox = document.getElementById('master-cover-botanical-settings');
+      const editorialBox = document.getElementById('master-cover-editorial-settings');
+      const fullbleedBox = document.getElementById('master-cover-fullbleed-settings');
+      const tornpaperBox = document.getElementById('master-cover-tornpaper-settings');
       const hideBgStyles = ['collage_scroll', 'botanical_minimal', 'editorial_split', 'fullbleed_floral', 'torn_paper'];
       if (bgSection) bgSection.classList.toggle('hidden', hideBgStyles.includes(style));
       if (collageBox) collageBox.classList.toggle('hidden', style !== 'collage_scroll');
       if (botanicalBox) botanicalBox.classList.toggle('hidden', style !== 'botanical_minimal');
+      if (editorialBox) editorialBox.classList.toggle('hidden', style !== 'editorial_split');
+      if (fullbleedBox) fullbleedBox.classList.toggle('hidden', style !== 'fullbleed_floral');
+      if (tornpaperBox) tornpaperBox.classList.toggle('hidden', style !== 'torn_paper');
+    }
+
+    function handleMasterCoverCustomTextChange(key, val) {
+      if (!templateState.config_json) templateState.config_json = {};
+      templateState.config_json[key] = val;
+      markAsUnsaved();
+      scheduleBroadcast();
     }
 
     function handleMasterBotanicalNameChange(val) {

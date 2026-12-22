@@ -510,21 +510,26 @@
       `;
     } else if (coverStyle === 'editorial_split') {
       const edPhoto = coverPhoto || DEFAULT_SAMPLE_PHOTO;
+      const edTopText = cfg.cover_editorial_top_text || 'Together with their families';
+      const edBotText = cfg.cover_editorial_bottom_text || 'Invite you to celebrate their wedding';
+      const edOrn = cfg.ornaments?.cover_editorial_ornament_png;
+      const edOrnHtml = edOrn ? `<img src="${escapeHtml(edOrn)}" alt="" style="position:absolute;top:8px;right:8px;width:54px;height:54px;object-fit:contain;pointer-events:none;">` : '';
       bodyHtml = `
         <div style="position:relative;width:100%;height:100%;background-color:${escapeHtml(bgMain)};display:flex;overflow:hidden;">
           <div style="width:42px;border-right:1px solid ${escapeHtml(accent)};display:flex;align-items:center;justify-content:center;padding:12px 4px;flex-shrink:0;">
             <div style="font-family:${escapeHtml(fontHeading)};font-size:21px;font-style:italic;font-weight:600;color:${escapeHtml(textMain)};writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;">${escapeHtml(coupleName)}</div>
           </div>
-          <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 16px 20px 16px;text-align:center;">
+          <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:24px 16px 20px 16px;text-align:center;">
+            ${edOrnHtml}
             <div>
-              <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.18em;color:${escapeHtml(textTert)};">Together with their families</div>
+              <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.18em;color:${escapeHtml(textTert)};">${escapeHtml(edTopText)}</div>
               <div style="font-family:${escapeHtml(fontHeading)};font-size:36px;font-style:italic;font-weight:600;letter-spacing:0.14em;color:${escapeHtml(textMain)};margin-top:4px;line-height:1;">R A</div>
             </div>
             <div style="width:100%;max-width:170px;">
               <div style="width:100%;aspect-ratio:4/3;border:1px solid ${escapeHtml(textMain)};overflow:hidden;background:#e7e5e4;">
                 <img src="${escapeHtml(edPhoto)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">
               </div>
-              <div style="font-family:${escapeHtml(fontHeading)};font-style:italic;font-size:11px;color:${escapeHtml(textSec)};margin-top:8px;">Invite you to celebrate their wedding</div>
+              <div style="font-family:${escapeHtml(fontHeading)};font-style:italic;font-size:11px;color:${escapeHtml(textSec)};margin-top:8px;">${escapeHtml(edBotText)}</div>
             </div>
             <div style="width:100%;border-top:1px solid ${escapeHtml(accent)};padding-top:8px;">
               <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.16em;color:${escapeHtml(textTert)};">Kepada Yth.</div>
@@ -536,14 +541,23 @@
       `;
     } else if (coverStyle === 'fullbleed_floral') {
       const fbPhoto = coverPhoto || DEFAULT_SAMPLE_PHOTO;
+      const fbTopText = cfg.cover_fullbleed_top_text || 'The Wedding Of';
+      const fbTopOrn = cfg.ornaments?.cover_fullbleed_top_ornament_png;
+      const fbBotOrn = cfg.ornaments?.cover_fullbleed_bottom_ornament_png;
+      const fbTopHtml = fbTopOrn
+        ? `<img src="${escapeHtml(fbTopOrn)}" alt="" style="position:absolute;top:0;right:0;width:110px;height:110px;object-fit:contain;object-position:right top;">`
+        : `<svg viewBox="0 0 180 180" style="position:absolute;top:0;right:0;width:110px;height:110px;opacity:0.9;" fill="none"><path d="M180 10 C130 40, 95 75, 75 135" stroke="#4d6b53" stroke-width="2.2"/><ellipse cx="145" cy="40" rx="22" ry="9" transform="rotate(-28 145 40)" fill="#6f8f75"/><ellipse cx="122" cy="65" rx="24" ry="10" transform="rotate(-35 122 65)" fill="#85a68b"/><ellipse cx="102" cy="92" rx="22" ry="9" transform="rotate(-42 102 92)" fill="#5c7d63"/></svg>`;
+      const fbBotHtml = fbBotOrn
+        ? `<img src="${escapeHtml(fbBotOrn)}" alt="" style="position:absolute;bottom:85px;left:0;width:110px;height:120px;object-fit:contain;object-position:left bottom;">`
+        : `<svg viewBox="0 0 160 180" style="position:absolute;bottom:85px;left:0;width:110px;height:120px;opacity:0.95;" fill="none"><ellipse cx="32" cy="115" rx="24" ry="11" transform="rotate(-45 32 115)" fill="#4f6d55"/><circle cx="38" cy="95" r="22" fill="#f8fafc"/><circle cx="38" cy="95" r="6" fill="#fef08a"/><circle cx="62" cy="115" r="18" fill="#ffffff"/><circle cx="24" cy="126" r="17" fill="#f8fafc"/></svg>`;
       bodyHtml = `
         <div style="position:relative;width:100%;height:100%;background-color:#0f172a;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;">
           <img src="${escapeHtml(fbPhoto)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,23,42,0.88) 0%,rgba(15,23,42,0.38) 55%,rgba(15,23,42,0.12) 100%);"></div>
-          <svg viewBox="0 0 180 180" style="position:absolute;top:0;right:0;width:110px;height:110px;opacity:0.9;" fill="none"><path d="M180 10 C130 40, 95 75, 75 135" stroke="#4d6b53" stroke-width="2.2"/><ellipse cx="145" cy="40" rx="22" ry="9" transform="rotate(-28 145 40)" fill="#6f8f75"/><ellipse cx="122" cy="65" rx="24" ry="10" transform="rotate(-35 122 65)" fill="#85a68b"/><ellipse cx="102" cy="92" rx="22" ry="9" transform="rotate(-42 102 92)" fill="#5c7d63"/></svg>
-          <svg viewBox="0 0 160 180" style="position:absolute;bottom:85px;left:0;width:110px;height:120px;opacity:0.95;" fill="none"><ellipse cx="32" cy="115" rx="24" ry="11" transform="rotate(-45 32 115)" fill="#4f6d55"/><circle cx="38" cy="95" r="22" fill="#f8fafc"/><circle cx="38" cy="95" r="6" fill="#fef08a"/><circle cx="62" cy="115" r="18" fill="#ffffff"/><circle cx="24" cy="126" r="17" fill="#f8fafc"/></svg>
+          ${fbTopHtml}
+          ${fbBotHtml}
           <div style="position:relative;z-index:20;padding:24px 20px;text-align:center;color:#ffffff;">
-            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.26em;opacity:0.85;">The Wedding Of</div>
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.26em;opacity:0.85;">${escapeHtml(fbTopText)}</div>
             <div style="font-family:${escapeHtml(fontHeading)};font-size:32px;font-weight:700;line-height:1.12;margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,0.6);">${escapeHtml(coupleName)}</div>
             <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.16em;opacity:0.78;margin-top:10px;">Kepada Yth.</div>
             <div style="font-family:${escapeHtml(fontHeading)};font-size:17px;font-weight:700;margin-top:2px;">${escapeHtml(guestName)}</div>
@@ -553,6 +567,11 @@
       `;
     } else if (coverStyle === 'torn_paper') {
       const tpPhoto = coverPhoto || DEFAULT_SAMPLE_PHOTO;
+      const tpTopText = cfg.cover_tornpaper_top_text || 'The Wedding Of';
+      const tpFlowerPng = cfg.ornaments?.cover_tornpaper_flower_png;
+      const tpFlowerHtml = tpFlowerPng
+        ? `<img src="${escapeHtml(tpFlowerPng)}" alt="" style="position:absolute;left:0;top:6px;bottom:6px;width:82px;height:100%;object-fit:contain;object-position:left;">`
+        : `<svg viewBox="0 0 120 220" style="position:absolute;left:0;top:6px;bottom:6px;width:82px;height:100%;opacity:0.85;" fill="none"><path d="M22 210 C32 160, 42 115, 58 60" stroke="#7c5d41" stroke-width="2.2"/><circle cx="58" cy="52" r="22" fill="#e8c476" fill-opacity="0.78"/><circle cx="58" cy="52" r="7" fill="#b48342"/><circle cx="90" cy="76" r="15" fill="#e8c476" fill-opacity="0.72"/></svg>`;
       bodyHtml = `
         <div style="position:relative;width:100%;height:100%;background-color:${escapeHtml(bgMain)};display:flex;flex-direction:column;overflow:hidden;">
           <div style="position:relative;height:44%;width:100%;flex-shrink:0;overflow:hidden;">
@@ -560,9 +579,9 @@
             <svg viewBox="0 0 400 40" preserveAspectRatio="none" style="position:absolute;bottom:-1px;left:0;width:100%;height:26px;"><path d="M0 24 L18 17 L34 26 L56 14 L78 23 L102 12 L126 25 L148 16 L172 24 L196 13 L218 22 L242 15 L268 26 L292 14 L318 23 L344 15 L370 25 L388 18 L400 22 L400 40 L0 40 Z" fill="${escapeHtml(bgMain)}"/></svg>
           </div>
           <div style="position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:14px 18px 20px 76px;text-align:center;">
-            <svg viewBox="0 0 120 220" style="position:absolute;left:0;top:6px;bottom:6px;width:82px;height:100%;opacity:0.85;" fill="none"><path d="M22 210 C32 160, 42 115, 58 60" stroke="#7c5d41" stroke-width="2.2"/><circle cx="58" cy="52" r="22" fill="#e8c476" fill-opacity="0.78"/><circle cx="58" cy="52" r="7" fill="#b48342"/><circle cx="90" cy="76" r="15" fill="#e8c476" fill-opacity="0.72"/></svg>
+            ${tpFlowerHtml}
             <div>
-              <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.22em;color:${escapeHtml(accent)};font-weight:700;">The Wedding Of</div>
+              <div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.22em;color:${escapeHtml(accent)};font-weight:700;">${escapeHtml(tpTopText)}</div>
               <div style="font-family:${escapeHtml(fontHeading)};font-size:26px;font-style:italic;font-weight:700;color:${escapeHtml(textMain)};line-height:1.12;margin-top:3px;">${escapeHtml(coupleName)}</div>
             </div>
             <div>

@@ -1142,7 +1142,7 @@ class InvitationEngine {
     if (layoutFullbleed) layoutFullbleed.classList.toggle('hidden', coverStyle !== 'fullbleed_floral');
     if (layoutTornpaper) layoutTornpaper.classList.toggle('hidden', coverStyle !== 'torn_paper');
 
-    // Sync photo untuk 3 cover baru (editorial_split, fullbleed_floral, torn_paper)
+    // Sync photo, teks & ornamen khusus untuk 3 cover baru (editorial_split, fullbleed_floral, torn_paper)
     const fallbackCouplePhoto = coverPhoto || this.wedding?.groom_photo || this.wedding?.bride_photo || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80';
     if (coverStyle === 'editorial_split') {
       const edImg = document.getElementById('cover-editorial-photo-img');
@@ -1151,12 +1151,50 @@ class InvitationEngine {
       const bNick = (this.wedding?.bride_nickname || 'Wanita').trim();
       const monoEl = document.getElementById('cover-editorial-monogram');
       if (monoEl) monoEl.textContent = `${gNick.charAt(0).toUpperCase()} ${bNick.charAt(0).toUpperCase()}`;
+      const edTopTxt = document.getElementById('cover-editorial-top-text');
+      const edBotTxt = document.getElementById('cover-editorial-bottom-text');
+      if (edTopTxt) edTopTxt.textContent = tplConfig.cover_editorial_top_text || 'Together with their families';
+      if (edBotTxt) edBotTxt.textContent = tplConfig.cover_editorial_bottom_text || 'Invite you to celebrate their wedding';
+      const edFlower = document.getElementById('cover-editorial-flower-ornament');
+      const edOrnPng = tplConfig.ornaments?.cover_editorial_ornament_png || null;
+      if (edFlower) {
+        edFlower.innerHTML = edOrnPng
+          ? `<img src="${edOrnPng}" alt="Ornamen Editorial" class="w-full h-full object-contain object-top-right">`
+          : '';
+      }
     } else if (coverStyle === 'fullbleed_floral') {
       const fbImg = document.getElementById('cover-fullbleed-photo-img');
       if (fbImg) fbImg.src = fallbackCouplePhoto;
+      const fbTopTxt = document.getElementById('cover-fullbleed-top-text');
+      if (fbTopTxt) fbTopTxt.textContent = tplConfig.cover_fullbleed_top_text || 'The Wedding Of';
+      const fbTopOrn = document.getElementById('cover-fullbleed-top-ornament');
+      const fbBotOrn = document.getElementById('cover-fullbleed-bottom-ornament');
+      const fbTopPng = tplConfig.ornaments?.cover_fullbleed_top_ornament_png || null;
+      const fbBotPng = tplConfig.ornaments?.cover_fullbleed_bottom_ornament_png || null;
+      if (fbTopOrn) {
+        fbTopOrn.innerHTML = fbTopPng
+          ? `<img src="${fbTopPng}" alt="Ornamen Atas" class="w-full h-full object-contain object-right-top">`
+          : `<svg viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M180 10 C130 40, 95 75, 75 135" stroke="#4d6b53" stroke-width="2.2"/><ellipse cx="145" cy="40" rx="22" ry="9" transform="rotate(-28 145 40)" fill="#6f8f75"/><ellipse cx="122" cy="65" rx="24" ry="10" transform="rotate(-35 122 65)" fill="#85a68b"/><ellipse cx="102" cy="92" rx="22" ry="9" transform="rotate(-42 102 92)" fill="#5c7d63"/><ellipse cx="158" cy="66" rx="19" ry="8" transform="rotate(15 158 66)" fill="#5c7d63"/><ellipse cx="136" cy="94" rx="20" ry="8" transform="rotate(10 136 94)" fill="#7a9b80"/><ellipse cx="116" cy="118" rx="18" ry="8" transform="rotate(5 116 118)" fill="#96b59b"/></svg>`;
+      }
+      if (fbBotOrn) {
+        fbBotOrn.innerHTML = fbBotPng
+          ? `<img src="${fbBotPng}" alt="Ornamen Bawah" class="w-full h-full object-contain object-left-bottom">`
+          : `<svg viewBox="0 0 160 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="115" rx="24" ry="11" transform="rotate(-45 32 115)" fill="#4f6d55"/><ellipse cx="58" cy="135" rx="22" ry="10" transform="rotate(-15 58 135)" fill="#628268"/><ellipse cx="22" cy="145" rx="20" ry="10" transform="rotate(20 22 145)" fill="#3e5944"/><circle cx="38" cy="95" r="22" fill="#f8fafc"/><circle cx="38" cy="95" r="13" fill="#e2e8f0"/><circle cx="38" cy="95" r="6" fill="#fef08a"/><circle cx="62" cy="115" r="18" fill="#ffffff"/><circle cx="62" cy="115" r="10" fill="#f1f5f9"/><circle cx="62" cy="115" r="5" fill="#fde047"/><circle cx="24" cy="126" r="17" fill="#f8fafc"/><circle cx="24" cy="126" r="8" fill="#e2e8f0"/></svg>`;
+      }
     } else if (coverStyle === 'torn_paper') {
       const tpImg = document.getElementById('cover-tornpaper-photo-img');
       if (tpImg) tpImg.src = fallbackCouplePhoto;
+      const tpTopTxt = document.getElementById('cover-tornpaper-top-text');
+      const tpSubTxt = document.getElementById('cover-tornpaper-sub-text');
+      if (tpTopTxt) tpTopTxt.textContent = tplConfig.cover_tornpaper_top_text || 'The Wedding Of';
+      if (tpSubTxt) tpSubTxt.textContent = tplConfig.cover_tornpaper_sub_text || 'Tanpa mengurangi rasa hormat, kami mengundang Anda menghadiri acara pernikahan kami.';
+      const tpFlower = document.getElementById('cover-tornpaper-flower');
+      const tpFlowerPng = tplConfig.ornaments?.cover_tornpaper_flower_png || null;
+      if (tpFlower) {
+        tpFlower.innerHTML = tpFlowerPng
+          ? `<img src="${tpFlowerPng}" alt="Ornamen Bunga Kering" class="w-full h-full object-contain object-left">`
+          : `<svg viewBox="0 0 120 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 210 C32 160, 42 115, 58 60" stroke="#7c5d41" stroke-width="2.2" stroke-linecap="round"/><path d="M44 125 C64 110, 78 96, 92 78" stroke="#8f6e50" stroke-width="1.6" stroke-linecap="round"/><circle cx="58" cy="52" r="22" fill="#e8c476" fill-opacity="0.78"/><circle cx="46" cy="40" r="14" fill="#f3d89b" fill-opacity="0.85"/><circle cx="68" cy="42" r="13" fill="#dfb35c" fill-opacity="0.8"/><circle cx="58" cy="52" r="7" fill="#b48342"/><circle cx="90" cy="76" r="15" fill="#e8c476" fill-opacity="0.72"/><circle cx="90" cy="76" r="5" fill="#a87638"/><ellipse cx="32" cy="145" rx="14" ry="7" transform="rotate(-30 32 145)" fill="#9eb08c" fill-opacity="0.8"/><ellipse cx="52" cy="155" rx="14" ry="7" transform="rotate(20 52 155)" fill="#859873" fill-opacity="0.8"/></svg>`;
+      }
     }
 
     // Render Hiasan Atas & Bawah untuk Cover Variant D (botanical_minimal)

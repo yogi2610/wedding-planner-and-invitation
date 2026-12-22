@@ -1058,20 +1058,21 @@
         </div>
 
         <!-- Right Editorial Content -->
-        <div class="flex-1 min-w-0 flex flex-col justify-between items-center px-5 py-6 text-center">
-          <div class="space-y-1.5 pt-2">
-            <span class="text-[10px] uppercase tracking-[0.22em] text-[var(--text-tertiary)] block">Together with their families</span>
+        <div class="relative flex-1 min-w-0 flex flex-col justify-between items-center px-5 py-6 text-center">
+          <div id="cover-editorial-flower-ornament" class="absolute top-2 right-2 w-20 h-20 pointer-events-none z-10 empty:hidden"></div>
+          <div class="relative z-20 space-y-1.5 pt-2">
+            <span id="cover-editorial-top-text" class="text-[10px] uppercase tracking-[0.22em] text-[var(--text-tertiary)] block">Together with their families</span>
             <div id="cover-editorial-header-ornament" class="mx-auto flex items-center justify-center pointer-events-none empty:hidden"></div>
             <div id="cover-editorial-monogram" class="font-serif text-4xl sm:text-5xl italic font-semibold tracking-widest text-[var(--text-main)] leading-none">
               M &amp; M
             </div>
           </div>
 
-          <div class="w-full max-w-[210px] space-y-2.5 my-2">
+          <div class="relative z-20 w-full max-w-[210px] space-y-2.5 my-2">
             <div class="w-full aspect-[4/3] overflow-hidden border border-[var(--text-main)]/30 shadow-sm bg-stone-200">
               <img id="cover-editorial-photo-img" src="" alt="Foto Sampul" class="w-full h-full object-cover">
             </div>
-            <p class="font-serif italic text-xs text-[var(--text-secondary)] leading-snug">
+            <p id="cover-editorial-bottom-text" class="font-serif italic text-xs text-[var(--text-secondary)] leading-snug">
               Invite you to celebrate their wedding
             </p>
           </div>
@@ -1102,8 +1103,8 @@
         <!-- Gradient Scrim for Text Contrast -->
         <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.42) 50%, rgba(15, 23, 42, 0.14) 100%);"></div>
 
-        <!-- Top Right Botanical Leaf SVG -->
-        <div class="absolute top-0 right-0 w-36 h-36 pointer-events-none z-10 overflow-hidden opacity-90">
+        <!-- Top Right Botanical Leaf SVG / Custom PNG -->
+        <div id="cover-fullbleed-top-ornament" class="absolute top-0 right-0 w-36 h-36 pointer-events-none z-10 overflow-hidden opacity-90">
           <svg viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M180 10 C130 40, 95 75, 75 135" stroke="#4d6b53" stroke-width="2.2"/>
             <ellipse cx="145" cy="40" rx="22" ry="9" transform="rotate(-28 145 40)" fill="#6f8f75"/>
@@ -1115,8 +1116,8 @@
           </svg>
         </div>
 
-        <!-- Bottom Left White Floral Bouquet SVG -->
-        <div class="absolute bottom-24 left-0 w-36 h-40 pointer-events-none z-10 overflow-hidden opacity-95">
+        <!-- Bottom Left White Floral Bouquet SVG / Custom PNG -->
+        <div id="cover-fullbleed-bottom-ornament" class="absolute bottom-24 left-0 w-36 h-40 pointer-events-none z-10 overflow-hidden opacity-95">
           <svg viewBox="0 0 160 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="32" cy="115" rx="24" ry="11" transform="rotate(-45 32 115)" fill="#4f6d55"/>
             <ellipse cx="58" cy="135" rx="22" ry="10" transform="rotate(-15 58 135)" fill="#628268"/>
@@ -1134,7 +1135,7 @@
 
         <!-- Center Bottom Typography & Open Button -->
         <div class="relative z-20 px-6 pb-8 pt-10 text-center text-white space-y-3">
-          <span class="text-[10px] uppercase tracking-[0.28em] text-white/85 font-semibold block">The Wedding Of</span>
+          <span id="cover-fullbleed-top-text" class="text-[10px] uppercase tracking-[0.28em] text-white/85 font-semibold block">The Wedding Of</span>
           <div class="font-serif text-4xl sm:text-5xl font-bold leading-tight drop-shadow-md">
             <span id="cover-fullbleed-groom-name" class="block">Mempelai</span>
             <span class="text-2xl italic font-normal text-amber-300 block my-0.5">&amp;</span>
@@ -1172,8 +1173,8 @@
 
         <!-- Bottom Paper Section with Pressed Flower & Typography -->
         <div class="relative flex-1 flex flex-col justify-between px-6 py-4 overflow-hidden">
-          <!-- Pressed Botanical Flower SVG on Left -->
-          <div class="absolute left-0 top-2 bottom-2 w-28 pointer-events-none opacity-85">
+          <!-- Pressed Botanical Flower SVG / Custom PNG on Left -->
+          <div id="cover-tornpaper-flower" class="absolute left-0 top-2 bottom-2 w-28 pointer-events-none opacity-90">
             <svg viewBox="0 0 120 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M22 210 C32 160, 42 115, 58 60" stroke="#7c5d41" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M44 125 C64 110, 78 96, 92 78" stroke="#8f6e50" stroke-width="1.6" stroke-linecap="round"/>
@@ -1190,11 +1191,11 @@
 
           <!-- Text & Guest Box -->
           <div class="relative z-10 pl-16 sm:pl-20 text-center space-y-2 pt-2">
-            <span class="text-[9px] uppercase tracking-[0.26em] text-[var(--accent-color,#b48342)] font-bold block">The Wedding Of</span>
+            <span id="cover-tornpaper-top-text" class="text-[9px] uppercase tracking-[0.26em] text-[var(--accent-color,#b48342)] font-bold block">The Wedding Of</span>
             <h1 id="cover-tornpaper-couple-name" class="font-serif text-3xl sm:text-4xl italic font-bold text-[var(--text-main)] leading-tight">
               Mempelai &amp; Mempelai
             </h1>
-            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+            <p id="cover-tornpaper-sub-text" class="text-[11px] text-[var(--text-secondary)] leading-relaxed">
               Tanpa mengurangi rasa hormat, kami mengundang Anda menghadiri acara pernikahan kami.
             </p>
           </div>
