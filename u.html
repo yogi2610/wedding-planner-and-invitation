@@ -1045,6 +1045,176 @@
         </div>
 
       </div>
+
+      <!-- =================================================================== -->
+      <!-- COVER VARIANT E: EDITORIAL MAJALAH / GARIS VERTIKAL (editorial_split) -->
+      <!-- =================================================================== -->
+      <div id="cover-layout-editorial" class="hidden relative z-20 flex-1 w-full h-full flex overflow-hidden" style="background-color: var(--bg-main, #FBF8F3);">
+        <!-- Left Vertical Strip -->
+        <div class="w-12 sm:w-14 shrink-0 border-r border-[var(--accent-color,#b48342)]/35 flex items-center justify-center py-6 px-1">
+          <h1 id="cover-editorial-vertical-name" class="font-serif text-2xl sm:text-3xl italic font-semibold tracking-wide text-[var(--text-main)] whitespace-nowrap" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+            Mempelai &amp; Mempelai
+          </h1>
+        </div>
+
+        <!-- Right Editorial Content -->
+        <div class="flex-1 min-w-0 flex flex-col justify-between items-center px-5 py-6 text-center">
+          <div class="space-y-1.5 pt-2">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-[var(--text-tertiary)] block">Together with their families</span>
+            <div id="cover-editorial-header-ornament" class="mx-auto flex items-center justify-center pointer-events-none empty:hidden"></div>
+            <div id="cover-editorial-monogram" class="font-serif text-4xl sm:text-5xl italic font-semibold tracking-widest text-[var(--text-main)] leading-none">
+              M &amp; M
+            </div>
+          </div>
+
+          <div class="w-full max-w-[210px] space-y-2.5 my-2">
+            <div class="w-full aspect-[4/3] overflow-hidden border border-[var(--text-main)]/30 shadow-sm bg-stone-200">
+              <img id="cover-editorial-photo-img" src="" alt="Foto Sampul" class="w-full h-full object-cover">
+            </div>
+            <p class="font-serif italic text-xs text-[var(--text-secondary)] leading-snug">
+              Invite you to celebrate their wedding
+            </p>
+          </div>
+
+          <div class="w-full space-y-2.5 pb-1">
+            <div class="border-t border-[var(--accent-color,#b48342)]/30 pt-2.5 space-y-0.5">
+              <span class="text-[9px] uppercase tracking-[0.2em] text-[var(--text-tertiary)] block">Kepada Yth.</span>
+              <p id="cover-editorial-guest-name" class="font-serif text-lg font-bold text-[var(--text-main)] leading-snug truncate">Tamu Kehormatan</p>
+            </div>
+            <button
+              id="btn-editorial-open"
+              type="button"
+              class="w-full py-2.5 px-5 rounded-full gold-gradient-bg text-slate-950 font-bold text-xs tracking-wide shadow-md hover:opacity-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="mail-open" class="w-4 h-4 text-slate-950"></i>
+              <span>Buka Undangan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- COVER VARIANT F: FULL-BLEED FOTO + ORNAMEN DAUN/BUNGA (fullbleed_floral) -->
+      <!-- =================================================================== -->
+      <div id="cover-layout-fullbleed" class="hidden relative z-20 flex-1 w-full h-full flex flex-col justify-end overflow-hidden bg-slate-900">
+        <!-- Full Bleed Photo -->
+        <img id="cover-fullbleed-photo-img" src="" alt="Foto Sampul" class="absolute inset-0 w-full h-full object-cover">
+        <!-- Gradient Scrim for Text Contrast -->
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.42) 50%, rgba(15, 23, 42, 0.14) 100%);"></div>
+
+        <!-- Top Right Botanical Leaf SVG -->
+        <div class="absolute top-0 right-0 w-36 h-36 pointer-events-none z-10 overflow-hidden opacity-90">
+          <svg viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M180 10 C130 40, 95 75, 75 135" stroke="#4d6b53" stroke-width="2.2"/>
+            <ellipse cx="145" cy="40" rx="22" ry="9" transform="rotate(-28 145 40)" fill="#6f8f75"/>
+            <ellipse cx="122" cy="65" rx="24" ry="10" transform="rotate(-35 122 65)" fill="#85a68b"/>
+            <ellipse cx="102" cy="92" rx="22" ry="9" transform="rotate(-42 102 92)" fill="#5c7d63"/>
+            <ellipse cx="158" cy="66" rx="19" ry="8" transform="rotate(15 158 66)" fill="#5c7d63"/>
+            <ellipse cx="136" cy="94" rx="20" ry="8" transform="rotate(10 136 94)" fill="#7a9b80"/>
+            <ellipse cx="116" cy="118" rx="18" ry="8" transform="rotate(5 116 118)" fill="#96b59b"/>
+          </svg>
+        </div>
+
+        <!-- Bottom Left White Floral Bouquet SVG -->
+        <div class="absolute bottom-24 left-0 w-36 h-40 pointer-events-none z-10 overflow-hidden opacity-95">
+          <svg viewBox="0 0 160 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="115" rx="24" ry="11" transform="rotate(-45 32 115)" fill="#4f6d55"/>
+            <ellipse cx="58" cy="135" rx="22" ry="10" transform="rotate(-15 58 135)" fill="#628268"/>
+            <ellipse cx="22" cy="145" rx="20" ry="10" transform="rotate(20 22 145)" fill="#3e5944"/>
+            <circle cx="38" cy="95" r="22" fill="#f8fafc"/>
+            <circle cx="38" cy="95" r="13" fill="#e2e8f0"/>
+            <circle cx="38" cy="95" r="6" fill="#fef08a"/>
+            <circle cx="62" cy="115" r="18" fill="#ffffff"/>
+            <circle cx="62" cy="115" r="10" fill="#f1f5f9"/>
+            <circle cx="62" cy="115" r="5" fill="#fde047"/>
+            <circle cx="24" cy="126" r="17" fill="#f8fafc"/>
+            <circle cx="24" cy="126" r="8" fill="#e2e8f0"/>
+          </svg>
+        </div>
+
+        <!-- Center Bottom Typography & Open Button -->
+        <div class="relative z-20 px-6 pb-8 pt-10 text-center text-white space-y-3">
+          <span class="text-[10px] uppercase tracking-[0.28em] text-white/85 font-semibold block">The Wedding Of</span>
+          <div class="font-serif text-4xl sm:text-5xl font-bold leading-tight drop-shadow-md">
+            <span id="cover-fullbleed-groom-name" class="block">Mempelai</span>
+            <span class="text-2xl italic font-normal text-amber-300 block my-0.5">&amp;</span>
+            <span id="cover-fullbleed-bride-name" class="block">Mempelai</span>
+          </div>
+
+          <div class="pt-1 space-y-0.5">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-white/75 block">Kepada Yth.</span>
+            <p id="cover-fullbleed-guest-name" class="font-serif text-xl font-bold text-white leading-snug drop-shadow-xs">Tamu Kehormatan</p>
+          </div>
+
+          <button
+            id="btn-fullbleed-open"
+            type="button"
+            class="mt-2 py-2.5 px-7 rounded-full gold-gradient-bg text-slate-950 font-bold text-xs tracking-wide shadow-xl hover:opacity-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="mail-open" class="w-4 h-4 text-slate-950"></i>
+            <span>Buka Undangan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- COVER VARIANT G: KERTAS SOBEK & PRESSED FLOWER (torn_paper)         -->
+      <!-- =================================================================== -->
+      <div id="cover-layout-tornpaper" class="hidden relative z-20 flex-1 w-full h-full flex flex-col overflow-hidden" style="background-color: var(--bg-main, #F6F1E9);">
+        <!-- Top Photo Area -->
+        <div class="relative h-[44%] w-full shrink-0 overflow-hidden bg-stone-200">
+          <img id="cover-tornpaper-photo-img" src="" alt="Foto Sampul" class="w-full h-full object-cover">
+          <!-- Torn Paper Deckled Edge SVG -->
+          <svg class="absolute -bottom-1 left-0 w-full h-9 pointer-events-none" viewBox="0 0 400 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 24 L18 17 L34 26 L56 14 L78 23 L102 12 L126 25 L148 16 L172 24 L196 13 L218 22 L242 15 L268 26 L292 14 L318 23 L344 15 L370 25 L388 18 L400 22 L400 40 L0 40 Z" fill="var(--bg-main, #F6F1E9)" />
+          </svg>
+        </div>
+
+        <!-- Bottom Paper Section with Pressed Flower & Typography -->
+        <div class="relative flex-1 flex flex-col justify-between px-6 py-4 overflow-hidden">
+          <!-- Pressed Botanical Flower SVG on Left -->
+          <div class="absolute left-0 top-2 bottom-2 w-28 pointer-events-none opacity-85">
+            <svg viewBox="0 0 120 220" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 210 C32 160, 42 115, 58 60" stroke="#7c5d41" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M44 125 C64 110, 78 96, 92 78" stroke="#8f6e50" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="58" cy="52" r="22" fill="#e8c476" fill-opacity="0.78"/>
+              <circle cx="46" cy="40" r="14" fill="#f3d89b" fill-opacity="0.85"/>
+              <circle cx="68" cy="42" r="13" fill="#dfb35c" fill-opacity="0.8"/>
+              <circle cx="58" cy="52" r="7" fill="#b48342"/>
+              <circle cx="90" cy="76" r="15" fill="#e8c476" fill-opacity="0.72"/>
+              <circle cx="90" cy="76" r="5" fill="#a87638"/>
+              <ellipse cx="32" cy="145" rx="14" ry="7" transform="rotate(-30 32 145)" fill="#9eb08c" fill-opacity="0.8"/>
+              <ellipse cx="52" cy="155" rx="14" ry="7" transform="rotate(20 52 155)" fill="#859873" fill-opacity="0.8"/>
+            </svg>
+          </div>
+
+          <!-- Text & Guest Box -->
+          <div class="relative z-10 pl-16 sm:pl-20 text-center space-y-2 pt-2">
+            <span class="text-[9px] uppercase tracking-[0.26em] text-[var(--accent-color,#b48342)] font-bold block">The Wedding Of</span>
+            <h1 id="cover-tornpaper-couple-name" class="font-serif text-3xl sm:text-4xl italic font-bold text-[var(--text-main)] leading-tight">
+              Mempelai &amp; Mempelai
+            </h1>
+            <p class="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+              Tanpa mengurangi rasa hormat, kami mengundang Anda menghadiri acara pernikahan kami.
+            </p>
+          </div>
+
+          <div class="relative z-10 pl-16 sm:pl-20 text-center space-y-2.5 pb-2">
+            <div class="space-y-0.5">
+              <span class="text-[9px] uppercase tracking-[0.18em] text-[var(--text-tertiary)] block">Kepada Yth.</span>
+              <p id="cover-tornpaper-guest-name" class="font-serif text-lg font-bold text-[var(--text-main)] leading-snug">Tamu Kehormatan</p>
+            </div>
+            <button
+              id="btn-tornpaper-open"
+              type="button"
+              class="w-full py-2.5 px-5 rounded-full gold-gradient-bg text-slate-950 font-bold text-xs tracking-wide shadow-md hover:opacity-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i data-lucide="mail-open" class="w-4 h-4 text-slate-950"></i>
+              <span>Buka Undangan</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- AUDIO BACKGROUND ELEMENT -->

@@ -1098,6 +1098,9 @@ class InvitationEngine {
     const layoutCollage = document.getElementById('cover-layout-collage');
     const layoutEnvelope = document.getElementById('cover-layout-envelope');
     const layoutBotanical = document.getElementById('cover-layout-botanical');
+    const layoutEditorial = document.getElementById('cover-layout-editorial');
+    const layoutFullbleed = document.getElementById('cover-layout-fullbleed');
+    const layoutTornpaper = document.getElementById('cover-layout-tornpaper');
 
     const tplConfig = this.template?.config_json || {};
     const custom = this.wedding?.custom_theme_json || {};
@@ -1117,16 +1120,44 @@ class InvitationEngine {
     const dimLevel = Math.max(0, Math.min(85, Number(rawDim) || 0));
     const bgOverlayEl = document.getElementById('cover-bg-photo-overlay');
 
-    // 0. Switch Layout Variant (Classic vs Single Blur-Scroll vs Envelope vs Botanical Minimal)
+    // 0. Switch Layout Variant (Classic vs Collage vs Envelope vs Botanical vs Editorial vs Fullbleed vs Tornpaper)
     if (coverScreen) {
-      coverScreen.classList.remove('is-classic-mode', 'is-collage-mode', 'is-envelope-mode', 'is-botanical-mode');
-      const modeClass = coverStyle === 'collage_scroll' ? 'collage' : (coverStyle === 'envelope' ? 'envelope' : (coverStyle === 'botanical_minimal' ? 'botanical' : 'classic'));
+      coverScreen.classList.remove('is-classic-mode', 'is-collage-mode', 'is-envelope-mode', 'is-botanical-mode', 'is-editorial-mode', 'is-fullbleed-mode', 'is-tornpaper-mode');
+      const modeMap = {
+        collage_scroll: 'collage',
+        envelope: 'envelope',
+        botanical_minimal: 'botanical',
+        editorial_split: 'editorial',
+        fullbleed_floral: 'fullbleed',
+        torn_paper: 'tornpaper'
+      };
+      const modeClass = modeMap[coverStyle] || 'classic';
       coverScreen.classList.add(`is-${modeClass}-mode`);
     }
     if (layoutClassic) layoutClassic.classList.toggle('hidden', coverStyle !== 'classic');
     if (layoutCollage) layoutCollage.classList.toggle('hidden', coverStyle !== 'collage_scroll');
     if (layoutEnvelope) layoutEnvelope.classList.toggle('hidden', coverStyle !== 'envelope');
     if (layoutBotanical) layoutBotanical.classList.toggle('hidden', coverStyle !== 'botanical_minimal');
+    if (layoutEditorial) layoutEditorial.classList.toggle('hidden', coverStyle !== 'editorial_split');
+    if (layoutFullbleed) layoutFullbleed.classList.toggle('hidden', coverStyle !== 'fullbleed_floral');
+    if (layoutTornpaper) layoutTornpaper.classList.toggle('hidden', coverStyle !== 'torn_paper');
+
+    // Sync photo untuk 3 cover baru (editorial_split, fullbleed_floral, torn_paper)
+    const fallbackCouplePhoto = coverPhoto || this.wedding?.groom_photo || this.wedding?.bride_photo || 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80';
+    if (coverStyle === 'editorial_split') {
+      const edImg = document.getElementById('cover-editorial-photo-img');
+      if (edImg) edImg.src = fallbackCouplePhoto;
+      const gNick = (this.wedding?.groom_nickname || 'Pria').trim();
+      const bNick = (this.wedding?.bride_nickname || 'Wanita').trim();
+      const monoEl = document.getElementById('cover-editorial-monogram');
+      if (monoEl) monoEl.textContent = `${gNick.charAt(0).toUpperCase()} ${bNick.charAt(0).toUpperCase()}`;
+    } else if (coverStyle === 'fullbleed_floral') {
+      const fbImg = document.getElementById('cover-fullbleed-photo-img');
+      if (fbImg) fbImg.src = fallbackCouplePhoto;
+    } else if (coverStyle === 'torn_paper') {
+      const tpImg = document.getElementById('cover-tornpaper-photo-img');
+      if (tpImg) tpImg.src = fallbackCouplePhoto;
+    }
 
     // Render Hiasan Atas & Bawah untuk Cover Variant D (botanical_minimal)
     if (coverStyle === 'botanical_minimal') {
@@ -1181,7 +1212,7 @@ class InvitationEngine {
     }
 
     // 1. Background Cover: theme_default | lava_lamp | photo
-    const isCleanMinimalCover = coverStyle === 'collage_scroll' || coverStyle === 'botanical_minimal';
+    const isCleanMinimalCover = ['collage_scroll', 'botanical_minimal', 'editorial_split', 'fullbleed_floral', 'torn_paper'].includes(coverStyle);
     const usePhotoBg = Boolean(coverPhoto && coverPhotoAsBg && !isCleanMinimalCover);
 
     // Cek apakah background default tema (Admin) memakai video/gambar custom cover atau mewarisi background tema
@@ -1436,7 +1467,7 @@ class InvitationEngine {
 
     // Cover Header Logo / Ornament (Ilustrasi / Logo Monogram dengan pilihan bentuk bawaan)
     const logoShape = custom.cover_logo_shape || tplConfig.cover_logo_shape || 'original';
-    ['cover-header-ornament', 'cover-collage-header-ornament', 'cover-envelope-header-ornament', 'cover-botanical-header-ornament'].forEach(elId => {
+    ['cover-header-ornament', 'cover-collage-header-ornament', 'cover-envelope-header-ornament', 'cover-botanical-header-ornament', 'cover-editorial-header-ornament'].forEach(elId => {
       const hdrEl = document.getElementById(elId);
       if (!hdrEl) return;
       if (coverHeaderPng) {
@@ -1527,7 +1558,7 @@ class InvitationEngine {
     };
 
     const activeCoverStyle = custom.cover_style || tplConfig.cover_style || 'classic';
-    if (activeCoverStyle === 'botanical_minimal') {
+    if (['botanical_minimal', 'editorial_split', 'fullbleed_floral', 'torn_paper'].includes(activeCoverStyle)) {
       Object.values(coverSlots).forEach(s => { if (s) s.innerHTML = ''; });
     } else {
       renderCornersTo(coverSlots);
@@ -2329,28 +2360,26 @@ class InvitationEngine {
 
     document.title = `Undangan Pernikahan ${couple} — MenikahBersama | Wedding Planner & Undangan Digital`;
 
-    // Sync teks ke Classic, Collage Scroll, Envelope & Botanical Minimal (tanpa tanggal di cover)
-    ['cover-couple-name', 'cover-collage-couple-name', 'cover-envelope-couple-name', 'cover-botanical-couple-name'].forEach(id => {
+    // Sync teks ke seluruh varian cover (tanpa tanggal di cover)
+    ['cover-couple-name', 'cover-collage-couple-name', 'cover-envelope-couple-name', 'cover-botanical-couple-name', 'cover-editorial-vertical-name', 'cover-tornpaper-couple-name'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = couple;
     });
-    ['cover-guest-name', 'cover-collage-guest-name', 'cover-envelope-guest-name', 'cover-botanical-guest-name'].forEach(id => {
+    const fbGroom = document.getElementById('cover-fullbleed-groom-name');
+    const fbBride = document.getElementById('cover-fullbleed-bride-name');
+    if (fbGroom) fbGroom.textContent = groom;
+    if (fbBride) fbBride.textContent = bride;
+
+    ['cover-guest-name', 'cover-collage-guest-name', 'cover-envelope-guest-name', 'cover-botanical-guest-name', 'cover-editorial-guest-name', 'cover-fullbleed-guest-name', 'cover-tornpaper-guest-name'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = this.guestName;
     });
 
-    // Tombol Buka Undangan (Classic, Collage click fallback, Envelope Wax Seal & Botanical Minimal)
-    const openBtn = document.getElementById('btn-open-invitation');
-    if (openBtn) openBtn.onclick = () => this.openInvitation();
-
-    const collageBtn = document.getElementById('btn-collage-scroll-open');
-    if (collageBtn) collageBtn.onclick = () => this.openInvitation();
-
-    const envelopeBtn = document.getElementById('btn-envelope-open');
-    if (envelopeBtn) envelopeBtn.onclick = () => this.openInvitation();
-
-    const botanicalBtn = document.getElementById('btn-botanical-open');
-    if (botanicalBtn) botanicalBtn.onclick = () => this.openInvitation();
+    // Tombol Buka Undangan untuk seluruh varian cover
+    ['btn-open-invitation', 'btn-collage-scroll-open', 'btn-envelope-open', 'btn-botanical-open', 'btn-editorial-open', 'btn-fullbleed-open', 'btn-tornpaper-open'].forEach(btnId => {
+      const btn = document.getElementById(btnId);
+      if (btn) btn.onclick = () => this.openInvitation();
+    });
 
     // Gesture Scroll ke Bawah / Swipe Up untuk Cover Mode Collage Scroll
     this.initCollageScrollGesture();

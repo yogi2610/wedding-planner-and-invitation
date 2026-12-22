@@ -230,6 +230,27 @@
             </p>
           </div>
 
+          <!-- Ceklist Keunggulan Produk (Landing Page) -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700">Ceklist Keunggulan Produk (Landing Page)</label>
+                <p class="text-[11px] text-slate-500">Daftar fitur yang tampil pada kartu harga di halaman depan &amp; Live Preview.</p>
+              </div>
+              <button
+                type="button"
+                onclick="addFeatureItem()"
+                class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-bold cursor-pointer transition-colors"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Poin</span>
+              </button>
+            </div>
+            <div id="features-editor-list" class="space-y-2.5">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
           <!-- Action Save Button -->
           <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
             <button 
@@ -304,23 +325,8 @@
             </div>
 
             <!-- Features Summary -->
-            <div class="mt-4 space-y-2 text-xs text-slate-600">
-              <div class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-                <span>Smart Budget 7 Pos & Kalkulator Katering</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-                <span>Timeline 16 Tahap (Birokrasi KUA N1-N4)</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-                <span>Undangan Digital Bebas Pilih 8+ Desain</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-                <span>Unlimited Tamu & 1-Click WhatsApp Sender</span>
-              </div>
+            <div id="preview-features-list" class="mt-4 space-y-2 text-xs text-slate-600">
+              <!-- Rendered dynamically from featuresList -->
             </div>
 
             <!-- Button Preview -->
@@ -386,6 +392,112 @@
       admin_wa: '6281234567890'
     };
 
+    const DEFAULT_FEATURES = [
+      { title: 'Smart Budgeting 11 Pos Anggaran:', description: 'Vendor tracker, DP/termin, & Kalkulator Katering akurat.' },
+      { title: 'Timeline Checklist 16 Tahap & Dokumen KUA:', description: 'Lengkap dari H-12 hingga berkas KUA N1-N4, Puskesmas & D-Day.' },
+      { title: 'Undangan Digital Premium:', description: 'Bebas pilih berbagai Preset Desain Elegan dengan URL unik (/u/slug).' },
+      { title: 'Master Tamu & WhatsApp Generator:', description: '1-Click sebar tautan khusus nama tamu tanpa batas kuota.' },
+      { title: 'Smart RSVP Real-Time:', description: 'Tamu konfirmasi jumlah pax & ucapan doa langsung sinkron ke dashboard.' },
+      { title: 'Modul Perlengkapan Lengkap:', description: 'Kotak Seserahan, Seragam Bridesmaid, Panitia PIC, & Rundown Acara.' },
+      { title: 'Cetak Format A4:', description: 'Cetak Buku Tamu Meja Resepsi bersih & Rundown Acara untuk panitia lapangan.' }
+    ];
+
+    let featuresList = JSON.parse(JSON.stringify(DEFAULT_FEATURES));
+    let featuresRowId = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderFeaturesEditor() {
+      const container = document.getElementById('features-editor-list');
+      if (!container) return;
+      container.innerHTML = featuresList.map((f, idx) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Poin #${idx + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveFeatureItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-30 cursor-pointer" title="Geser Naik">
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="moveFeatureItem(${idx}, 1)" ${idx === featuresList.length - 1 ? 'disabled' : ''} class="p-1 rounded hover:bg-slate-200 text-slate-500 disabled:opacity-30 cursor-pointer" title="Geser Turun">
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="removeFeatureItem(${idx})" class="p-1 rounded hover:bg-rose-100 text-rose-600 cursor-pointer" title="Hapus Poin">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input
+              type="text"
+              value="${escapeHtml(f.title)}"
+              oninput="updateFeatureField(${idx}, 'title', this.value)"
+              placeholder="Judul poin (misal: Smart Budgeting:)"
+              class="sm:col-span-5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            >
+            <input
+              type="text"
+              value="${escapeHtml(f.description)}"
+              oninput="updateFeatureField(${idx}, 'description', this.value)"
+              placeholder="Deskripsi singkat keunggulan..."
+              class="sm:col-span-7 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            >
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderFeaturesPreview() {
+      const previewEl = document.getElementById('preview-features-list');
+      if (!previewEl) return;
+      if (featuresList.length === 0) {
+        previewEl.innerHTML = '<p class="text-[11px] text-slate-400 italic">Belum ada poin keunggulan.</p>';
+        return;
+      }
+      previewEl.innerHTML = featuresList.map(f => `
+        <div class="flex items-start gap-2">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <span>${f.title ? `<strong class="text-slate-800">${escapeHtml(f.title)}</strong> ` : ''}${escapeHtml(f.description)}</span>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    window.addFeatureItem = function() {
+      featuresList.push({ title: 'Fitur Baru:', description: 'Deskripsi keunggulan produk.' });
+      renderFeaturesEditor();
+      renderFeaturesPreview();
+    };
+
+    window.removeFeatureItem = function(idx) {
+      featuresList.splice(idx, 1);
+      renderFeaturesEditor();
+      renderFeaturesPreview();
+    };
+
+    window.moveFeatureItem = function(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= featuresList.length) return;
+      const tmp = featuresList[idx];
+      featuresList[idx] = featuresList[target];
+      featuresList[target] = tmp;
+      renderFeaturesEditor();
+      renderFeaturesPreview();
+    };
+
+    window.updateFeatureField = function(idx, key, val) {
+      if (!featuresList[idx]) return;
+      featuresList[idx][key] = val;
+      renderFeaturesPreview();
+    };
+
     // 2. Load Settings dari Supabase
     async function loadSettings() {
       const statusEl = document.getElementById('status-db-info');
@@ -415,6 +527,9 @@
         }
 
         populateForm();
+        await loadFeaturesFromSupabase();
+        renderFeaturesEditor();
+        renderFeaturesPreview();
         updateLivePreview();
 
       } catch (err) {
@@ -538,7 +653,38 @@
           throw error;
         }
 
-        showToast('Pengaturan harga berhasil disimpan!', 'success');
+        // Save Landing Page Features Checklist to planner_items (module_type = 'site_pricing_features')
+        const cleanFeatures = featuresList
+          .map(f => ({ title: String(f.title || '').trim(), description: String(f.description || '').trim() }))
+          .filter(f => f.title || f.description);
+
+        const featPayload = {
+          user_id: currentUser.id,
+          module_type: 'site_pricing_features',
+          title: 'Keunggulan Produk Landing Page',
+          subtitle: `${cleanFeatures.length} Poin`,
+          status_label: 'Aktif',
+          sort_order: 0,
+          meta_json: { features: cleanFeatures }
+        };
+
+        if (featuresRowId) {
+          const { error: fErr } = await client
+            .from('planner_items')
+            .update(featPayload)
+            .eq('id', featuresRowId);
+          if (fErr) throw fErr;
+        } else {
+          const { data: fData, error: fErr } = await client
+            .from('planner_items')
+            .insert([featPayload])
+            .select()
+            .single();
+          if (fErr) throw fErr;
+          if (fData) featuresRowId = fData.id;
+        }
+
+        showToast('Pengaturan harga & ceklist keunggulan berhasil disimpan!', 'success');
         await loadSettings();
 
       } catch (err) {
@@ -547,6 +693,29 @@
       } finally {
         saveBtn.disabled = false;
         saveText.textContent = 'Simpan Pengaturan Harga';
+      }
+    }
+
+    async function loadFeaturesFromSupabase() {
+      try {
+        const client = window.supabaseClient;
+        if (!client) return;
+        const { data, error } = await client
+          .from('planner_items')
+          .select('id, meta_json')
+          .eq('module_type', 'site_pricing_features')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (!error && data) {
+          featuresRowId = data.id;
+          if (Array.isArray(data.meta_json?.features) && data.meta_json.features.length > 0) {
+            featuresList = data.meta_json.features;
+          }
+        }
+      } catch (e) {
+        console.warn('Error loading pricing features:', e);
       }
     }
 

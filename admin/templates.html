@@ -854,6 +854,30 @@
                   <span class="text-[11px] text-slate-500 block mt-0.5">Latar belakang polos bersih dengan hiasan daun/bunga di sisi atas dan bawah teks mempelai (khusus aset dari Admin).</span>
                 </div>
               </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 cursor-pointer transition-all">
+                <input type="radio" name="master_cover_style" value="editorial_split" onchange="handleMasterCoverStyleChange('editorial_split')" class="mt-1 text-amber-600 accent-amber-600">
+                <div>
+                  <span class="text-xs font-bold text-slate-900 block">E. Cover Editorial Majalah (Garis Vertikal)</span>
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Nama mempelai memanjang vertikal di sisi kiri dengan garis pemisah tipis, monogram, dan foto bingkai editorial (khusus template Admin).</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 cursor-pointer transition-all">
+                <input type="radio" name="master_cover_style" value="fullbleed_floral" onchange="handleMasterCoverStyleChange('fullbleed_floral')" class="mt-1 text-amber-600 accent-amber-600">
+                <div>
+                  <span class="text-xs font-bold text-slate-900 block">F. Cover Full-Bleed Foto + Ornamen Daun &amp; Bunga</span>
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Foto penuh satu layar dengan scrim gelap lembut, aksen daun sudut kanan atas, buket bunga putih kiri bawah, dan tipografi elegan (khusus template Admin).</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 cursor-pointer transition-all">
+                <input type="radio" name="master_cover_style" value="torn_paper" onchange="handleMasterCoverStyleChange('torn_paper')" class="mt-1 text-amber-600 accent-amber-600">
+                <div>
+                  <span class="text-xs font-bold text-slate-900 block">G. Cover Kertas Sobek (Torn Paper &amp; Pressed Flower)</span>
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Foto di bagian atas dengan efek tepi kertas sobek yang menyatu ke kertas krem berhias bunga kering di sisi kiri (khusus template Admin).</span>
+                </div>
+              </label>
             </div>
           </div>
 
@@ -3486,7 +3510,8 @@
       const bgSection = document.getElementById('master-cover-bg-section');
       const collageBox = document.getElementById('master-cover-collage-box');
       const botanicalBox = document.getElementById('master-cover-botanical-settings');
-      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll' || style === 'botanical_minimal');
+      const hideBgStyles = ['collage_scroll', 'botanical_minimal', 'editorial_split', 'fullbleed_floral', 'torn_paper'];
+      if (bgSection) bgSection.classList.toggle('hidden', hideBgStyles.includes(style));
       if (collageBox) collageBox.classList.toggle('hidden', style !== 'collage_scroll');
       if (botanicalBox) botanicalBox.classList.toggle('hidden', style !== 'botanical_minimal');
     }

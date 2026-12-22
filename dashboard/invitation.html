@@ -3530,10 +3530,20 @@
       const collageBox = document.getElementById('user-cover-collage-box');
       const botanicalBadge = document.getElementById('user-botanical-info-badge');
       const botanicalNameEl = document.getElementById('user-botanical-info-name');
-      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll' || style === 'botanical_minimal');
+      const templateLockedCovers = ['botanical_minimal', 'editorial_split', 'fullbleed_floral', 'torn_paper'];
+      const isTemplateLocked = templateLockedCovers.includes(style);
+      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll' || isTemplateLocked);
       if (collageBox) collageBox.classList.toggle('hidden', style !== 'collage_scroll');
-      if (botanicalBadge) botanicalBadge.classList.toggle('hidden', style !== 'botanical_minimal');
-      if (botanicalNameEl) botanicalNameEl.textContent = customTheme.cover_botanical_name || 'Floral Minimalist';
+      if (botanicalBadge) botanicalBadge.classList.toggle('hidden', !isTemplateLocked);
+      if (botanicalNameEl) {
+        const labelMap = {
+          botanical_minimal: customTheme.cover_botanical_name || 'Minimalist Floral',
+          editorial_split: 'Cover Editorial Majalah (Garis Vertikal)',
+          fullbleed_floral: 'Cover Full-Bleed Foto + Ornamen Daun & Bunga',
+          torn_paper: 'Cover Kertas Sobek (Torn Paper & Pressed Flower)'
+        };
+        botanicalNameEl.textContent = labelMap[style] || 'Template Bawaan Admin';
+      }
     }
 
     function handleUserCoverBgModeChange(mode) {
