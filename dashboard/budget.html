@@ -278,35 +278,38 @@
 
       </div>
 
-      <!-- Diagram Donat Split CPP vs CPW vs Bersama -->
-      <div class="bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-8 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-stone-100">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Pembagian Anggaran: CPP vs CPW vs Bersama</h3>
-            <p class="text-xs text-slate-500 mt-1">
-              Visualisasi proporsi alokasi biaya antara Pihak Pria (CPP), Pihak Wanita (CPW), dan Tabungan Bersama berdasarkan kolom Sumber Dana.
-            </p>
-          </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 self-start sm:self-auto shrink-0">
-            <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-amber-700"></i>
-            <span>Funding Distribution</span>
-          </span>
-        </div>
+      <!-- Grid 2 Grafik Berdampingan: Donat Sumber Dana & Pie Pembagian Pos -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center mt-5 sm:mt-6">
-          <!-- Left: Donut Canvas -->
-          <div class="lg:col-span-5 flex items-center justify-center p-2">
-            <div class="relative w-full max-w-[220px] sm:max-w-[240px] h-[220px] sm:h-[240px]">
-              <canvas id="donut-split-chart"></canvas>
-              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Total Biaya</span>
-                <span class="text-xs sm:text-sm font-black text-slate-900 font-mono" id="donut-center-total">Rp 0</span>
+        <!-- Diagram Donat Split CPP vs CPW vs Bersama -->
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100">
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900">Pembagian Anggaran: CPP vs CPW vs Bersama</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                Proporsi alokasi biaya Pihak Pria (CPP), Pihak Wanita (CPW), dan Tabungan Bersama.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200 self-start sm:self-auto shrink-0">
+              <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-amber-700"></i>
+              <span>Sumber Dana</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-5 flex-1">
+            <!-- Left: Donut Canvas -->
+            <div class="md:col-span-5 flex items-center justify-center p-1">
+              <div class="relative w-full max-w-[200px] sm:max-w-[215px] h-[200px] sm:h-[215px]">
+                <canvas id="donut-split-chart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-2">
+                  <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Total Biaya</span>
+                  <span class="text-xs sm:text-sm font-black text-slate-900 font-mono" id="donut-center-total">Rp 0</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Right: Detailed Breakdown Cards -->
-          <div class="lg:col-span-7 space-y-3">
+            <!-- Right: Detailed Breakdown Cards -->
+            <div class="md:col-span-7 space-y-2.5">
             
             <!-- CPP Card -->
             <div class="p-3 sm:p-3.5 rounded-2xl bg-sky-50/60 border border-sky-200 flex items-center justify-between gap-2">
@@ -369,6 +372,40 @@
 
           </div>
         </div>
+        </div>
+
+        <!-- Diagram Pie Pembagian Anggaran Per Pos -->
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100">
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900">Pembagian Anggaran Per Pos</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">
+                Mengetahui pos pengeluaran mana yang menyerap porsi anggaran paling besar.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-900 border border-rose-200 self-start sm:self-auto shrink-0">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-rose-600"></i>
+              <span>Alokasi Pos</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mt-5 flex-1">
+            <!-- Left: Pie Canvas -->
+            <div class="md:col-span-5 flex items-center justify-center p-1">
+              <div class="relative w-full max-w-[200px] sm:max-w-[215px] h-[200px] sm:h-[215px]">
+                <canvas id="pie-category-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right: Custom Sorted Legend -->
+            <div class="md:col-span-7">
+              <div id="category-pie-legend" class="space-y-1.5 max-h-[240px] overflow-y-auto pr-1">
+                <p class="text-xs text-slate-400 italic text-center py-6">Memuat rincian pos anggaran...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Panel Interaktif Kalkulator Porsi Katering (Buffet vs Gubukan) -->
@@ -502,13 +539,17 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-2 w-full lg:w-auto">
             <!-- Filter Kategori -->
             <select id="filter-category" class="w-full lg:w-auto px-3 py-2.5 sm:py-2 rounded-xl border border-stone-200 text-xs font-semibold text-slate-700 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
-              <option value="all">Semua Kategori (7 Pos)</option>
+              <option value="all">Semua Kategori (11 Pos)</option>
               <option value="Katering">Katering</option>
               <option value="Venue">Venue</option>
               <option value="Dekorasi">Dekorasi</option>
-              <option value="MUA & Busana">MUA & Busana</option>
+              <option value="MUA">MUA (Make Up Artist)</option>
+              <option value="Busana">Busana &amp; Attire</option>
               <option value="Dokumentasi">Dokumentasi</option>
-              <option value="Seserahan & KUA">Seserahan & KUA</option>
+              <option value="Seserahan">Seserahan</option>
+              <option value="KUA">KUA &amp; Administrasi</option>
+              <option value="Mahar">Mahar</option>
+              <option value="Honeymoon">Honeymoon</option>
               <option value="Dana Darurat">Dana Darurat</option>
               <option value="Lainnya">Lainnya / Ekstra</option>
             </select>
@@ -717,9 +758,13 @@
               <option value="Katering">Katering</option>
               <option value="Venue">Venue</option>
               <option value="Dekorasi">Dekorasi</option>
-              <option value="MUA & Busana">MUA & Busana</option>
+              <option value="MUA">MUA (Make Up Artist)</option>
+              <option value="Busana">Busana &amp; Attire</option>
               <option value="Dokumentasi">Dokumentasi</option>
-              <option value="Seserahan & KUA">Seserahan & KUA</option>
+              <option value="Seserahan">Seserahan</option>
+              <option value="KUA">KUA &amp; Administrasi</option>
+              <option value="Mahar">Mahar</option>
+              <option value="Honeymoon">Honeymoon</option>
               <option value="Dana Darurat">Dana Darurat</option>
               <option value="Lainnya">Lainnya / Ekstra</option>
             </select>
@@ -888,6 +933,7 @@
     let userTotalBudget = 0;
     let userManualEstimate = 0;
     let donutChart = null;
+    let categoryPieChart = null;
 
     async function initPage() {
       // Couple info on sidebar
@@ -1072,8 +1118,9 @@
         `;
       }
 
-      // Update Donut Chart & Funding Details
+      // Update Donut Chart & Category Pie Chart
       renderDonutChart(cppAmount, cpwAmount, bersamaAmount, cppCount, cpwCount, bersamaCount);
+      renderCategoryPieChart();
       lucide.createIcons();
     }
 
@@ -1145,6 +1192,112 @@
                 callbacks: {
                   label: function(context) {
                     if (grandTotal === 0) return 'Belum ada data pengeluaran';
+                    const val = context.raw || 0;
+                    const pct = Math.round((val / grandTotal) * 100);
+                    return ` ${context.label}: ${formatRupiah(val)} (${pct}%)`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // 5B. Render Pie Chart Pembagian Pos Anggaran (Terurut Terbesar -> Terkecil)
+    function renderCategoryPieChart() {
+      const CATEGORY_COLORS = {
+        'Katering': '#f59e0b',
+        'Venue': '#0ea5e9',
+        'Dekorasi': '#ec4899',
+        'MUA': '#a855f7',
+        'Busana': '#6366f1',
+        'Dokumentasi': '#14b8a6',
+        'Seserahan': '#f97316',
+        'KUA': '#10b981',
+        'Mahar': '#eab308',
+        'Honeymoon': '#ef4444',
+        'Dana Darurat': '#64748b',
+        'Lainnya': '#94a3b8',
+        'MUA & Busana': '#8b5cf6',
+        'Seserahan & KUA': '#34d399'
+      };
+      const FALLBACK_PALETTE = ['#06b6d4', '#84cc16', '#f43f5e', '#8b5cf6', '#d97706'];
+
+      const totalsByCategory = {};
+      let grandTotal = 0;
+
+      budgetsList.forEach(item => {
+        const val = Number(item.actual_amount) > 0 ? Number(item.actual_amount) : (Number(item.estimated_amount) || 0);
+        if (val <= 0) return;
+        const cat = item.category || 'Lainnya';
+        totalsByCategory[cat] = (totalsByCategory[cat] || 0) + val;
+        grandTotal += val;
+      });
+
+      const sortedEntries = Object.entries(totalsByCategory).sort((a, b) => b[1] - a[1]);
+      const legendEl = document.getElementById('category-pie-legend');
+      const ctx = document.getElementById('pie-category-chart')?.getContext('2d');
+
+      if (legendEl) {
+        if (sortedEntries.length === 0) {
+          legendEl.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-6">Belum ada item anggaran. Tambahkan pos pengeluaran untuk melihat grafik.</p>`;
+        } else {
+          legendEl.innerHTML = sortedEntries.map(([cat, amount], idx) => {
+            const color = CATEGORY_COLORS[cat] || FALLBACK_PALETTE[idx % FALLBACK_PALETTE.length];
+            const pct = grandTotal > 0 ? Math.round((amount / grandTotal) * 100) : 0;
+            return `
+              <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border ${idx === 0 ? 'bg-amber-50/70 border-amber-200' : 'bg-stone-50/70 border-stone-200/70'}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${color}"></span>
+                  <span class="text-xs font-bold text-slate-800 truncate">${cat}</span>
+                  ${idx === 0 ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-600 text-white shrink-0">Terbesar</span>' : ''}
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-xs font-bold text-slate-900 font-mono">${formatRupiah(amount)}</span>
+                  <span class="text-[10px] font-bold text-slate-500 ml-1">(${pct}%)</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      if (!ctx) return;
+
+      const labels = sortedEntries.length > 0 ? sortedEntries.map(e => e[0]) : ['Belum Ada Data'];
+      const dataVals = sortedEntries.length > 0 ? sortedEntries.map(e => e[1]) : [1];
+      const bgColors = sortedEntries.length > 0
+        ? sortedEntries.map(([cat], idx) => CATEGORY_COLORS[cat] || FALLBACK_PALETTE[idx % FALLBACK_PALETTE.length])
+        : ['#e2e8f0'];
+
+      if (categoryPieChart) {
+        categoryPieChart.data.labels = labels;
+        categoryPieChart.data.datasets[0].data = dataVals;
+        categoryPieChart.data.datasets[0].backgroundColor = bgColors;
+        categoryPieChart.update();
+      } else {
+        categoryPieChart = new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: labels,
+            datasets: [{
+              data: dataVals,
+              backgroundColor: bgColors,
+              borderWidth: 2,
+              borderColor: '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    if (grandTotal === 0) return 'Belum ada data anggaran';
                     const val = context.raw || 0;
                     const pct = Math.round((val / grandTotal) * 100);
                     return ` ${context.label}: ${formatRupiah(val)} (${pct}%)`;
