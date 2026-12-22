@@ -862,9 +862,6 @@
           <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main,#2C352E)] leading-tight" id="cover-couple-name">
             Mempelai & Mempelai
           </h1>
-          <p class="text-xs text-[var(--text-secondary)] font-serif italic" id="cover-wedding-date">
-            Menuju Hari Bahagia
-          </p>
         </div>
 
         <!-- Adaptive Grand Cover Photo Frame (Fleksibel Mengikuti Tinggi Layar HP) -->
@@ -924,7 +921,6 @@
           <h1 id="cover-collage-couple-name" class="font-serif text-4xl font-bold tracking-tight text-[var(--text-main,#2C352E)] leading-tight">
             Mempelai & Mempelai
           </h1>
-          <p id="cover-collage-date" class="text-xs text-[var(--text-secondary)] font-serif italic">Menuju Hari Bahagia</p>
 
           <!-- Nama Terundang Langsung Tanpa Card -->
           <div class="pt-3 pb-1 space-y-0.5">
@@ -960,7 +956,6 @@
                 <h1 id="cover-envelope-couple-name" class="font-serif text-3xl sm:text-4xl font-bold text-[var(--text-main)] leading-tight">
                   Mempelai & Mempelai
                 </h1>
-                <p id="cover-envelope-date" class="text-[11px] font-serif italic text-[var(--text-secondary)]">Menuju Hari Bahagia</p>
               </div>
             </div>
             <!-- Gold Accent Trim V-Line -->
@@ -1004,6 +999,49 @@
             <i data-lucide="mail-open" class="w-6 h-6 text-slate-950"></i>
             <span class="text-[9px] font-extrabold uppercase tracking-wider leading-none mt-1">Buka</span>
           </button>
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- COVER VARIANT D: MINIMALIST FLORAL (HIASAN ATAS & BAWAH)            -->
+      <!-- =================================================================== -->
+      <div id="cover-layout-botanical" class="hidden relative z-20 flex-1 w-full h-full flex flex-col justify-between overflow-hidden" style="background-color: var(--bg-main, #FCFBF9);">
+        
+        <!-- Hiasan Atas (Top Botanical / Floral Ornament) -->
+        <div id="cover-botanical-top" class="relative z-10 w-full max-h-[175px] flex justify-center items-start pointer-events-none shrink-0 overflow-hidden">
+          <!-- Injected via invitation-core.js (Admin PNG or SVG Fallback) -->
+        </div>
+
+        <!-- Center Minimalist Typography & Guest Greeting -->
+        <div class="relative z-20 flex-1 flex flex-col items-center justify-center px-6 py-4 text-center space-y-3">
+          <div id="cover-botanical-header-ornament" class="mx-auto flex items-center justify-center pointer-events-none empty:hidden mb-1"></div>
+          <span class="text-[10px] uppercase tracking-[0.3em] text-[var(--accent-color,#b48342)] font-semibold block">The Wedding Of</span>
+          <h1 id="cover-botanical-couple-name" class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main,#2C352E)] leading-tight">
+            Mempelai &amp; Mempelai
+          </h1>
+          <p class="text-xs text-[var(--text-secondary)] max-w-xs mx-auto leading-relaxed">
+            Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir dan memberikan doa restu pada hari pernikahan kami.
+          </p>
+
+          <div class="pt-2 space-y-1">
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[var(--text-tertiary)] block">Kepada Yth. Bapak/Ibu/Saudara/i:</span>
+            <p id="cover-botanical-guest-name" class="font-serif text-2xl font-bold text-[var(--text-main)] leading-snug">Tamu Kehormatan</p>
+          </div>
+
+          <button
+            id="btn-botanical-open"
+            type="button"
+            class="mt-2 py-2.5 px-7 rounded-full gold-gradient-bg text-slate-950 font-bold text-xs tracking-wide shadow-lg hover:opacity-95 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="mail-open" class="w-4 h-4 text-slate-950"></i>
+            <span>Buka Undangan</span>
+          </button>
+        </div>
+
+        <!-- Hiasan Bawah (Bottom Botanical / Floral Ornament) -->
+        <div id="cover-botanical-bottom" class="relative z-10 w-full max-h-[175px] flex justify-center items-end pointer-events-none shrink-0 overflow-hidden">
+          <!-- Injected via invitation-core.js (Admin PNG or SVG Fallback) -->
         </div>
 
       </div>
@@ -1243,6 +1281,17 @@
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
             <span>Petunjuk Arah Google Maps</span>
           </a>
+          <div id="resepsi-maps-embed-wrap" class="hidden w-full mt-2 rounded-2xl overflow-hidden border border-stone-200/70 shadow-xs relative z-10 bg-stone-100">
+            <iframe
+              id="resepsi-maps-iframe"
+              src=""
+              class="w-full h-44 border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              title="Peta Lokasi Resepsi"
+            ></iframe>
+          </div>
         </div>
 
       </section>
@@ -1346,7 +1395,7 @@
             <div class="grid grid-cols-2 gap-2">
               <label class="flex items-center gap-2 p-2.5 rounded-xl cursor-pointer transition-colors" style="background-color: var(--bg-main, #FCFBF9); color: var(--text-main); border: 1px solid rgba(180, 131, 66, 0.3);">
                 <input type="radio" name="rsvp_status" value="hadir" checked class="text-emerald-600 accent-emerald-600">
-                <span class="text-xs font-medium text-[var(--text-main)]">Insya Allah Hadir</span>
+                <span class="text-xs font-medium text-[var(--text-main)]">Hadir</span>
               </label>
               <label class="flex items-center gap-2 p-2.5 rounded-xl cursor-pointer transition-colors" style="background-color: var(--bg-main, #FCFBF9); color: var(--text-main); border: 1px solid rgba(180, 131, 66, 0.3);">
                 <input type="radio" name="rsvp_status" value="tidak_hadir" class="text-rose-600 accent-rose-600">

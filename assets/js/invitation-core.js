@@ -1097,6 +1097,7 @@ class InvitationEngine {
     const layoutClassic = document.getElementById('cover-layout-classic');
     const layoutCollage = document.getElementById('cover-layout-collage');
     const layoutEnvelope = document.getElementById('cover-layout-envelope');
+    const layoutBotanical = document.getElementById('cover-layout-botanical');
 
     const tplConfig = this.template?.config_json || {};
     const custom = this.wedding?.custom_theme_json || {};
@@ -1116,23 +1117,78 @@ class InvitationEngine {
     const dimLevel = Math.max(0, Math.min(85, Number(rawDim) || 0));
     const bgOverlayEl = document.getElementById('cover-bg-photo-overlay');
 
-    // 0. Switch Layout Variant (Classic vs Single Blur-Scroll vs Envelope)
+    // 0. Switch Layout Variant (Classic vs Single Blur-Scroll vs Envelope vs Botanical Minimal)
     if (coverScreen) {
-      coverScreen.classList.remove('is-classic-mode', 'is-collage-mode', 'is-envelope-mode');
-      coverScreen.classList.add(`is-${coverStyle === 'collage_scroll' ? 'collage' : (coverStyle === 'envelope' ? 'envelope' : 'classic')}-mode`);
+      coverScreen.classList.remove('is-classic-mode', 'is-collage-mode', 'is-envelope-mode', 'is-botanical-mode');
+      const modeClass = coverStyle === 'collage_scroll' ? 'collage' : (coverStyle === 'envelope' ? 'envelope' : (coverStyle === 'botanical_minimal' ? 'botanical' : 'classic'));
+      coverScreen.classList.add(`is-${modeClass}-mode`);
     }
     if (layoutClassic) layoutClassic.classList.toggle('hidden', coverStyle !== 'classic');
     if (layoutCollage) layoutCollage.classList.toggle('hidden', coverStyle !== 'collage_scroll');
     if (layoutEnvelope) layoutEnvelope.classList.toggle('hidden', coverStyle !== 'envelope');
+    if (layoutBotanical) layoutBotanical.classList.toggle('hidden', coverStyle !== 'botanical_minimal');
+
+    // Render Hiasan Atas & Bawah untuk Cover Variant D (botanical_minimal)
+    if (coverStyle === 'botanical_minimal') {
+      const topSlot = document.getElementById('cover-botanical-top');
+      const bottomSlot = document.getElementById('cover-botanical-bottom');
+      const topPng = tplConfig.ornaments?.cover_botanical_top_png || null;
+      const bottomPng = tplConfig.ornaments?.cover_botanical_bottom_png || null;
+
+      const defaultTopSvg = `
+        <svg viewBox="0 0 400 150" class="w-full h-auto max-h-[155px] object-contain" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.9">
+            <path d="M40 0 C120 45, 220 55, 360 15" stroke="#5f7a65" stroke-width="2" fill="none"/>
+            <path d="M210 38 C260 65, 320 72, 395 45" stroke="#4d6853" stroke-width="1.6" fill="none"/>
+            <ellipse cx="95" cy="24" rx="18" ry="10" transform="rotate(-18 95 24)" fill="#89a88e"/>
+            <ellipse cx="145" cy="34" rx="22" ry="12" transform="rotate(14 145 34)" fill="#6f8f75"/>
+            <ellipse cx="195" cy="42" rx="17" ry="10" transform="rotate(-24 195 42)" fill="#9eb9a2"/>
+            <ellipse cx="245" cy="48" rx="24" ry="13" transform="rotate(20 245 48)" fill="#5c7d63"/>
+            <ellipse cx="295" cy="36" rx="20" ry="11" transform="rotate(-15 295 36)" fill="#89a88e"/>
+            <ellipse cx="335" cy="25" rx="16" ry="9" transform="rotate(12 335 25)" fill="#739479"/>
+            <ellipse cx="275" cy="64" rx="15" ry="9" transform="rotate(28 275 64)" fill="#a5bfa9"/>
+            <ellipse cx="325" cy="58" rx="19" ry="10" transform="rotate(-10 325 58)" fill="#64856b"/>
+            <circle cx="170" cy="18" r="4" fill="#b4c9b7"/><circle cx="220" cy="22" r="3.5" fill="#d5e2d7"/><circle cx="360" cy="42" r="4" fill="#9eb9a2"/>
+          </g>
+        </svg>`;
+      const defaultBottomSvg = `
+        <svg viewBox="0 0 400 150" class="w-full h-auto max-h-[155px] object-contain" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.92">
+            <path d="M10 120 C110 85, 230 95, 385 135" stroke="#5f7a65" stroke-width="2" fill="none"/>
+            <path d="M35 145 C120 110, 210 118, 300 148" stroke="#4d6853" stroke-width="1.6" fill="none"/>
+            <ellipse cx="55" cy="110" rx="20" ry="11" transform="rotate(22 55 110)" fill="#739479"/>
+            <ellipse cx="105" cy="96" rx="23" ry="12" transform="rotate(-18 105 96)" fill="#5c7d63"/>
+            <ellipse cx="155" cy="108" rx="18" ry="10" transform="rotate(15 155 108)" fill="#9eb9a2"/>
+            <ellipse cx="205" cy="100" rx="22" ry="12" transform="rotate(-22 205 100)" fill="#89a88e"/>
+            <ellipse cx="260" cy="112" rx="19" ry="10" transform="rotate(18 260 112)" fill="#64856b"/>
+            <ellipse cx="315" cy="122" rx="21" ry="11" transform="rotate(-14 315 122)" fill="#89a88e"/>
+            <ellipse cx="130" cy="130" rx="16" ry="9" transform="rotate(-8 130 130)" fill="#a5bfa9"/>
+            <ellipse cx="240" cy="134" rx="17" ry="9" transform="rotate(14 240 134)" fill="#739479"/>
+            <circle cx="80" cy="126" r="4" fill="#b4c9b7"/><circle cx="180" cy="122" r="3.5" fill="#d5e2d7"/><circle cx="350" cy="114" r="4" fill="#9eb9a2"/>
+          </g>
+        </svg>`;
+
+      if (topSlot) {
+        topSlot.innerHTML = topPng
+          ? `<img src="${topPng}" alt="Hiasan Atas" class="w-full h-auto max-h-[175px] object-contain object-top mx-auto block">`
+          : defaultTopSvg;
+      }
+      if (bottomSlot) {
+        bottomSlot.innerHTML = bottomPng
+          ? `<img src="${bottomPng}" alt="Hiasan Bawah" class="w-full h-auto max-h-[175px] object-contain object-bottom mx-auto block">`
+          : defaultBottomSvg;
+      }
+    }
 
     // 1. Background Cover: theme_default | lava_lamp | photo
-    const usePhotoBg = Boolean(coverPhoto && coverPhotoAsBg && coverStyle !== 'collage_scroll');
+    const isCleanMinimalCover = coverStyle === 'collage_scroll' || coverStyle === 'botanical_minimal';
+    const usePhotoBg = Boolean(coverPhoto && coverPhotoAsBg && !isCleanMinimalCover);
 
     // Cek apakah background default tema (Admin) memakai video/gambar custom cover atau mewarisi background tema
     const themeCoverVideo = tplConfig.cover_default_bg_video_url || (tplConfig.bg_type === 'video' ? tplConfig.bg_video_url : null);
     const themeCoverImage = tplConfig.cover_default_bg_image_url || (tplConfig.bg_type === 'image' ? tplConfig.bg_image_url : null);
     const hasThemeBgMedia = Boolean(themeCoverVideo || themeCoverImage);
-    const useThemeDefaultBg = Boolean(coverBgMode === 'theme_default' && coverStyle !== 'collage_scroll' && hasThemeBgMedia);
+    const useThemeDefaultBg = Boolean(coverBgMode === 'theme_default' && !isCleanMinimalCover && hasThemeBgMedia);
 
     if (themeBgWrap) {
       if (useThemeDefaultBg) {
@@ -1164,7 +1220,7 @@ class InvitationEngine {
     }
 
     if (coverLavaBg) {
-      const showLava = (coverStyle !== 'collage_scroll') && !usePhotoBg && !useThemeDefaultBg;
+      const showLava = !isCleanMinimalCover && !usePhotoBg && !useThemeDefaultBg;
       coverLavaBg.classList.toggle('hidden', !showLava);
     }
 
@@ -1380,7 +1436,7 @@ class InvitationEngine {
 
     // Cover Header Logo / Ornament (Ilustrasi / Logo Monogram dengan pilihan bentuk bawaan)
     const logoShape = custom.cover_logo_shape || tplConfig.cover_logo_shape || 'original';
-    ['cover-header-ornament', 'cover-collage-header-ornament', 'cover-envelope-header-ornament'].forEach(elId => {
+    ['cover-header-ornament', 'cover-collage-header-ornament', 'cover-envelope-header-ornament', 'cover-botanical-header-ornament'].forEach(elId => {
       const hdrEl = document.getElementById(elId);
       if (!hdrEl) return;
       if (coverHeaderPng) {
@@ -1470,7 +1526,12 @@ class InvitationEngine {
       }
     };
 
-    renderCornersTo(coverSlots);
+    const activeCoverStyle = custom.cover_style || tplConfig.cover_style || 'classic';
+    if (activeCoverStyle === 'botanical_minimal') {
+      Object.values(coverSlots).forEach(s => { if (s) s.innerHTML = ''; });
+    } else {
+      renderCornersTo(coverSlots);
+    }
     renderCornersTo(viewportSlots);
 
     // Render pembatas seksi
@@ -2268,21 +2329,17 @@ class InvitationEngine {
 
     document.title = `Undangan Pernikahan ${couple} — MenikahBersama | Wedding Planner & Undangan Digital`;
 
-    // Sync teks ke Classic, Collage Scroll, & Envelope
-    ['cover-couple-name', 'cover-collage-couple-name', 'cover-envelope-couple-name'].forEach(id => {
+    // Sync teks ke Classic, Collage Scroll, Envelope & Botanical Minimal (tanpa tanggal di cover)
+    ['cover-couple-name', 'cover-collage-couple-name', 'cover-envelope-couple-name', 'cover-botanical-couple-name'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = couple;
     });
-    ['cover-guest-name', 'cover-collage-guest-name', 'cover-envelope-guest-name'].forEach(id => {
+    ['cover-guest-name', 'cover-collage-guest-name', 'cover-envelope-guest-name', 'cover-botanical-guest-name'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = this.guestName;
     });
-    ['cover-wedding-date', 'cover-collage-date', 'cover-envelope-date'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = formattedDate;
-    });
 
-    // Tombol Buka Undangan (Classic, Collage click fallback, & Envelope Wax Seal)
+    // Tombol Buka Undangan (Classic, Collage click fallback, Envelope Wax Seal & Botanical Minimal)
     const openBtn = document.getElementById('btn-open-invitation');
     if (openBtn) openBtn.onclick = () => this.openInvitation();
 
@@ -2291,6 +2348,9 @@ class InvitationEngine {
 
     const envelopeBtn = document.getElementById('btn-envelope-open');
     if (envelopeBtn) envelopeBtn.onclick = () => this.openInvitation();
+
+    const botanicalBtn = document.getElementById('btn-botanical-open');
+    if (botanicalBtn) botanicalBtn.onclick = () => this.openInvitation();
 
     // Gesture Scroll ke Bawah / Swipe Up untuk Cover Mode Collage Scroll
     this.initCollageScrollGesture();
@@ -2834,7 +2894,57 @@ class InvitationEngine {
     if (w.resepsi_maps_url && resepsiMapsBtn) {
       resepsiMapsBtn.href = w.resepsi_maps_url;
       resepsiMapsBtn.classList.remove('hidden');
+    } else if (resepsiMapsBtn) {
+      resepsiMapsBtn.classList.add('hidden');
     }
+
+    // Embedded Google Maps Preview di bawah tombol Petunjuk Arah Lokasi Resepsi
+    const resepsiEmbedWrap = document.getElementById('resepsi-maps-embed-wrap');
+    const resepsiEmbedIframe = document.getElementById('resepsi-maps-iframe');
+    if (resepsiEmbedWrap && resepsiEmbedIframe) {
+      const embedUrl = this.buildGoogleMapsEmbedUrl(w.resepsi_maps_url, w.resepsi_venue, w.resepsi_address);
+      if (embedUrl) {
+        if (resepsiEmbedIframe.getAttribute('src') !== embedUrl) {
+          resepsiEmbedIframe.setAttribute('src', embedUrl);
+        }
+        resepsiEmbedWrap.classList.remove('hidden');
+      } else {
+        resepsiEmbedWrap.classList.add('hidden');
+        resepsiEmbedIframe.removeAttribute('src');
+      }
+    }
+  }
+
+  buildGoogleMapsEmbedUrl(mapsUrl, venue, address) {
+    const urlStr = (mapsUrl || '').trim();
+    const fallbackQuery = [venue, address].filter(Boolean).join(', ').trim();
+
+    if (urlStr) {
+      // 1. Cek koordinat @lat,lng di URL Google Maps
+      const coordMatch = urlStr.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+      if (coordMatch) {
+        return `https://maps.google.com/maps?q=${coordMatch[1]},${coordMatch[2]}&z=15&output=embed`;
+      }
+      // 2. Cek parameter ?q=... atau ?query=...
+      try {
+        const parsed = new URL(urlStr);
+        const q = parsed.searchParams.get('q') || parsed.searchParams.get('query');
+        if (q) {
+          return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
+        }
+        // 3. Cek path /maps/place/Nama+Tempat/
+        const placeMatch = parsed.pathname.match(/\/maps\/place\/([^/]+)/);
+        if (placeMatch && placeMatch[1]) {
+          const decodedPlace = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+          return `https://maps.google.com/maps?q=${encodeURIComponent(decodedPlace)}&z=15&output=embed`;
+        }
+      } catch (e) {}
+    }
+
+    if (fallbackQuery) {
+      return `https://maps.google.com/maps?q=${encodeURIComponent(fallbackQuery)}&z=15&output=embed`;
+    }
+    return null;
   }
 
   /**
@@ -3054,26 +3164,81 @@ class InvitationEngine {
     section.classList.remove('hidden');
 
     if (hasEnvelopes) {
-      container.innerHTML = envelopes.map(env => `
-        <div class="wedding-card theme-card backdrop-blur-md p-4 rounded-[10px] border border-stone-200/80 shadow-2xs flex items-center justify-between gap-3 relative overflow-hidden text-left" style="background-color: var(--bg-card); color: var(--text-main);" data-animate="fade-up">
-          <div class="flex-1 min-w-0 text-left space-y-1 relative z-10">
-            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded text-white text-left" style="background-color: var(--accent-color, #b48342);">
-              ${escapeHtml(env.bank || 'Bank')}
+      container.innerHTML = envelopes.map((env, idx) => {
+        const isAlt = idx % 2 === 1;
+        const cardGradient = isAlt
+          ? `linear-gradient(135deg, var(--bg-card, #ffffff) 0%, color-mix(in srgb, var(--accent-color, #b48342) 28%, var(--bg-card, #1e293b)) 100%)`
+          : `linear-gradient(135deg, color-mix(in srgb, var(--accent-color, #b48342) 32%, #0f172a) 0%, color-mix(in srgb, var(--accent-secondary, #e2b170) 20%, #1e293b) 55%, var(--accent-color, #b48342) 100%)`;
+        const isDarkSurface = !isAlt;
+        const txtPrimary = isDarkSurface ? '#ffffff' : 'var(--text-main, #1e293b)';
+        const txtMuted = isDarkSurface ? 'rgba(255,255,255,0.72)' : 'var(--text-secondary, #64748b)';
+
+        return `
+        <div
+          class="wedding-card relative rounded-2xl p-5 shadow-xl overflow-hidden text-left border border-white/20 select-none"
+          style="background: ${cardGradient}; color: ${txtPrimary};"
+          data-animate="fade-up"
+        >
+          <!-- Diagonal Slash & Glossy Decorative Layers -->
+          <div class="pointer-events-none absolute -right-10 -top-12 w-44 h-44 rounded-full opacity-20" style="background: radial-gradient(circle, var(--accent-secondary, #e2b170), transparent 70%);"></div>
+          <div class="pointer-events-none absolute inset-0 opacity-15" style="background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.45) 42.5%, rgba(255,255,255,0.1) 58%, transparent 58.5%);"></div>
+
+          <!-- Top Row: EMV Chip + Contactless + Bank Name -->
+          <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2.5">
+              <!-- Metallic EMV Chip -->
+              <svg class="w-10 h-7 rounded-md shadow-xs" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="48" height="34" rx="5" fill="url(#emvGold_${idx})"/>
+                <path d="M0 11H15M33 11H48M0 23H15M33 23H48M15 0V34M33 0V34M15 17H33" stroke="#855E14" stroke-width="1.2" stroke-opacity="0.65"/>
+                <defs>
+                  <linearGradient id="emvGold_${idx}" x1="0" y1="0" x2="48" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#F7E199"/>
+                    <stop offset="0.5" stop-color="#D4AF37"/>
+                    <stop offset="1" stop-color="#B08420"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <!-- Contactless Wave -->
+              <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M8.5 14.5A4 4 0 0 1 8.5 9.5"/>
+                <path d="M12 17a7.5 7.5 0 0 0 0-10"/>
+                <path d="M15.5 19.5a11 11 0 0 0 0-15"/>
+              </svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-widest backdrop-blur-sm border border-white/25" style="background-color: rgba(255,255,255,0.16); color: ${txtPrimary};">
+              ${escapeHtml(env.bank || 'BANK')}
             </span>
-            <div class="font-mono font-bold text-sm sm:text-base text-[var(--text-main)] text-left select-all tracking-wider">${escapeHtml(env.number || '')}</div>
-            <div class="text-[11px] text-[var(--text-secondary)] text-left truncate">a.n ${escapeHtml(env.holder || '')}</div>
           </div>
-          <button 
-            type="button" 
-            onclick="window.invitationEngine.copyAccountNumber('${escapeHtml(env.number)}', this)" 
-            class="px-3.5 py-2 rounded-xl border border-[var(--accent-color,#b48342)]/40 hover:opacity-90 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 relative z-10 shadow-xs"
-            style="background-color: var(--bg-main); color: var(--text-main);"
-          >
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Salin</span>
-          </button>
+
+          <!-- Middle Row: Account Number -->
+          <div class="relative z-10 mb-4">
+            <span class="text-[9px] uppercase tracking-[0.2em] block mb-0.5" style="color: ${txtMuted};">Nomor Rekening</span>
+            <div class="font-mono font-bold text-lg sm:text-xl tracking-[0.14em] select-all drop-shadow-xs" style="color: ${txtPrimary};">
+              ${escapeHtml(env.number || '')}
+            </div>
+          </div>
+
+          <!-- Bottom Row: Cardholder + Copy Button -->
+          <div class="relative z-10 flex items-end justify-between gap-3 pt-1">
+            <div class="min-w-0">
+              <span class="text-[9px] uppercase tracking-[0.18em] block" style="color: ${txtMuted};">Atas Nama</span>
+              <div class="text-xs sm:text-sm font-bold uppercase tracking-wider truncate" style="color: ${txtPrimary};">
+                ${escapeHtml(env.holder || '')}
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="window.invitationEngine.copyAccountNumber('${escapeHtml(env.number)}', this)"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-sm border border-white/30 hover:scale-[1.03]"
+              style="background-color: rgba(255,255,255,0.92); color: #0f172a;"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Salin</span>
+            </button>
+          </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     } else {
       container.innerHTML = '';
     }

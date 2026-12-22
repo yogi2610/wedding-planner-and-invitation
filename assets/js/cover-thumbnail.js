@@ -404,7 +404,51 @@
 
     let bodyHtml = '';
 
-    if (coverStyle === 'collage_scroll') {
+    if (coverStyle === 'botanical_minimal') {
+      // Variant D: Minimalist Floral (Hiasan Atas & Bawah, Tanpa Tanggal)
+      const topPng = orn.cover_botanical_top_png || null;
+      const bottomPng = orn.cover_botanical_bottom_png || null;
+      const defaultTopSvg = `
+        <svg viewBox="0 0 400 130" style="width:100%;height:auto;max-height:110px;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 0 C120 40, 220 50, 360 15" stroke="#5f7a65" stroke-width="2" fill="none"/>
+          <ellipse cx="95" cy="24" rx="18" ry="10" transform="rotate(-18 95 24)" fill="#89a88e"/>
+          <ellipse cx="145" cy="34" rx="22" ry="12" transform="rotate(14 145 34)" fill="#6f8f75"/>
+          <ellipse cx="195" cy="40" rx="17" ry="10" transform="rotate(-24 195 40)" fill="#9eb9a2"/>
+          <ellipse cx="245" cy="46" rx="24" ry="13" transform="rotate(20 245 46)" fill="#5c7d63"/>
+          <ellipse cx="295" cy="34" rx="20" ry="11" transform="rotate(-15 295 34)" fill="#89a88e"/>
+          <ellipse cx="335" cy="24" rx="16" ry="9" transform="rotate(12 335 24)" fill="#739479"/>
+        </svg>`;
+      const defaultBottomSvg = `
+        <svg viewBox="0 0 400 130" style="width:100%;height:auto;max-height:110px;display:block;" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 105 C110 75, 230 85, 385 115" stroke="#5f7a65" stroke-width="2" fill="none"/>
+          <ellipse cx="55" cy="94" rx="20" ry="11" transform="rotate(22 55 94)" fill="#739479"/>
+          <ellipse cx="105" cy="82" rx="23" ry="12" transform="rotate(-18 105 82)" fill="#5c7d63"/>
+          <ellipse cx="155" cy="92" rx="18" ry="10" transform="rotate(15 155 92)" fill="#9eb9a2"/>
+          <ellipse cx="205" cy="86" rx="22" ry="12" transform="rotate(-22 205 86)" fill="#89a88e"/>
+          <ellipse cx="260" cy="96" rx="19" ry="10" transform="rotate(18 260 96)" fill="#64856b"/>
+          <ellipse cx="315" cy="105" rx="21" ry="11" transform="rotate(-14 315 105)" fill="#89a88e"/>
+        </svg>`;
+      const topHtml = topPng ? `<img src="${escapeHtml(topPng)}" alt="" style="width:100%;max-height:125px;object-fit:contain;object-position:top center;display:block;">` : defaultTopSvg;
+      const bottomHtml = bottomPng ? `<img src="${escapeHtml(bottomPng)}" alt="" style="width:100%;max-height:125px;object-fit:contain;object-position:bottom center;display:block;">` : defaultBottomSvg;
+
+      bodyHtml = `
+        <div style="position:relative;width:100%;height:100%;background-color:${escapeHtml(bgMain)};display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;">
+          <div style="width:100%;flex-shrink:0;">${topHtml}</div>
+          <div style="padding:10px 22px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            ${logoHtml}
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.28em;color:${escapeHtml(accent)};font-weight:700;margin-bottom:4px;">The Wedding Of</div>
+            <div style="font-family:${escapeHtml(fontHeading)};font-size:32px;font-weight:700;color:${escapeHtml(textMain)};line-height:1.12;margin-bottom:8px;">${escapeHtml(coupleName)}</div>
+            <div style="font-size:9.5px;color:${escapeHtml(textSec)};line-height:1.4;max-width:250px;margin-bottom:10px;">Tanpa mengurangi rasa hormat, kami mengundang Anda hadir memberikan doa restu.</div>
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.16em;color:${escapeHtml(textTert)};">Kepada Yth.</div>
+            <div style="font-family:${escapeHtml(fontHeading)};font-size:18px;font-weight:700;color:${escapeHtml(textMain)};margin-bottom:12px;">${escapeHtml(guestName)}</div>
+            <div style="padding:7px 20px;border-radius:9999px;background:linear-gradient(135deg,#e2b170 0%,#d4af37 50%,#b48342 100%);color:#0f172a;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:5px;box-shadow:0 6px 14px rgba(180,131,66,0.28);">
+              <span>Buka Undangan</span>
+            </div>
+          </div>
+          <div style="width:100%;flex-shrink:0;">${bottomHtml}</div>
+        </div>
+      `;
+    } else if (coverStyle === 'collage_scroll') {
       // Variant B: 1 Foto Transisi Blur -> Solid (Tanpa Card Nama Tamu)
       bodyHtml = `
         <div style="position:relative;width:100%;height:100%;background-color:${escapeHtml(bgMain)};display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;">
@@ -417,8 +461,7 @@
           <div style="position:relative;z-index:20;padding:24px 20px 22px 20px;text-align:center;">
             ${logoHtml}
             <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.28em;color:${escapeHtml(accent)};font-weight:700;margin-bottom:3px;">The Wedding Of</div>
-            <div style="font-family:${escapeHtml(fontHeading)};font-size:30px;font-weight:700;color:${escapeHtml(textMain)};line-height:1.12;margin-bottom:3px;">${escapeHtml(coupleName)}</div>
-            <div style="font-family:${escapeHtml(fontHeading)};font-style:italic;font-size:11px;color:${escapeHtml(textSec)};margin-bottom:10px;">${escapeHtml(weddingDate)}</div>
+            <div style="font-family:${escapeHtml(fontHeading)};font-size:30px;font-weight:700;color:${escapeHtml(textMain)};line-height:1.12;margin-bottom:6px;">${escapeHtml(coupleName)}</div>
             <div style="padding-top:6px;">
               <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.18em;color:${escapeHtml(textTert)};margin-bottom:2px;">Kepada Yth. Bapak/Ibu/Saudara/i:</div>
               <div style="font-family:${escapeHtml(fontHeading)};font-size:19px;font-weight:700;color:${escapeHtml(textMain)};line-height:1.2;">${escapeHtml(guestName)}</div>
@@ -443,7 +486,6 @@
               ${logoHtml}
               <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.28em;color:${escapeHtml(accent)};font-weight:700;margin-bottom:4px;">Wedding Invitation</div>
               <div style="font-family:${escapeHtml(fontHeading)};font-size:28px;font-weight:700;color:${escapeHtml(textMain)};line-height:1.15;margin-bottom:3px;">${escapeHtml(coupleName)}</div>
-              <div style="font-family:${escapeHtml(fontHeading)};font-style:italic;font-size:11px;color:${escapeHtml(textSec)};">${escapeHtml(weddingDate)}</div>
             </div>
             <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 100 100" preserveAspectRatio="none">
               <polyline points="0,62 50,100 100,62" fill="none" stroke="${escapeHtml(accent)}" stroke-width="0.9" stroke-opacity="0.7"/>
@@ -502,7 +544,6 @@
               ${logoHtml}
               <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.28em;color:${escapeHtml(topLabelColor)};font-weight:700;${topShadow}">The Wedding Of</div>
               <div style="font-family:${escapeHtml(fontHeading)};font-size:29px;font-weight:700;color:${escapeHtml(topTitleColor)};line-height:1.12;margin-top:2px;${topShadow}">${escapeHtml(coupleName)}</div>
-              <div style="font-family:${escapeHtml(fontHeading)};font-style:italic;font-size:11px;color:${escapeHtml(topDateColor)};margin-top:2px;${topShadow}">${escapeHtml(weddingDate)}</div>
             </div>
             ${centerFrameHtml}
             <div style="width:100%;">

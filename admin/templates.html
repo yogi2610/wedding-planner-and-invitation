@@ -846,6 +846,71 @@
                   <span class="text-[11px] text-slate-500 block mt-0.5">Bentuk surat/amplop dengan segel tombol tengah; saat dibuka panel atas tergeser ke atas dan panel bawah ke bawah.</span>
                 </div>
               </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-amber-400 cursor-pointer transition-all">
+                <input type="radio" name="master_cover_style" value="botanical_minimal" onchange="handleMasterCoverStyleChange('botanical_minimal')" class="mt-1 text-amber-600 accent-amber-600">
+                <div>
+                  <span class="text-xs font-bold text-slate-900 block">D. Cover Minimalist Floral (Hiasan Atas &amp; Bawah)</span>
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Latar belakang polos bersih dengan hiasan daun/bunga di sisi atas dan bawah teks mempelai (khusus aset dari Admin).</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 1B. Settingan Khusus Admin: Hiasan Atas & Bawah (Hanya muncul saat Cover D dipilih) -->
+          <div id="master-cover-botanical-settings" class="hidden bg-white p-5 rounded-2xl border border-amber-300/80 shadow-2xs space-y-4">
+            <div class="border-b border-slate-100 pb-2.5 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-base font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="flower-2" class="w-4 h-4 text-amber-600"></i>
+                  <span>Pengaturan Hiasan Cover Minimalist Floral (Khusus Admin)</span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Atur nama hiasan serta aset PNG transparan Hiasan Atas &amp; Hiasan Bawah. User hanya memilih template siap pakai tanpa bisa mengubah hiasan ini.</p>
+              </div>
+            </div>
+
+            <!-- Nama Hiasan -->
+            <div>
+              <label for="input-cover-botanical-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Hiasan Cover (Tampil di Studio User):</label>
+              <input
+                type="text"
+                id="input-cover-botanical-name"
+                oninput="handleMasterBotanicalNameChange(this.value)"
+                placeholder="Contoh: Eucalyptus Sage Minimalist"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+              >
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Hiasan Atas -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Hiasan Atas (Top Ornament)</span>
+                  <button type="button" id="btn-del-cover_botanical_top_png" onclick="removeAssetUrl('cover_botanical_top_png')" class="hidden text-[11px] font-bold text-rose-600 cursor-pointer">Hapus</button>
+                </div>
+                <div class="w-full h-20 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                  <img id="preview-cover_botanical_top_png" src="" alt="Hiasan Atas" class="w-full h-full object-contain hidden">
+                  <span id="placeholder-cover_botanical_top_png" class="text-[11px] text-slate-400">SVG Default Eukaliptus</span>
+                </div>
+                <input type="file" id="file-cover_botanical_top_png" accept="image/png,image/webp,image/svg+xml" class="hidden" onchange="handleAssetUpload(event, 'cover_botanical_top_png')">
+                <button type="button" onclick="document.getElementById('file-cover_botanical_top_png').click()" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Unggah Hiasan Atas</button>
+                <input type="url" id="asset-url-cover_botanical_top_png" oninput="handleAssetUrlInput('cover_botanical_top_png', this.value)" placeholder="Atau URL PNG Hiasan Atas..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono bg-white">
+              </div>
+
+              <!-- Hiasan Bawah -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Hiasan Bawah (Bottom Ornament)</span>
+                  <button type="button" id="btn-del-cover_botanical_bottom_png" onclick="removeAssetUrl('cover_botanical_bottom_png')" class="hidden text-[11px] font-bold text-rose-600 cursor-pointer">Hapus</button>
+                </div>
+                <div class="w-full h-20 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-1.5">
+                  <img id="preview-cover_botanical_bottom_png" src="" alt="Hiasan Bawah" class="w-full h-full object-contain hidden">
+                  <span id="placeholder-cover_botanical_bottom_png" class="text-[11px] text-slate-400">SVG Default Eukaliptus</span>
+                </div>
+                <input type="file" id="file-cover_botanical_bottom_png" accept="image/png,image/webp,image/svg+xml" class="hidden" onchange="handleAssetUpload(event, 'cover_botanical_bottom_png')">
+                <button type="button" onclick="document.getElementById('file-cover_botanical_bottom_png').click()" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Unggah Hiasan Bawah</button>
+                <input type="url" id="asset-url-cover_botanical_bottom_png" oninput="handleAssetUrlInput('cover_botanical_bottom_png', this.value)" placeholder="Atau URL PNG Hiasan Bawah..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] font-mono bg-white">
+              </div>
             </div>
           </div>
 
@@ -1418,16 +1483,16 @@
                 <label class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-amber-400 cursor-pointer flex items-start gap-2 text-xs">
                   <input type="radio" name="master_particle_layer" value="behind" checked onchange="handleEffectsChange()" class="mt-0.5 text-amber-600">
                   <div>
-                    <span class="font-bold text-slate-900 block">Layer Belakang (Behind)</span>
-                    <span class="text-[11px] text-slate-400">Partikel melayang di belakang kartu sehingga teks tetap sangat nyaman dibaca (Rekomendasi).</span>
+                    <span class="font-bold text-slate-900 block">Di Belakang</span>
+                    <span class="text-[11px] text-slate-400">Partikel melayang di belakang kartu sehingga teks tetap nyaman dibaca.</span>
                   </div>
                 </label>
 
                 <label class="p-2.5 rounded-xl border border-slate-200 bg-white hover:border-amber-400 cursor-pointer flex items-start gap-2 text-xs">
                   <input type="radio" name="master_particle_layer" value="front" onchange="handleEffectsChange()" class="mt-0.5 text-amber-600">
                   <div>
-                    <span class="font-bold text-slate-900 block">Layer Depan (Front)</span>
-                    <span class="text-[11px] text-slate-400">Partikel melayang di layer teratas di depan kartu teks secara dramatis.</span>
+                    <span class="font-bold text-slate-900 block">Di Depan</span>
+                    <span class="text-[11px] text-slate-400">Partikel melayang di depan kartu teks.</span>
                   </div>
                 </label>
               </div>
@@ -2573,11 +2638,16 @@
       setAssetPreview('section_divider_png', orn.section_divider_png);
       setAssetPreview('card_watermark_png', orn.card_watermark_png);
 
-      // Cover Style, Background Mode, Collage, Frame shape, ornament, display toggles & sample photo
+      // Cover Style, Background Mode, Collage, Botanical Minimal, Frame shape, ornament, display toggles & sample photo
       const coverStyle = templateState.config_json?.cover_style || 'classic';
       const coverStyleRadio = document.querySelector(`input[name="master_cover_style"][value="${coverStyle}"]`);
       if (coverStyleRadio) coverStyleRadio.checked = true;
       updateMasterCoverStyleVisibility();
+
+      const botNameEl = document.getElementById('input-cover-botanical-name');
+      if (botNameEl) botNameEl.value = templateState.config_json?.cover_botanical_name || '';
+      setAssetPreview('cover_botanical_top_png', templateState.config_json?.ornaments?.cover_botanical_top_png);
+      setAssetPreview('cover_botanical_bottom_png', templateState.config_json?.ornaments?.cover_botanical_bottom_png);
 
       const showFrame = templateState.config_json?.cover_show_frame !== undefined
         ? Boolean(templateState.config_json.cover_show_frame)
@@ -3415,8 +3485,17 @@
       const style = templateState.config_json?.cover_style || 'classic';
       const bgSection = document.getElementById('master-cover-bg-section');
       const collageBox = document.getElementById('master-cover-collage-box');
-      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll');
+      const botanicalBox = document.getElementById('master-cover-botanical-settings');
+      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll' || style === 'botanical_minimal');
       if (collageBox) collageBox.classList.toggle('hidden', style !== 'collage_scroll');
+      if (botanicalBox) botanicalBox.classList.toggle('hidden', style !== 'botanical_minimal');
+    }
+
+    function handleMasterBotanicalNameChange(val) {
+      if (!templateState.config_json) templateState.config_json = {};
+      templateState.config_json.cover_botanical_name = val.trim();
+      markAsUnsaved();
+      scheduleBroadcast();
     }
 
     function handleMasterCoverBgModeChange(mode) {

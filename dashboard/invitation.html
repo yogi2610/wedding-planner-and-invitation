@@ -238,16 +238,16 @@
             <span>Cover</span>
           </button>
 
-          <!-- 2. Efek, Bunga & Bingkai -->
+          <!-- 2. Efek Partikel & Latar -->
           <button 
             type="button" 
             onclick="switchToolTab('effects')" 
             data-tab="effects" 
             class="rail-btn shrink-0 lg:w-full flex flex-col items-center justify-center py-2 px-3 lg:py-3 lg:px-1 gap-1 text-[10px] font-semibold rounded-lg lg:rounded-none hover:text-amber-400 transition-colors cursor-pointer whitespace-nowrap"
-            title="Efek Partikel, Ornamen Bunga & Bingkai Foto"
+            title="Efek Partikel, Animasi & Latar"
           >
             <i data-lucide="sparkle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            <span>Efek & Bingkai</span>
+            <span>Efek</span>
           </button>
 
           <!-- 3. Sampul & Mempelai -->
@@ -286,16 +286,28 @@
             <span>Galeri & Kisah</span>
           </button>
 
-          <!-- 6. Amplop & Musik -->
+          <!-- 6. Amplop Digital -->
           <button 
             type="button" 
             onclick="switchToolTab('gift')" 
             data-tab="gift" 
             class="rail-btn shrink-0 lg:w-full flex flex-col items-center justify-center py-2 px-3 lg:py-3 lg:px-1 gap-1 text-[10px] font-semibold rounded-lg lg:rounded-none hover:text-amber-400 transition-colors cursor-pointer whitespace-nowrap"
-            title="Amplop Digital, Kado Fisik & Musik Romantis"
+            title="Amplop Digital & Kado Fisik"
           >
             <i data-lucide="gift" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            <span>Amplop & Musik</span>
+            <span>Amplop</span>
+          </button>
+
+          <!-- 7. Musik Latar -->
+          <button 
+            type="button" 
+            onclick="switchToolTab('music')" 
+            data-tab="music" 
+            class="rail-btn shrink-0 lg:w-full flex flex-col items-center justify-center py-2 px-3 lg:py-3 lg:px-1 gap-1 text-[10px] font-semibold rounded-lg lg:rounded-none hover:text-amber-400 transition-colors cursor-pointer whitespace-nowrap"
+            title="Musik Latar Pernikahan"
+          >
+            <i data-lucide="music" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span>Musik</span>
           </button>
 
           <!-- 7. Atur Seksi (Show/Hide ala Katsudoto) -->
@@ -335,10 +347,10 @@
             <p class="text-xs text-slate-500 mt-1">Pilih template desain pernikahan Anda. Warna dan estetika ornamen otomatis menyesuaikan dengan tema pilihan Admin.</p>
           </div>
 
-          <!-- Katalog 8 Tema Preset Siap Pakai -->
+          <!-- Katalog Tema Preset Siap Pakai -->
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold text-slate-700">Katalog Tema Siap Pakai (8 Preset)</label>
+              <label class="block text-xs font-bold text-slate-700">Katalog Tema Siap Pakai (<span id="templates-count-label">0</span> Tema)</label>
               <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">✓ Palet Terstandarisasi</span>
             </div>
             <div id="templates-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -550,6 +562,17 @@
                 </div>
               </label>
             </div>
+
+            <!-- Read-only Info Badge when active template uses Minimalist Floral Cover -->
+            <div id="user-botanical-info-badge" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div class="flex items-center gap-1.5 text-emerald-900 font-bold text-xs">
+                <i data-lucide="flower-2" class="w-4 h-4 text-emerald-700"></i>
+                <span>Cover Minimalist Floral Aktif</span>
+              </div>
+              <p class="text-[11px] text-emerald-800 leading-snug">
+                Hiasan atas & bawah mengikuti template siap pakai: <strong id="user-botanical-info-name">Floral Minimalist</strong>. Ganti template di tab <strong>Tema</strong> untuk variasi hiasan lainnya.
+              </p>
+            </div>
           </div>
 
           <!-- 2. Background Cover (Default Tema vs Lava Lamp vs Foto Upload + Dim Level) -->
@@ -757,16 +780,16 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- TOOL PANEL 2: EFEK PARTIKEL, BUNGA & BINGKAI (FITUR BARU TAHAP B) -->
+        <!-- TOOL PANEL 2: EFEK PARTIKEL, ANIMASI & LATAR -->
         <!-- =============================================================== -->
         <div id="panel-effects" class="tool-panel hidden space-y-6">
           <div>
             <span class="text-[10px] uppercase tracking-widest text-amber-700 font-bold block mb-1">Animasi & Ornamen</span>
             <h3 class="font-serif text-xl font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="sparkle" class="w-5 h-5 text-amber-600"></i>
-              <span>Efek Partikel, Bunga & Bingkai</span>
+              <span>Efek</span>
             </h3>
-            <p class="text-xs text-slate-500 mt-1">Hidupkan undangan dengan efek daun gugur, bentuk bingkai foto, dan ornamen transparan.</p>
+            <p class="text-xs text-slate-500 mt-1">Hidupkan undangan dengan efek partikel, animasi kartu, latar belakang, dan pembatas seksi.</p>
           </div>
 
           <!-- 1. Efek Animasi Partikel Jatuh & Fisika -->
@@ -816,14 +839,14 @@
               <div class="grid grid-cols-2 gap-2">
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 cursor-pointer transition-colors">
                   <input type="radio" name="particle_layer_radio" value="behind" checked onchange="handleParticleLayerChange(this.value)" class="text-amber-600 focus:ring-amber-500">
-                  <span class="text-xs font-bold text-slate-800">🛡️ Di Belakang Kartu (Z-5)</span>
+                  <span class="text-xs font-bold text-slate-800">Di Belakang</span>
                 </label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 cursor-pointer transition-colors">
                   <input type="radio" name="particle_layer_radio" value="front" onchange="handleParticleLayerChange(this.value)" class="text-amber-600 focus:ring-amber-500">
-                  <span class="text-xs font-bold text-slate-800">🌟 Di Depan Layar (Z-35)</span>
+                  <span class="text-xs font-bold text-slate-800">Di Depan</span>
                 </label>
               </div>
-              <p class="text-[10px] text-slate-400">Pilihan "Di Belakang Kartu" memastikan tulisan dan teks undangan 100% bersih tanpa tertutup daun/kelopak.</p>
+              <p class="text-[10px] text-slate-400">Pilihan "Di Belakang" memastikan tulisan dan teks undangan 100% bersih tanpa tertutup daun/kelopak.</p>
             </div>
 
             <!-- Particle Opacity Slider -->
@@ -850,30 +873,7 @@
             </div>
           </div>
 
-          <!-- 2. Bentuk Bingkai Foto Mempelai -->
-          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
-            <label for="select-frame-shape" class="block text-xs font-bold text-slate-800">
-              Bentuk Bingkai Foto Mempelai Pria & Wanita
-            </label>
-            <select 
-              id="select-frame-shape" 
-              onchange="handleFrameShapeChange(this.value)" 
-              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold focus:ring-2 focus:ring-amber-500/40 focus:outline-none bg-white cursor-pointer"
-            >
-              <option value="auto">✨ Otomatis (Mengikuti Karakter Tema)</option>
-              <option value="arch">🏛️ Kubah / Arch Melengkung Modern</option>
-              <option value="oval">🌿 Oval Klasik Vertikal</option>
-              <option value="circle">⭕ Lingkaran dengan Cincin Berputar Pelan</option>
-              <option value="octagon">👑 Segi Delapan / Royal Keraton</option>
-              <option value="rounded_rect">🖼️ Persegi Panjang Sudut Halus (Editorial)</option>
-              <option value="teardrop">🍃 Kubah Daun Asimetris (Botanical Teardrop)</option>
-              <option value="window_pane">🪟 Jendela Kubah Ganda Klasik (Window Arch)</option>
-              <option value="polaroid">📷 Bingkai Polaroid Klasik</option>
-              <option value="hexagon">💎 Heksagon Geometris Modern</option>
-            </select>
-          </div>
-
-          <!-- 3. Gaya Animasi Scroll Reveal & Card (7 Pilihan) -->
+          <!-- 2. Gaya Animasi Scroll Reveal & Card (7 Pilihan) -->
           <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
             <label for="select-card-animation" class="block text-xs font-bold text-slate-800">
               Gaya Animasi Munculnya Kartu Saat Tamu Scroll
@@ -1153,6 +1153,29 @@
               <label for="couple-intro-text" class="block text-xs font-bold text-slate-700 mb-1">Kalimat Pengantar Menuju Identitas Mempelai:</label>
               <textarea id="couple-intro-text" oninput="handleCoupleIntroChange()" rows="2" placeholder="Dengan memohon rahmat dan ridho Allah SWT, perkenankanlah kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
             </div>
+          </div>
+
+          <!-- Bentuk Bingkai Foto Mempelai Pria & Wanita -->
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3">
+            <label for="select-frame-shape" class="block text-xs font-bold text-slate-800">
+              Bentuk Bingkai Foto Mempelai Pria & Wanita
+            </label>
+            <select 
+              id="select-frame-shape" 
+              onchange="handleFrameShapeChange(this.value)" 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold focus:ring-2 focus:ring-amber-500/40 focus:outline-none bg-white cursor-pointer"
+            >
+              <option value="auto">✨ Otomatis (Mengikuti Karakter Tema)</option>
+              <option value="arch">🏛️ Kubah / Arch Melengkung Modern</option>
+              <option value="oval">🌿 Oval Klasik Vertikal</option>
+              <option value="circle">⭕ Lingkaran dengan Cincin Berputar Pelan</option>
+              <option value="octagon">👑 Segi Delapan / Royal Keraton</option>
+              <option value="rounded_rect">🖼️ Persegi Panjang Sudut Halus (Editorial)</option>
+              <option value="teardrop">🍃 Kubah Daun Asimetris (Botanical Teardrop)</option>
+              <option value="window_pane">🪟 Jendela Kubah Ganda Klasik (Window Arch)</option>
+              <option value="polaroid">📷 Bingkai Polaroid Klasik</option>
+              <option value="hexagon">💎 Heksagon Geometris Modern</option>
+            </select>
           </div>
 
           <!-- Mempelai Pria (CPP) -->
@@ -1576,16 +1599,16 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- TOOL PANEL 6: AMPLOP & MUSIK -->
+        <!-- TOOL PANEL 6: AMPLOP DIGITAL & KADO FISIK -->
         <!-- =============================================================== -->
         <div id="panel-gift" class="tool-panel hidden space-y-6">
           <div>
-            <span class="text-[10px] uppercase tracking-widest text-amber-700 font-bold block mb-1">Tanda Kasih & Nada</span>
+            <span class="text-[10px] uppercase tracking-widest text-amber-700 font-bold block mb-1">Tanda Kasih</span>
             <h3 class="font-serif text-xl font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="gift" class="w-5 h-5 text-amber-600"></i>
-              <span>Amplop Digital & Musik Latar</span>
+              <span>Amplop Digital & Kado Fisik</span>
             </h3>
-            <p class="text-xs text-slate-500 mt-1">Daftar rekening bank/e-wallet untuk hadiah cashless serta pilihan musik latar romantis.</p>
+            <p class="text-xs text-slate-500 mt-1">Daftar rekening bank/e-wallet untuk hadiah cashless dan alamat pengiriman kado fisik.</p>
           </div>
 
           <!-- Rekening Amplop Digital -->
@@ -1620,6 +1643,20 @@
                 class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500/40"
               ></textarea>
             </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TOOL PANEL 6B: MUSIK LATAR -->
+        <!-- =============================================================== -->
+        <div id="panel-music" class="tool-panel hidden space-y-6">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-700 font-bold block mb-1">Nada & Melodi</span>
+            <h3 class="font-serif text-xl font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="music" class="w-5 h-5 text-amber-600"></i>
+              <span>Musik Latar Pernikahan</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">Pilih lagu latar romantis yang otomatis mengalun saat tamu membuka undangan.</p>
           </div>
 
           <!-- Musik Latar Romantis (10 Preset & Uji Putar) -->
@@ -1922,6 +1959,7 @@
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/webp-compressor.js"></script>
   <script src="/assets/js/image-cropper.js"></script>
+  <script src="/assets/js/cover-thumbnail.js"></script>
 
   <script>
     // ==========================================
@@ -2436,6 +2474,9 @@
         ? Number(customTheme.cover_bg_dim)
         : (tplCfg.cover_bg_dim !== undefined ? Number(tplCfg.cover_bg_dim) : 45);
       customTheme.cover_style = customTheme.cover_style || tplCfg.cover_style || 'classic';
+      customTheme.cover_botanical_name = customTheme.cover_botanical_name || tplCfg.cover_botanical_name || '';
+      customTheme.cover_botanical_top_png = customTheme.cover_botanical_top_png || tplCfg.cover_botanical_top_png || null;
+      customTheme.cover_botanical_bottom_png = customTheme.cover_botanical_bottom_png || tplCfg.cover_botanical_bottom_png || null;
       customTheme.cover_bg_mode = customTheme.cover_bg_mode || tplCfg.cover_bg_mode || (customTheme.cover_photo_as_bg ? 'photo' : 'lava_lamp');
       customTheme.cover_photo_as_bg = (customTheme.cover_bg_mode === 'photo');
       customTheme.cover_particles_enabled = customTheme.cover_particles_enabled !== undefined
@@ -2812,43 +2853,63 @@
     // ==========================================
     function renderTemplatesCatalog() {
       const grid = document.getElementById('templates-grid');
+      const countLbl = document.getElementById('templates-count-label');
+      if (countLbl) countLbl.textContent = String(templatesList.length);
       if (!grid) return;
 
       grid.innerHTML = templatesList.map(t => {
-        const isSelected = t.id === selectedTemplateId;
+        const isSelected = String(t.id) === String(selectedTemplateId);
         const colors = t.default_colors_json || { bg: '#fff', card: '#fff', text: '#333', accent: '#d4af37' };
+        const tIdArg = typeof t.id === 'string' ? `'${t.id}'` : t.id;
+        const thumbHtml = window.renderStaticCoverThumbnail
+          ? window.renderStaticCoverThumbnail(t)
+          : `<div class="w-full h-full flex items-center justify-center text-xs text-slate-400">Preview</div>`;
+        const botName = (t.config_json?.cover_style === 'botanical_minimal' && t.config_json?.cover_botanical_name)
+          ? `<span class="text-[9px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 truncate max-w-[110px]">${escapeHtml(t.config_json.cover_botanical_name)}</span>`
+          : '';
 
         return `
           <div 
-            onclick="selectTemplate(${t.id})" 
-            class="relative p-3.5 rounded-2xl border-2 transition-all cursor-pointer hover:shadow-md ${isSelected ? 'border-amber-500 bg-amber-50/20 shadow-sm ring-2 ring-amber-500/20' : 'border-stone-200 bg-white hover:border-stone-300'}"
+            onclick="selectTemplate(${tIdArg})" 
+            class="group relative rounded-2xl border-2 overflow-hidden transition-all cursor-pointer hover:shadow-md flex flex-col ${isSelected ? 'border-amber-500 bg-amber-50/20 shadow-sm ring-2 ring-amber-500/20' : 'border-stone-200 bg-white hover:border-amber-300'}"
           >
             ${isSelected ? `
-              <div class="absolute top-3 right-3 w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-xs">
-                <i data-lucide="check" class="w-3 h-3"></i>
+              <div class="absolute top-2.5 right-2.5 z-20 w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
               </div>
             ` : ''}
 
-            <div class="flex items-center gap-2 mb-1.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 capitalize">
-                ${escapeHtml(t.category || 'Tema')}
-              </span>
+            <!-- Visual Cover Thumbnail (Aspect 5:8) -->
+            <div class="w-full aspect-[5/8] bg-stone-100 overflow-hidden relative border-b border-stone-200/70">
+              ${thumbHtml}
             </div>
 
-            <h4 class="font-serif text-sm font-bold text-slate-900 mb-2.5">${escapeHtml(t.name)}</h4>
+            <!-- Info & Palette -->
+            <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-stone-100 text-slate-600 capitalize">
+                    ${escapeHtml(t.category || 'Tema')}
+                  </span>
+                  ${botName}
+                </div>
+                <h4 class="font-serif text-sm font-bold text-slate-900 leading-snug line-clamp-1">${escapeHtml(t.name)}</h4>
+              </div>
 
-            <!-- Palet Warna Preview -->
-            <div class="flex items-center gap-1.5 p-1.5 rounded-xl bg-stone-50 border border-stone-200/60">
-              <span class="text-[9px] font-semibold text-slate-500 mr-1">Palet:</span>
-              <div class="w-4 h-4 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.bg}"></div>
-              <div class="w-4 h-4 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.card}"></div>
-              <div class="w-4 h-4 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.text}"></div>
-              <div class="w-4 h-4 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.accent}"></div>
+              <!-- Palet Warna Preview -->
+              <div class="flex items-center gap-1.5 p-1.5 rounded-xl bg-stone-50 border border-stone-200/60">
+                <span class="text-[9px] font-semibold text-slate-500 mr-0.5">Palet:</span>
+                <div class="w-3.5 h-3.5 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.bg}"></div>
+                <div class="w-3.5 h-3.5 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.card}"></div>
+                <div class="w-3.5 h-3.5 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.text}"></div>
+                <div class="w-3.5 h-3.5 rounded-full border border-stone-300 shadow-2xs" style="background-color: ${colors.accent}"></div>
+              </div>
             </div>
           </div>
         `;
       }).join('');
 
+      if (window.fitCoverThumbnails) window.fitCoverThumbnails(grid);
       lucide.createIcons();
     }
 
@@ -2856,7 +2917,7 @@
       selectedTemplateId = tId;
       renderTemplatesCatalog();
 
-      const tpl = templatesList.find(t => t.id === tId);
+      const tpl = templatesList.find(t => String(t.id) === String(tId));
       if (tpl) {
         // Lock colors strictly to chosen template
         if (tpl.default_colors_json) {
@@ -2908,9 +2969,16 @@
           }
           if (cfg.cover_style) {
             customTheme.cover_style = cfg.cover_style;
+            customTheme.cover_botanical_name = cfg.cover_botanical_name || '';
+            customTheme.cover_botanical_top_png = cfg.cover_botanical_top_png || null;
+            customTheme.cover_botanical_bottom_png = cfg.cover_botanical_bottom_png || null;
             const rEl = document.querySelector(`input[name="user_cover_style"][value="${cfg.cover_style}"]`);
             if (rEl) rEl.checked = true;
             updateUserCoverStyleVisibility();
+          } else {
+            customTheme.cover_botanical_name = '';
+            customTheme.cover_botanical_top_png = null;
+            customTheme.cover_botanical_bottom_png = null;
           }
           if (cfg.cover_bg_mode) {
             customTheme.cover_bg_mode = cfg.cover_bg_mode;
@@ -3460,8 +3528,12 @@
       const style = customTheme.cover_style || 'classic';
       const bgSection = document.getElementById('user-cover-bg-section');
       const collageBox = document.getElementById('user-cover-collage-box');
-      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll');
+      const botanicalBadge = document.getElementById('user-botanical-info-badge');
+      const botanicalNameEl = document.getElementById('user-botanical-info-name');
+      if (bgSection) bgSection.classList.toggle('hidden', style === 'collage_scroll' || style === 'botanical_minimal');
       if (collageBox) collageBox.classList.toggle('hidden', style !== 'collage_scroll');
+      if (botanicalBadge) botanicalBadge.classList.toggle('hidden', style !== 'botanical_minimal');
+      if (botanicalNameEl) botanicalNameEl.textContent = customTheme.cover_botanical_name || 'Floral Minimalist';
     }
 
     function handleUserCoverBgModeChange(mode) {
