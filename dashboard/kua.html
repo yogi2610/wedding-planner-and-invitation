@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumen KUA — MenikahBersama | Wedding Planner & Undangan Digital</title>
+  <meta name="description" content="Panduan lengkap urutan pengurusan berkas KUA, ceklist tugas, ceklist dokumen nikah, serta catatan lokasi KUA dan Puskesmas pribadi.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fffbf5',
+              100: '#f7eee1',
+              500: '#b48342',
+              600: '#996515',
+              gold: '#d4af37'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS SDK v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    @media print {
+      #sidebar, #sidebar-backdrop, header, .no-print { display: none !important; }
+      .lg\:pl-64 { padding-left: 0 !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7F4] text-slate-800 antialiased min-h-screen flex font-sans">
+
+  <!-- Mobile Sidebar Overlay Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- Sidebar Navigasi Responsif -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-stone-200/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+    <div>
+      <!-- Brand Header -->
+      <div class="h-20 flex items-center justify-between px-6 border-b border-stone-200/60">
+        <a href="/" class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-full gold-gradient-bg flex items-center justify-center text-white shadow-sm">
+            <i data-lucide="gem" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl font-bold tracking-tight text-slate-900 block leading-none">Menikah<span class="text-amber-600">Bersama</span></span>
+            <span class="text-[9px] uppercase tracking-widest text-amber-700 font-semibold">menikahbersama.my.id</span>
+          </div>
+        </a>
+
+        <!-- Close button mobile -->
+        <button id="btn-close-sidebar" class="lg:hidden text-slate-400 hover:text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Pasangan Info Card Ringkas -->
+      <div class="p-4 mx-4 mt-4 rounded-2xl bg-amber-50/60 border border-amber-200/60">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-900 font-serif font-bold text-base flex items-center justify-center" id="couple-initials">
+            💍
+          </div>
+          <div class="overflow-hidden">
+            <span class="text-xs font-bold text-slate-900 block truncate" id="sidebar-couple-name">Mempelai Pengantin</span>
+            <span class="text-[11px] text-amber-800 block truncate" id="sidebar-countdown-pill">Menghitung hari...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu List -->
+      <nav class="px-4 py-4 space-y-1 text-xs font-semibold">
+        <!-- 1. Ringkasan -->
+        <a href="/dashboard/index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Ringkasan Dashboard</span>
+        </a>
+
+        <!-- 2. Identitas Calon Pengantin -->
+        <a href="/dashboard/couple.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="heart" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Identitas Calon Pengantin</span>
+        </a>
+
+        <!-- 3. Smart Budget & Katering -->
+        <a href="/dashboard/budget.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="pie-chart" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Smart Budget & Katering</span>
+        </a>
+
+        <!-- 4. Checklist Timeline -->
+        <a href="/dashboard/checklist.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="check-square" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Checklist Timeline (16)</span>
+        </a>
+
+        <!-- 4B. Dokumen KUA (ACTIVE) -->
+        <a href="/dashboard/kua.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-slate-900 text-white shadow-sm transition-all">
+          <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
+          <span>Dokumen KUA</span>
+        </a>
+
+        <!-- 5. Seserahan & Rundown -->
+        <a href="/dashboard/extras.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="gift" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Seserahan & Rundown</span>
+        </a>
+
+        <!-- 6. Master Tamu & WA -->
+        <a href="/dashboard/guests.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="users" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Master Tamu & WA RSVP</span>
+        </a>
+
+        <!-- 7. Undangan Digital -->
+        <a href="/dashboard/invitation.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="sparkles" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Edit Undangan Digital</span>
+        </a>
+
+        <!-- 8. Pengaturan Akun -->
+        <a href="/dashboard/settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-stone-100 hover:text-slate-900 transition-all group">
+          <i data-lucide="settings" class="w-4 h-4 text-slate-400 group-hover:text-amber-600"></i>
+          <span>Pengaturan Akun</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Action & Logout -->
+    <div class="p-4 border-t border-stone-200/60">
+      <button 
+        onclick="logout()" 
+        class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition-colors cursor-pointer"
+      >
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Keluar dari Akun</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen w-full">
+
+    <!-- Topbar Header -->
+    <header class="h-20 bg-white/80 backdrop-blur-md border-b border-stone-200/70 sticky top-0 z-30 px-4 sm:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button id="btn-open-sidebar" class="lg:hidden p-2 rounded-xl border border-stone-200 text-slate-600 hover:bg-stone-50 cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 leading-tight">Dokumen &amp; Berkas KUA</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Panduan urutan pengurusan berkas nikah, ceklist dokumen, dan catatan KUA &amp; Puskesmas</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button 
+          type="button" 
+          onclick="window.print()" 
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span class="hidden sm:inline">Cetak Panduan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <main class="flex-1 p-4 sm:p-8 max-w-6xl mx-auto w-full space-y-6">
+
+      <!-- 1. Hero Progress Summary -->
+      <section class="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-xl">
+            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest font-bold text-amber-400 bg-amber-500/10 border border-amber-400/20 px-2.5 py-1 rounded-full">
+              <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+              <span>Panduan Resmi PMA No. 20/2019 &amp; PMA No. 30/2024</span>
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
+              Progres Pengurusan Berkas KUA
+            </h2>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ikuti 7 tahapan berurutan mulai dari Surat Pengantar RT/RW, Puskesmas, Kelurahan (N1–N4), Rekomendasi Nikah KUA Asal, SIMKAH, hingga PNBP &amp; BIMWIN.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 shrink-0 w-full lg:w-auto">
+            <div class="bg-white/10 border border-white/10 rounded-2xl p-4 min-w-[140px]">
+              <span class="text-[11px] text-slate-300 block">Tahapan Tugas</span>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-tasks-done" class="text-2xl font-bold text-amber-400">0</span>
+                <span id="stat-tasks-total" class="text-xs text-slate-400">/ 7 Tahap</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden">
+                <div id="bar-tasks-progress" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white/10 border border-white/10 rounded-2xl p-4 min-w-[140px]">
+              <span class="text-[11px] text-slate-300 block">Ceklist Dokumen</span>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="stat-docs-done" class="text-2xl font-bold text-emerald-400">0</span>
+                <span id="stat-docs-total" class="text-xs text-slate-400">/ 0 Berkas</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden">
+                <div id="bar-docs-progress" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Catatan Lokasi KUA & Puskesmas Pribadi User -->
+      <section class="bg-white rounded-3xl border border-stone-200/80 shadow-2xs overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-slate-900">Catatan Lokasi KUA &amp; Puskesmas Saya</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Isi nama &amp; alamat Puskesmas serta KUA sesuai domisili Anda dan lokasi akad nikah agar mudah dipantau di setiap tahap.</p>
+            </div>
+          </div>
+          <button 
+            type="button" 
+            id="btn-toggle-location-form" 
+            onclick="toggleLocationSection()" 
+            class="no-print self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span id="label-toggle-location">Sembunyikan</span>
+            <i data-lucide="chevron-up" id="icon-toggle-location" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="kua-location-form" onsubmit="saveKuaConfig(event)" class="p-5 sm:p-6 space-y-5">
+          <!-- Info Box Aturan Beda Kecamatan -->
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-950 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+            <div class="space-y-1">
+              <p class="font-semibold">Catatan Kewenangan KUA (Beda Kecamatan):</p>
+              <p class="text-[11px] text-amber-900/90 leading-relaxed">
+                Kewenangan pencatatan nikah terikat pada kecamatan <strong>tempat akad berlangsung</strong>. Jika KTP CPP / CPW berbeda kecamatan dengan lokasi akad, masing-masing wajib mengurus <strong>Surat Rekomendasi Nikah</strong> di KUA asal terlebih dahulu sebelum mendaftar ke KUA lokasi akad.
+              </p>
+              <label class="inline-flex items-center gap-2 pt-1 cursor-pointer select-none">
+                <input type="checkbox" id="input-same-district" onchange="handleLocationLivePreview()" class="rounded border-amber-400 text-amber-600 focus:ring-amber-500">
+                <span class="text-[11px] font-bold text-slate-800">Lokasi akad berada di kecamatan yang sama dengan KTP (tidak perlu surat rekomendasi numpang nikah)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Puskesmas Grid (CPP & CPW) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-stone-50/80 border border-stone-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-900 font-bold text-[10px]">PUSKESMAS CPP</span>
+                <span class="text-xs font-bold text-slate-800">Puskesmas Domisili Mempelai Pria</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Puskesmas</label>
+                <input type="text" id="input-cpp-puskesmas-name" oninput="handleLocationLivePreview()" placeholder="Contoh: UPTD Puskesmas Kec. Cimanggis" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat &amp; Catatan Jam Layanan</label>
+                <textarea id="input-cpp-puskesmas-address" rows="2" placeholder="Contoh: Jl. Raya Bogor KM 33, datang pagi sebelum 11.00 WIB untuk cek lab" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stone-50/80 border border-stone-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 font-bold text-[10px]">PUSKESMAS CPW</span>
+                <span class="text-xs font-bold text-slate-800">Puskesmas Domisili Mempelai Wanita</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Puskesmas</label>
+                <input type="text" id="input-cpw-puskesmas-name" oninput="handleLocationLivePreview()" placeholder="Contoh: Poli Catin Lt. 2 Puskesmas Kec. Ciracas" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat &amp; Catatan Jam Layanan</label>
+                <textarea id="input-cpw-puskesmas-address" rows="2" placeholder="Contoh: Jl. H. Baping, wajib datang sebelum 11.00 WIB (lab + suntik TT)" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- KUA Grid (Asal CPP, Asal CPW, Lokasi Akad) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-stone-50/80 border border-stone-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-900 font-bold text-[10px]">KUA ASAL CPP</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama KUA Kecamatan CPP</label>
+                <input type="text" id="input-cpp-kua-name" oninput="handleLocationLivePreview()" placeholder="Contoh: KUA Kec. Cimanggis" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat KUA CPP</label>
+                <textarea id="input-cpp-kua-address" rows="2" placeholder="Alamat lengkap KUA asal CPP..." class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stone-50/80 border border-stone-200/80 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 font-bold text-[10px]">KUA ASAL CPW</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama KUA Kecamatan CPW</label>
+                <input type="text" id="input-cpw-kua-name" oninput="handleLocationLivePreview()" placeholder="Contoh: KUA Kec. Ciracas" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat KUA CPW</label>
+                <textarea id="input-cpw-kua-address" rows="2" placeholder="Alamat lengkap KUA asal CPW..." class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-amber-600 text-white font-bold text-[10px]">KUA LOKASI AKAD</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nama KUA Tujuan (Lokasi Akad)</label>
+                <input type="text" id="input-akad-kua-name" oninput="handleLocationLivePreview()" placeholder="Contoh: KUA Kec. Pasar Rebo" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Alamat KUA Lokasi Akad</label>
+                <textarea id="input-akad-kua-address" rows="2" placeholder="Alamat lengkap KUA tempat akad..." class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catatan Tambahan & Tombol Simpan -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1">
+            <div class="flex-1">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Tambahan (Nomor Antrean SIMKAH, Kode Billing PNBP, Kontak Penghulu)</label>
+              <input type="text" id="input-kua-extra-notes" placeholder="Contoh: Jadwal BIMWIN tgl 12, Kontak Penghulu Pak Ahmad (0812...)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+            </div>
+            <button 
+              type="submit" 
+              id="btn-save-kua-config" 
+              class="no-print shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
+            >
+              <i data-lucide="save" class="w-4 h-4 text-amber-400"></i>
+              <span>Simpan Catatan Lokasi</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Sub-Tab Switcher: Urutan Tugas vs Ringkasan Dokumen -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1 bg-stone-200/70 rounded-2xl">
+          <button 
+            type="button" 
+            id="tab-btn-steps" 
+            onclick="switchKuaView('steps')" 
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-2xs transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <i data-lucide="list-checks" class="w-4 h-4 text-amber-600"></i>
+            <span>Urutan Tugas &amp; Dokumen (7 Tahap)</span>
+          </button>
+          <button 
+            type="button" 
+            id="tab-btn-docs" 
+            onclick="switchKuaView('docs')" 
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <i data-lucide="folder-check" class="w-4 h-4 text-emerald-600"></i>
+            <span>Ringkasan Ceklist Dokumen Saja</span>
+          </button>
+        </div>
+
+        <span id="kua-sync-status" class="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5">
+          <i data-lucide="cloud-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Tersimpan otomatis</span>
+        </span>
+      </div>
+
+      <!-- 4. Container View 1: 7 Tahapan Urutan Pengurusan Berkas -->
+      <section id="view-kua-steps" class="space-y-4">
+        <!-- Rendered by JS -->
+      </section>
+
+      <!-- 5. Container View 2: Ringkasan Ceklist Dokumen Saja -->
+      <section id="view-kua-docs" class="hidden space-y-4">
+        <!-- Rendered by JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/config.js"></script>
+  <script>
+    lucide.createIcons();
+
+    const currentUser = requireAuth();
+    let kuaConfigRowId = null;
+    let kuaProgressRowId = null;
+
+    let kuaConfig = {
+      same_district: false,
+      cpp_puskesmas_name: '',
+      cpp_puskesmas_address: '',
+      cpw_puskesmas_name: '',
+      cpw_puskesmas_address: '',
+      cpp_kua_name: '',
+      cpp_kua_address: '',
+      cpw_kua_name: '',
+      cpw_kua_address: '',
+      akad_kua_name: '',
+      akad_kua_address: '',
+      extra_notes: ''
+    };
+
+    let kuaProgress = {
+      checked_tasks: [],
+      checked_docs: []
+    };
+
+    let currentView = 'steps';
+    let isLocationFormVisible = true;
+
+    // Data 7 Tahapan Resmi Pengurusan Berkas KUA (sesuai panduan)
+    const KUA_STAGES = [
+      {
+        id: 'stage_1',
+        number: 1,
+        title: 'Urus Surat Pengantar RT / RW',
+        subtitle: 'Diurus di wilayah tempat tinggal masing-masing calon pengantin',
+        badge: 'Tahap Awal',
+        result: 'Surat Pengantar RT/RW yang sudah di-TTD & Stempel untuk dibawa ke Kantor Kelurahan masing-masing',
+        docGroups: [
+          {
+            groupTitle: 'Dokumen yang Disiapkan',
+            items: [
+              { id: 's1_ktp_pemohon', label: 'Fotokopi KTP pemohon' },
+              { id: 's1_kk_pemohon', label: 'Fotokopi KK pemohon' },
+              { id: 's1_ktp_pasangan', label: 'Fotokopi KTP calon pasangan' },
+              { id: 's1_pernyataan_belum_nikah', label: 'Surat Pernyataan belum pernah menikah (di-TTD RT & RW)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage_2',
+        number: 2,
+        title: 'Pemeriksaan Kesehatan di Puskesmas',
+        subtitle: 'Masing-masing calon pengantin memeriksakan diri di Puskesmas sesuai domisili KTP (disarankan pagi sebelum pukul 11.00 WIB karena ada cek laboratorium)',
+        badge: 'Kesehatan & ELSIMIL',
+        locationType: 'puskesmas',
+        result: '1) Surat Keterangan Sehat / Sertifikat Layak Nikah (bisa diunduh via aplikasi daerah seperti JakSehat jika tersedia) • 2) Data untuk mengisi ELSIMIL (Elektronik Siap Nikah dan Siap Hamil)',
+        extraInfo: [
+          { label: 'Rangkaian Cek CPP (Pria)', text: 'Cek fisik, lab darah lengkap, skrining triple eliminasi (HIV, Sifilis, Hepatitis B), dan konseling pranikah.' },
+          { label: 'Rangkaian Cek CPW (Wanita)', text: 'Cek fisik, lab darah lengkap, ukur LILA (Lingkar Lengan Atas), Suntik Tetanus Toxoid (TT/Td), tablet tambah darah (Fe), dan konseling pranikah.' }
+        ],
+        docGroups: [
+          {
+            groupTitle: 'Dokumen yang Dibawa ke Puskesmas',
+            items: [
+              { id: 's2_ktp_asli', label: 'KTP Asli' },
+              { id: 's2_fc_ktp_3', label: 'Fotokopi KTP (3 Lembar)' },
+              { id: 's2_fc_pasangan_3', label: 'Fotokopi KTP Pasangan (3 Lembar)' },
+              { id: 's2_fc_kk', label: 'Fotokopi Kartu Keluarga (KK)' },
+              { id: 's2_fc_rtrw', label: 'Fotokopi Surat Pengantar RT / RW' },
+              { id: 's2_bpjs', label: 'Kartu BPJS (Jika ada)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage_3',
+        number: 3,
+        title: 'Urus Dokumen di Kantor Kelurahan Masing-Masing',
+        subtitle: 'Mengurus formulir resmi pengantar nikah model N1 sampai N4 di Kelurahan sesuai KTP masing-masing',
+        badge: 'Formulir N1–N4',
+        result: '1) N1 – Pengantar Nikah • 2) N2 – Permohonan Kehendak Nikah • 3) N3 – Persetujuan Calon Pengantin • 4) N4 – Surat Izin Orang Tua',
+        docGroups: [
+          {
+            groupTitle: 'Dokumen yang Dibawa ke Kelurahan',
+            items: [
+              { id: 's3_rtrw_asli', label: 'Surat Pengantar RT / RW Asli' },
+              { id: 's3_fc_ktp_both', label: 'Fotokopi KTP Kedua Calon Pengantin (2–3 Lembar)' },
+              { id: 's3_fc_kk_both', label: 'Fotokopi KK Kedua Calon Pengantin (2–3 Lembar)' },
+              { id: 's3_fc_akta', label: 'Fotokopi Akta Kelahiran' },
+              { id: 's3_fc_ijazah', label: 'Fotokopi Ijazah Terakhir' },
+              { id: 's3_fc_ktp_ortu', label: 'Fotokopi KTP Kedua Orang Tua' },
+              { id: 's3_foto_biru', label: 'Pas Foto Latar Biru ukuran 2x3 & 4x6 (3–4 Lembar)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage_4',
+        number: 4,
+        title: 'Urus Rekomendasi Nikah di KUA Asal',
+        subtitle: 'Wajib jika lokasi akad berbeda kecamatan dengan KTP (PMA No. 20/2019 & PMA No. 30/2024: kewenangan pencatatan & penghulu mengikuti kecamatan tempat akad berlangsung)',
+        badge: 'Beda Kecamatan',
+        locationType: 'kua_asal',
+        result: 'Surat Rekomendasi Nikah Resmi dari KUA masing-masing kecamatan yang ditujukan ke KUA Lokasi Akad',
+        docGroups: [
+          {
+            groupTitle: 'Dokumen yang Dibawa ke KUA Asal',
+            items: [
+              { id: 's4_n1_n4', label: 'Formulir N1–N4 Asli dari Kelurahan' },
+              { id: 's4_fc_ktp', label: 'Fotokopi KTP Pemohon' },
+              { id: 's4_fc_kk', label: 'Fotokopi KK' },
+              { id: 's4_fc_akta', label: 'Fotokopi Akta Kelahiran' },
+              { id: 's4_fc_ijazah', label: 'Fotokopi Ijazah Terakhir' },
+              { id: 's4_fc_ktp_pasangan', label: 'Fotokopi KTP Calon Pasangan' },
+              { id: 's4_foto_2x3', label: 'Pas Foto Latar Biru 2x3 (2–4 Lembar)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage_5',
+        number: 5,
+        title: 'Daftar Online SIMKAH & Pendaftaran ke KUA Lokasi Akad',
+        subtitle: 'Daftar online melalui SIMKAH Kemenag lalu bawa seluruh berkas fisik gabungan ke KUA kecamatan tempat akad nikah dilangsungkan',
+        badge: 'SIMKAH & KUA Akad',
+        locationType: 'kua_akad',
+        result: 'Izin Nikah dan Pencatatan Resmi di KUA Lokasi Akad',
+        docGroups: [
+          {
+            groupTitle: 'Aksi Pendaftaran',
+            items: [
+              { id: 's5_simkah_online', label: 'Daftar online di SIMKAH Kemenag (simkah4.kemenag.go.id)' },
+              { id: 's5_serah_berkas', label: 'Serahkan seluruh berkas fisik ke KUA Lokasi Akad' }
+            ]
+          },
+          {
+            groupTitle: 'Berkas Gabungan Mempelai',
+            items: [
+              { id: 's5_n1_n4', label: 'Formulir N1 – N4 Asli' },
+              { id: 's5_rekomendasi', label: 'Surat Rekomendasi Nikah dari masing-masing kecamatan (jika beda kecamatan)' },
+              { id: 's5_fc_ktp_both', label: 'Fotokopi KTP Kedua Mempelai' },
+              { id: 's5_fc_kk_both', label: 'Fotokopi KK Kedua Mempelai' },
+              { id: 's5_fc_akta', label: 'Fotokopi Akta Kelahiran' },
+              { id: 's5_fc_ijazah', label: 'Fotokopi Ijazah Terakhir' }
+            ]
+          },
+          {
+            groupTitle: 'Berkas Wali & Saksi',
+            items: [
+              { id: 's5_ktp_wali', label: 'Fotokopi KTP Wali Nikah (Ayah CPW)' },
+              { id: 's5_buku_nikah_ortu', label: 'Fotokopi Buku Nikah Orang Tua CPW (verifikasi nasab)' },
+              { id: 's5_ktp_saksi', label: 'Fotokopi KTP 2 Orang Saksi Nikah' }
+            ]
+          },
+          {
+            groupTitle: 'Pas Foto & Syarat Kesehatan',
+            items: [
+              { id: 's5_foto_cetak', label: 'Cetak Pas Foto Latar Biru 2x3 (4 Lembar)' },
+              { id: 's5_foto_softcopy', label: 'Soft Copy Pas Foto Latar Biru' },
+              { id: 's5_sehat_puskesmas', label: 'Surat Keterangan Sehat dari Puskesmas' },
+              { id: 's5_sertifikat_tt', label: 'Sertifikat Tetanus Toxoid (CPW)' },
+              { id: 's5_sertifikat_elsimil', label: 'Sertifikat ELSIMIL dari BKKBN' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage_6',
+        number: 6,
+        title: 'Pembayaran PNBP, Pemeriksaan Berkas & Bimbingan Perkawinan (BIMWIN)',
+        subtitle: 'Pelunasan biaya pencatatan (jika akad di luar KUA/jam kerja) melalui kode billing resmi, verifikasi fisik, dan ikut BIMWIN',
+        badge: 'PNBP & BIMWIN',
+        locationType: 'kua_akad',
+        result: 'Jadwal akad nikah terkonfirmasi & berkas siap untuk penerbitan Buku Nikah pada hari akad',
+        docGroups: [
+          {
+            groupTitle: 'Tugas & Persyaratan Tahap 6',
+            items: [
+              { id: 's6_pnbp', label: 'Bayar Biaya PNBP (Pajak) Rp 600.000 via Bank / Kantor Pos dengan kode billing KUA Lokasi Akad (bukan dibayar tunai ke petugas)' },
+              { id: 's6_verifikasi_fisik', label: 'Hadir Pemeriksaan Berkas Fisik (kedua mempelai hadir sesuai jadwal KUA untuk verifikasi data)' },
+              { id: 's6_bimwin', label: 'Ikuti Bimbingan Perkawinan (BIMWIN) sebelum buku nikah diterbitkan pada hari akad' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage_7',
+        number: 7,
+        title: 'Hari-H Akad Nikah',
+        subtitle: 'Pelaksanaan ijab qabul bersama penghulu KUA Lokasi Akad dan serah terima Buku Nikah resmi',
+        badge: 'Hari-H',
+        locationType: 'kua_akad',
+        result: 'Akad Nikah Sah Secara Agama & Negara (Buku Nikah Resmi Diterbitkan)',
+        docGroups: [
+          {
+            groupTitle: 'Checklist Hari-H',
+            items: [
+              { id: 's7_hadir_akad', label: 'Kehadiran kedua mempelai, wali nikah, dan 2 saksi sesuai jadwal akad' },
+              { id: 's7_buku_nikah', label: 'Serah terima & cek ulang penulisan data pada Buku Nikah' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function getAllDocItems() {
+      const list = [];
+      KUA_STAGES.forEach(st => {
+        st.docGroups.forEach(grp => {
+          grp.items.forEach(it => list.push(it));
+        });
+      });
+      return list;
+    }
+
+    // Sidebar Mobile Drawer
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => {
+      sidebar?.classList.remove('-translate-x-full');
+      backdrop?.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', () => {
+      sidebar?.classList.add('-translate-x-full');
+      backdrop?.classList.add('hidden');
+    });
+    backdrop?.addEventListener('click', () => {
+      sidebar?.classList.add('-translate-x-full');
+      backdrop?.classList.add('hidden');
+    });
+
+    function toggleLocationSection() {
+      isLocationFormVisible = !isLocationFormVisible;
+      const form = document.getElementById('kua-location-form');
+      const lbl = document.getElementById('label-toggle-location');
+      const icon = document.getElementById('icon-toggle-location');
+      if (form) form.classList.toggle('hidden', !isLocationFormVisible);
+      if (lbl) lbl.textContent = isLocationFormVisible ? 'Sembunyikan' : 'Tampilkan';
+      if (icon) icon.style.transform = isLocationFormVisible ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function switchKuaView(view) {
+      currentView = view;
+      const stepsView = document.getElementById('view-kua-steps');
+      const docsView = document.getElementById('view-kua-docs');
+      const btnSteps = document.getElementById('tab-btn-steps');
+      const btnDocs = document.getElementById('tab-btn-docs');
+
+      const activeClasses = ['bg-white', 'text-slate-900', 'shadow-2xs', 'font-bold'];
+      const inactiveClasses = ['text-slate-600', 'font-semibold'];
+
+      if (view === 'steps') {
+        stepsView?.classList.remove('hidden');
+        docsView?.classList.add('hidden');
+        btnSteps?.classList.add(...activeClasses);
+        btnSteps?.classList.remove(...inactiveClasses);
+        btnDocs?.classList.remove(...activeClasses);
+        btnDocs?.classList.add(...inactiveClasses);
+      } else {
+        stepsView?.classList.add('hidden');
+        docsView?.classList.remove('hidden');
+        btnDocs?.classList.add(...activeClasses);
+        btnDocs?.classList.remove(...inactiveClasses);
+        btnSteps?.classList.remove(...activeClasses);
+        btnSteps?.classList.add(...inactiveClasses);
+      }
+    }
+
+    function readConfigFromInputs() {
+      kuaConfig = {
+        same_district: Boolean(document.getElementById('input-same-district')?.checked),
+        cpp_puskesmas_name: document.getElementById('input-cpp-puskesmas-name')?.value.trim() || '',
+        cpp_puskesmas_address: document.getElementById('input-cpp-puskesmas-address')?.value.trim() || '',
+        cpw_puskesmas_name: document.getElementById('input-cpw-puskesmas-name')?.value.trim() || '',
+        cpw_puskesmas_address: document.getElementById('input-cpw-puskesmas-address')?.value.trim() || '',
+        cpp_kua_name: document.getElementById('input-cpp-kua-name')?.value.trim() || '',
+        cpp_kua_address: document.getElementById('input-cpp-kua-address')?.value.trim() || '',
+        cpw_kua_name: document.getElementById('input-cpw-kua-name')?.value.trim() || '',
+        cpw_kua_address: document.getElementById('input-cpw-kua-address')?.value.trim() || '',
+        akad_kua_name: document.getElementById('input-akad-kua-name')?.value.trim() || '',
+        akad_kua_address: document.getElementById('input-akad-kua-address')?.value.trim() || '',
+        extra_notes: document.getElementById('input-kua-extra-notes')?.value.trim() || ''
+      };
+    }
+
+    function populateConfigToInputs() {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      const chk = document.getElementById('input-same-district');
+      if (chk) chk.checked = Boolean(kuaConfig.same_district);
+      setVal('input-cpp-puskesmas-name', kuaConfig.cpp_puskesmas_name);
+      setVal('input-cpp-puskesmas-address', kuaConfig.cpp_puskesmas_address);
+      setVal('input-cpw-puskesmas-name', kuaConfig.cpw_puskesmas_name);
+      setVal('input-cpw-puskesmas-address', kuaConfig.cpw_puskesmas_address);
+      setVal('input-cpp-kua-name', kuaConfig.cpp_kua_name);
+      setVal('input-cpp-kua-address', kuaConfig.cpp_kua_address);
+      setVal('input-cpw-kua-name', kuaConfig.cpw_kua_name);
+      setVal('input-cpw-kua-address', kuaConfig.cpw_kua_address);
+      setVal('input-akad-kua-name', kuaConfig.akad_kua_name);
+      setVal('input-akad-kua-address', kuaConfig.akad_kua_address);
+      setVal('input-kua-extra-notes', kuaConfig.extra_notes);
+    }
+
+    function handleLocationLivePreview() {
+      readConfigFromInputs();
+      renderStages();
+    }
+
+    function buildLocationBanner(locationType) {
+      if (!locationType) return '';
+      if (locationType === 'puskesmas') {
+        const cpp = kuaConfig.cpp_puskesmas_name || 'Belum diisi (lihat Catatan Puskesmas CPP di atas)';
+        const cpw = kuaConfig.cpw_puskesmas_name || 'Belum diisi (lihat Catatan Puskesmas CPW di atas)';
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-2xl bg-sky-50/70 border border-sky-200/80 text-xs">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-sky-800 block">Puskesmas CPP</span>
+              <span class="font-semibold text-slate-900 block">${escapeHtml(cpp)}</span>
+              ${kuaConfig.cpp_puskesmas_address ? `<span class="text-[11px] text-slate-600 block">${escapeHtml(kuaConfig.cpp_puskesmas_address)}</span>` : ''}
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-rose-800 block">Puskesmas CPW</span>
+              <span class="font-semibold text-slate-900 block">${escapeHtml(cpw)}</span>
+              ${kuaConfig.cpw_puskesmas_address ? `<span class="text-[11px] text-slate-600 block">${escapeHtml(kuaConfig.cpw_puskesmas_address)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      if (locationType === 'kua_asal') {
+        if (kuaConfig.same_district) {
+          return `
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+              <span>Anda menandai lokasi akad sama kecamatan dengan KTP — tahap Rekomendasi Nikah ini bersifat opsional/tidak wajib.</span>
+            </div>
+          `;
+        }
+        const cppKua = kuaConfig.cpp_kua_name || 'KUA Asal CPP (belum diisi)';
+        const cpwKua = kuaConfig.cpw_kua_name || 'KUA Asal CPW (belum diisi)';
+        const akadKua = kuaConfig.akad_kua_name || 'KUA Lokasi Akad (belum diisi)';
+        return `
+          <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">CPP: ${escapeHtml(cppKua)}</span>
+              <span class="text-slate-400">•</span>
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-bold text-[10px]">CPW: ${escapeHtml(cpwKua)}</span>
+              <span class="text-slate-400">→</span>
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold text-[10px]">Tujuan: ${escapeHtml(akadKua)}</span>
+            </div>
+          </div>
+        `;
+      }
+      if (locationType === 'kua_akad') {
+        const akadKua = kuaConfig.akad_kua_name || 'KUA Lokasi Akad (belum diisi di Catatan Lokasi di atas)';
+        return `
+          <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-xs flex items-start gap-2">
+            <i data-lucide="building-2" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-amber-800 block">Tujuan KUA Lokasi Akad</span>
+              <span class="font-bold text-slate-900 block">${escapeHtml(akadKua)}</span>
+              ${kuaConfig.akad_kua_address ? `<span class="text-[11px] text-slate-600 block">${escapeHtml(kuaConfig.akad_kua_address)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function updateProgressUI() {
+      const allDocs = getAllDocItems();
+      const tasksDone = KUA_STAGES.filter(st => kuaProgress.checked_tasks.includes(st.id)).length;
+      const docsDone = allDocs.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
+
+      const elTasksDone = document.getElementById('stat-tasks-done');
+      const elTasksTotal = document.getElementById('stat-tasks-total');
+      const elBarTasks = document.getElementById('bar-tasks-progress');
+      if (elTasksDone) elTasksDone.textContent = String(tasksDone);
+      if (elTasksTotal) elTasksTotal.textContent = `/ ${KUA_STAGES.length} Tahap`;
+      if (elBarTasks) elBarTasks.style.width = `${Math.round((tasksDone / KUA_STAGES.length) * 100)}%`;
+
+      const elDocsDone = document.getElementById('stat-docs-done');
+      const elDocsTotal = document.getElementById('stat-docs-total');
+      const elBarDocs = document.getElementById('bar-docs-progress');
+      if (elDocsDone) elDocsDone.textContent = String(docsDone);
+      if (elDocsTotal) elDocsTotal.textContent = `/ ${allDocs.length} Berkas`;
+      if (elBarDocs) elBarDocs.style.width = `${allDocs.length ? Math.round((docsDone / allDocs.length) * 100) : 0}%`;
+    }
+
+    function renderStages() {
+      const container = document.getElementById('view-kua-steps');
+      const docsContainer = document.getElementById('view-kua-docs');
+      if (!container || !docsContainer) return;
+
+      container.innerHTML = KUA_STAGES.map(stage => {
+        const isStageDone = kuaProgress.checked_tasks.includes(stage.id);
+        const stageDocs = stage.docGroups.flatMap(g => g.items);
+        const stageDocsDone = stageDocs.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
+        const locBanner = buildLocationBanner(stage.locationType);
+
+        const extraHtml = stage.extraInfo ? `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${stage.extraInfo.map(info => `
+              <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200/80 text-xs">
+                <span class="font-bold text-slate-900 block mb-0.5">${escapeHtml(info.label)}</span>
+                <span class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(info.text)}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const groupsHtml = stage.docGroups.map(grp => `
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-amber-600"></i>
+              <span>${escapeHtml(grp.groupTitle)}</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${grp.items.map(doc => {
+                const isChecked = kuaProgress.checked_docs.includes(doc.id);
+                return `
+                  <label class="flex items-start gap-2.5 p-3 rounded-xl border transition-all cursor-pointer select-none ${isChecked ? 'bg-emerald-50/60 border-emerald-200 text-slate-600' : 'bg-white border-stone-200 hover:border-amber-300 text-slate-800'}">
+                    <input 
+                      type="checkbox" 
+                      ${isChecked ? 'checked' : ''} 
+                      onchange="toggleDocItem('${doc.id}')" 
+                      class="mt-0.5 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                    >
+                    <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'font-medium'}">${escapeHtml(doc.label)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-3xl border transition-all shadow-2xs overflow-hidden ${isStageDone ? 'border-emerald-300 ring-1 ring-emerald-200/70' : 'border-stone-200/80'}">
+            <div class="p-5 sm:p-6 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isStageDone ? 'bg-emerald-50/30' : ''}">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-2xl font-serif font-bold text-lg flex items-center justify-center shrink-0 ${isStageDone ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-amber-400'}">
+                  ${stage.number}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isStageDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+                      ${escapeHtml(stage.badge)}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">${stageDocsDone}/${stageDocs.length} berkas siap</span>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold text-slate-900">${escapeHtml(stage.title)}</h3>
+                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(stage.subtitle)}</p>
+                </div>
+              </div>
+
+              <label class="no-print shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border cursor-pointer select-none transition-colors ${isStageDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-stone-50 border-stone-200 text-slate-700 hover:bg-amber-50 hover:border-amber-300'}">
+                <input 
+                  type="checkbox" 
+                  ${isStageDone ? 'checked' : ''} 
+                  onchange="toggleStageTask('${stage.id}')" 
+                  class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                >
+                <span class="text-xs font-bold">${isStageDone ? 'Tahap Selesai' : 'Tandai Selesai'}</span>
+              </label>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+              ${locBanner}
+              ${extraHtml}
+              ${groupsHtml}
+
+              <!-- Hasil Tahapan -->
+              <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200/80 text-xs flex items-start gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px] shrink-0 mt-0.5">HASIL</span>
+                <p class="text-rose-950 font-semibold leading-relaxed">${escapeHtml(stage.result)}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Render View 2: Ringkasan Ceklist Dokumen Saja
+      docsContainer.innerHTML = KUA_STAGES.map(stage => {
+        const stageDocs = stage.docGroups.flatMap(g => g.items);
+        const stageDocsDone = stageDocs.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
+        return `
+          <div class="bg-white rounded-3xl border border-stone-200/80 p-5 sm:p-6 space-y-3 shadow-2xs">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center">${stage.number}</span>
+                <h3 class="font-serif text-lg font-bold text-slate-900">${escapeHtml(stage.title)}</h3>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${stageDocsDone === stageDocs.length ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-slate-600'}">
+                ${stageDocsDone} / ${stageDocs.length}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${stageDocs.map(doc => {
+                const isChecked = kuaProgress.checked_docs.includes(doc.id);
+                return `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer select-none ${isChecked ? 'bg-emerald-50/60 border-emerald-200 text-slate-500' : 'bg-stone-50/50 border-stone-200 hover:border-amber-300 text-slate-800'}">
+                    <input 
+                      type="checkbox" 
+                      ${isChecked ? 'checked' : ''} 
+                      onchange="toggleDocItem('${doc.id}')" 
+                      class="mt-0.5 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                    >
+                    <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'font-medium'}">${escapeHtml(doc.label)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateProgressUI();
+      lucide.createIcons();
+    }
+
+    async function toggleStageTask(stageId) {
+      const idx = kuaProgress.checked_tasks.indexOf(stageId);
+      if (idx >= 0) kuaProgress.checked_tasks.splice(idx, 1);
+      else kuaProgress.checked_tasks.push(stageId);
+      renderStages();
+      await persistKuaProgress();
+    }
+
+    async function toggleDocItem(docId) {
+      const idx = kuaProgress.checked_docs.indexOf(docId);
+      if (idx >= 0) kuaProgress.checked_docs.splice(idx, 1);
+      else kuaProgress.checked_docs.push(docId);
+      renderStages();
+      await persistKuaProgress();
+    }
+
+    function setSyncStatus(text, isSaving = false) {
+      const el = document.getElementById('kua-sync-status');
+      if (!el) return;
+      el.innerHTML = isSaving
+        ? `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin text-amber-600"></i><span>${escapeHtml(text)}</span>`
+        : `<i data-lucide="cloud-check" class="w-3.5 h-3.5 text-emerald-600"></i><span>${escapeHtml(text)}</span>`;
+      lucide.createIcons();
+    }
+
+    async function persistKuaProgress() {
+      if (!currentUser) return;
+      localStorage.setItem(`mb_kua_progress_${currentUser.id}`, JSON.stringify(kuaProgress));
+      setSyncStatus('Menyimpan progres...', true);
+
+      try {
+        const client = window.supabaseClient;
+        if (!client) throw new Error('Supabase client tidak siap');
+
+        const payload = {
+          user_id: currentUser.id,
+          module_type: 'kua_progress',
+          title: 'Progres Ceklist Dokumen KUA',
+          subtitle: `${kuaProgress.checked_tasks.length}/${KUA_STAGES.length} Tahap`,
+          status_label: 'Aktif',
+          sort_order: 1,
+          meta_json: kuaProgress
+        };
+
+        if (kuaProgressRowId) {
+          const { error } = await client
+            .from('planner_items')
+            .update(payload)
+            .eq('id', kuaProgressRowId);
+          if (error) throw error;
+        } else {
+          const { data, error } = await client
+            .from('planner_items')
+            .insert([payload])
+            .select()
+            .single();
+          if (error) throw error;
+          if (data) kuaProgressRowId = data.id;
+        }
+        setSyncStatus('Tersimpan ke cloud');
+      } catch (err) {
+        console.error('persistKuaProgress error:', err);
+        setSyncStatus('Tersimpan lokal');
+      }
+    }
+
+    async function saveKuaConfig(event) {
+      if (event) event.preventDefault();
+      if (!currentUser) return;
+
+      readConfigFromInputs();
+      localStorage.setItem(`mb_kua_config_${currentUser.id}`, JSON.stringify(kuaConfig));
+
+      const btn = document.getElementById('btn-save-kua-config');
+      if (btn) btn.disabled = true;
+      setSyncStatus('Menyimpan catatan lokasi...', true);
+
+      try {
+        const client = window.supabaseClient;
+        if (!client) throw new Error('Supabase client tidak siap');
+
+        const payload = {
+          user_id: currentUser.id,
+          module_type: 'kua_config',
+          title: kuaConfig.akad_kua_name || 'Catatan Lokasi KUA & Puskesmas',
+          subtitle: `${kuaConfig.cpp_kua_name || '-'} / ${kuaConfig.cpw_kua_name || '-'}`,
+          status_label: 'Aktif',
+          sort_order: 0,
+          meta_json: kuaConfig
+        };
+
+        if (kuaConfigRowId) {
+          const { error } = await client
+            .from('planner_items')
+            .update(payload)
+            .eq('id', kuaConfigRowId);
+          if (error) throw error;
+        } else {
+          const { data, error } = await client
+            .from('planner_items')
+            .insert([payload])
+            .select()
+            .single();
+          if (error) throw error;
+          if (data) kuaConfigRowId = data.id;
+        }
+
+        renderStages();
+        setSyncStatus('Catatan lokasi tersimpan');
+        showToast('Catatan lokasi KUA & Puskesmas berhasil disimpan!', 'success');
+      } catch (err) {
+        console.error('saveKuaConfig error:', err);
+        showToast('Catatan disimpan lokal (gagal sinkron cloud: ' + err.message + ')', 'warning');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function loadKuaData() {
+      if (!currentUser) return;
+
+      // Load local cache first for instant UX
+      try {
+        const cachedCfg = localStorage.getItem(`mb_kua_config_${currentUser.id}`);
+        if (cachedCfg) kuaConfig = { ...kuaConfig, ...JSON.parse(cachedCfg) };
+        const cachedProg = localStorage.getItem(`mb_kua_progress_${currentUser.id}`);
+        if (cachedProg) kuaProgress = { ...kuaProgress, ...JSON.parse(cachedProg) };
+      } catch (e) {}
+
+      populateConfigToInputs();
+      renderStages();
+
+      try {
+        const client = window.supabaseClient;
+        if (!client) return;
+
+        const { data, error } = await client
+          .from('planner_items')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .in('module_type', ['kua_config', 'kua_progress']);
+
+        if (error) throw error;
+
+        if (Array.isArray(data)) {
+          const cfgRow = data.find(r => r.module_type === 'kua_config');
+          if (cfgRow) {
+            kuaConfigRowId = cfgRow.id;
+            if (cfgRow.meta_json && typeof cfgRow.meta_json === 'object') {
+              kuaConfig = { ...kuaConfig, ...cfgRow.meta_json };
+              localStorage.setItem(`mb_kua_config_${currentUser.id}`, JSON.stringify(kuaConfig));
+            }
+          }
+
+          const progRow = data.find(r => r.module_type === 'kua_progress');
+          if (progRow) {
+            kuaProgressRowId = progRow.id;
+            if (progRow.meta_json && typeof progRow.meta_json === 'object') {
+              kuaProgress = {
+                checked_tasks: Array.isArray(progRow.meta_json.checked_tasks) ? progRow.meta_json.checked_tasks : [],
+                checked_docs: Array.isArray(progRow.meta_json.checked_docs) ? progRow.meta_json.checked_docs : []
+              };
+              localStorage.setItem(`mb_kua_progress_${currentUser.id}`, JSON.stringify(kuaProgress));
+            }
+          }
+        }
+
+        populateConfigToInputs();
+        renderStages();
+      } catch (err) {
+        console.error('loadKuaData error:', err);
+      }
+    }
+
+    async function initPage() {
+      if (!currentUser) return;
+
+      // Sidebar couple & countdown
+      const groom = currentUser.groom_name || currentUser.name?.split(' ')[0] || 'Pria';
+      const bride = currentUser.bride_name || 'Wanita';
+      const nameEl = document.getElementById('sidebar-couple-name');
+      const initEl = document.getElementById('couple-initials');
+      if (nameEl) nameEl.textContent = `${groom} & ${bride}`;
+      if (initEl) initEl.textContent = `${groom.charAt(0)}&${bride.charAt(0)}`;
+
+      startLiveCountdown(currentUser.wedding_date, (cd) => {
+        const pill = document.getElementById('sidebar-countdown-pill');
+        if (pill) pill.textContent = cd.isPast ? 'Acara Selesai' : `${cd.days}h ${cd.hours}j ${cd.minutes}m ${cd.seconds}d`;
+      }, '08:00:00');
+
+      await loadKuaData();
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
