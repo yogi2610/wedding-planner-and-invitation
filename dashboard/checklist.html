@@ -683,8 +683,8 @@
 
     // Toggle Task Status Real-Time dengan Teknik OPTIMISTIC UI UPDATE
     window.toggleTaskStatus = function(id, isChecked) {
-      // 1. Optimistic Update Local State
-      const task = checklists.find(c => c.id === id);
+      // 1. Optimistic Update Local State (gunakan String comparison agar cocok untuk UUID maupun BIGINT/Number)
+      const task = checklists.find(c => String(c.id) === String(id));
       if (task) task.is_completed = isChecked;
 
       // 2. Langsung Ubah Tampilan HTML saat itu juga (0 Detik)
@@ -716,11 +716,12 @@
 
       // 4. Kirim Update ke Supabase di Latar Belakang (Non-Blocking)
       const client = window.supabaseClient;
+      const targetId = task ? task.id : id;
       if (client) {
         client
           .from('planner_checklists')
           .update({ is_completed: isChecked })
-          .eq('id', id)
+          .eq('id', targetId)
           .then(({ error }) => {
             if (error) {
               console.error('Error update checklist di Supabase:', error);

@@ -97,12 +97,13 @@
     <!-- Left: Brand & Return -->
     <div class="flex items-center gap-2 sm:gap-4 min-w-0">
       <a 
+        id="btn-back-dashboard"
         href="/dashboard/index.html" 
         class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition-colors shrink-0"
         title="Kembali ke Dashboard Utama"
       >
         <i data-lucide="arrow-left" class="w-4 h-4"></i>
-        <span class="hidden md:inline">Dashboard</span>
+        <span class="hidden md:inline" id="btn-back-dashboard-text">Dashboard</span>
       </a>
 
       <div class="h-5 w-px bg-slate-800 hidden sm:block"></div>
@@ -115,7 +116,7 @@
         <div class="min-w-0">
           <span class="font-serif text-base sm:text-lg font-bold tracking-tight text-white block leading-none truncate">
             Menikah<span class="text-amber-500">Bersama</span>
-            <span class="hidden sm:inline-block text-[9px] uppercase tracking-widest text-amber-400 font-sans font-bold ml-1 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Studio</span>
+            <span id="studio-badge-label" class="hidden sm:inline-block text-[9px] uppercase tracking-widest text-amber-400 font-sans font-bold ml-1 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Studio</span>
           </span>
           <span class="text-[9px] text-slate-400 font-mono hidden sm:block">menikahbersama.my.id</span>
         </div>
@@ -123,7 +124,7 @@
     </div>
 
     <!-- Center: Slug Editor & Availability -->
-    <div class="hidden lg:flex items-center gap-2 max-w-md w-full px-4">
+    <div id="desktop-slug-container" class="hidden lg:flex items-center gap-2 max-w-md w-full px-4">
       <div class="w-full relative flex items-center bg-slate-800/80 rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-mono">
         <span class="text-slate-400 select-none mr-1 text-[11px]">menikahbersama.my.id/u?slug=</span>
         <input 
@@ -139,6 +140,12 @@
       </div>
     </div>
 
+    <!-- Center (Trial Mode Banner) -->
+    <div id="trial-mode-center-banner" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold">
+      <i data-lucide="wand-2" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+      <span>Mode Trial • Share Link Custom &amp; Publish aktif dengan Lisensi</span>
+    </div>
+
     <!-- Right: Save State, Publish Switch & Actions -->
     <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
       
@@ -149,7 +156,7 @@
       </div>
 
       <!-- Published Toggle -->
-      <label class="flex items-center gap-1.5 sm:gap-2 cursor-pointer bg-slate-800/80 px-2 sm:px-2.5 py-1.5 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors">
+      <label id="publish-toggle-label" class="flex items-center gap-1.5 sm:gap-2 cursor-pointer bg-slate-800/80 px-2 sm:px-2.5 py-1.5 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors">
         <div class="relative inline-flex items-center">
           <input type="checkbox" id="wedding-is-published" class="sr-only peer" onchange="handlePublishToggle(this.checked)">
           <div class="w-8 h-4.5 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-emerald-500"></div>
@@ -167,6 +174,16 @@
         <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
         <span class="hidden md:inline">Buka Tab Baru</span>
       </button>
+
+      <!-- Trial Mode Buy License CTA -->
+      <a
+        id="btn-buy-license-trial"
+        href="/index.html#harga"
+        class="hidden items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-md transition-all"
+      >
+        <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+        <span>Beli Lisensi</span>
+      </a>
 
       <!-- Save Button -->
       <button 
@@ -296,7 +313,7 @@
         </div>
 
         <div class="hidden lg:block px-2 pt-2 border-t border-slate-800 text-center">
-          <a href="/dashboard/index.html" class="block p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300 transition-colors" title="Menu Dashboard">
+          <a id="rail-bottom-home-link" href="/dashboard/index.html" class="block p-2 rounded-lg hover:bg-slate-800 text-slate-500 hover:text-slate-300 transition-colors" title="Menu Dashboard">
             <i data-lucide="layout-grid" class="w-5 h-5 mx-auto"></i>
           </a>
         </div>
@@ -1111,7 +1128,7 @@
           </div>
 
           <!-- Mobile Only: Slug URL Link Editor -->
-          <div class="lg:hidden bg-white p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-2">
+          <div id="mobile-slug-card" class="lg:hidden bg-white p-4 rounded-2xl border border-stone-200/90 shadow-2xs space-y-2">
             <label for="wedding-slug-mobile" class="block text-xs font-bold text-slate-800">Link URL Undangan Anda:</label>
             <div class="flex items-center bg-stone-50 rounded-xl border border-stone-300 px-3 py-2 text-xs font-mono">
               <span class="text-slate-400 select-none mr-1 text-[10px] shrink-0">/u?slug=</span>
@@ -2085,8 +2102,69 @@
       return el ? (el.value !== undefined ? el.value : fallback) : fallback;
     }
 
+    const isTrialMode = new URLSearchParams(window.location.search).get('trial') === 'true';
+    const TRIAL_STORAGE_KEY = 'mb_trial_wedding_state';
+
+    function applyTrialModeUI() {
+      const backBtn = document.getElementById('btn-back-dashboard');
+      const backText = document.getElementById('btn-back-dashboard-text');
+      const railHome = document.getElementById('rail-bottom-home-link');
+      const badgeLabel = document.getElementById('studio-badge-label');
+      const desktopSlug = document.getElementById('desktop-slug-container');
+      const trialBanner = document.getElementById('trial-mode-center-banner');
+      const pubLabel = document.getElementById('publish-toggle-label');
+      const mobileSlug = document.getElementById('mobile-slug-card');
+      const buyBtn = document.getElementById('btn-buy-license-trial');
+      const saveBtn = document.getElementById('btn-save-all-top');
+
+      if (backBtn) {
+        backBtn.href = '/index.html';
+        backBtn.title = 'Kembali ke Beranda';
+      }
+      if (backText) backText.textContent = 'Beranda';
+      if (railHome) {
+        railHome.href = '/index.html';
+        railHome.title = 'Kembali ke Beranda';
+      }
+      if (badgeLabel) badgeLabel.textContent = 'Trial Studio';
+      if (desktopSlug) {
+        desktopSlug.classList.remove('lg:flex');
+        desktopSlug.classList.add('hidden');
+      }
+      if (trialBanner) {
+        trialBanner.classList.remove('hidden');
+        trialBanner.classList.add('hidden', 'lg:flex');
+      }
+      if (pubLabel) pubLabel.classList.add('hidden');
+      if (mobileSlug) mobileSlug.classList.add('hidden');
+      if (buyBtn) {
+        buyBtn.classList.remove('hidden');
+        buyBtn.classList.add('inline-flex');
+      }
+      if (saveBtn) {
+        saveBtn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span class="hidden sm:inline">Simpan Trial</span><span class="sm:hidden">Simpan</span>`;
+      }
+    }
+
+    function persistTrialState() {
+      if (!isTrialMode || typeof buildPreviewPayload !== 'function') return;
+      try {
+        localStorage.setItem(TRIAL_STORAGE_KEY, JSON.stringify(buildPreviewPayload()));
+      } catch (e) {
+        console.warn('Trial localStorage full/skip:', e);
+      }
+    }
+
     // Check Auth
     async function initAuth() {
+      window.uploadWeddingImage = uploadWeddingImage;
+      if (isTrialMode) {
+        currentUser = null;
+        window.getCurrentUser = () => null;
+        applyTrialModeUI();
+        return;
+      }
+
       const userStr = localStorage.getItem(STORAGE_KEYS.USER);
       if (!userStr) {
         window.location.href = '/login.html';
@@ -2094,7 +2172,6 @@
       }
       currentUser = JSON.parse(userStr);
       window.getCurrentUser = () => currentUser;
-      window.uploadWeddingImage = uploadWeddingImage;
     }
 
     // ==========================================
@@ -2137,6 +2214,69 @@
     }
 
     async function loadWeddingData() {
+      if (isTrialMode) {
+        let trialWedding = null;
+        try {
+          const savedRaw = localStorage.getItem(TRIAL_STORAGE_KEY);
+          if (savedRaw) {
+            const parsed = JSON.parse(savedRaw);
+            trialWedding = parsed.wedding || parsed;
+          }
+        } catch (e) {}
+
+        if (!trialWedding) {
+          trialWedding = {
+            id: 'trial-demo',
+            template_id: templatesList[0]?.id || 1,
+            slug: 'trial-preview',
+            groom_nickname: 'Yoga',
+            bride_nickname: 'Anin',
+            groom_fullname: 'Raden Yoga Pratama, S.Kom.',
+            bride_fullname: 'dr. Anindita Kirana Dewi',
+            groom_parents: 'Putra pertama dari Bpk. Bambang Sutrisno & Ibu Sri Rahayu',
+            bride_parents: 'Putri bungsu dari Bpk. H. Ahmad Fauzi & Ibu Hj. Siti Maryam',
+            groom_ig: 'yogapratama',
+            bride_ig: 'aninditakirana',
+            cover_photo: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop&q=80',
+            groom_photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80',
+            bride_photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&auto=format&fit=crop&q=80',
+            akad_date: '2027-10-24',
+            akad_time: '08:00 - 10:00 WIB',
+            akad_venue: 'Masjid Agung Al-Azhar',
+            akad_address: 'Jl. Sisingamangaraja No. 1, Kebayoran Baru, Jakarta Selatan',
+            akad_maps_url: 'https://maps.google.com',
+            resepsi_date: '2027-10-24',
+            resepsi_time: '11:00 - 14:00 WIB',
+            resepsi_venue: 'Grand Ballroom Hotel Mulia',
+            resepsi_address: 'Jl. Asia Afrika Senayan, Jakarta Pusat',
+            resepsi_maps_url: 'https://maps.google.com',
+            quote_text: 'Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram di sampingnya.',
+            quote_source: '(QS. Ar-Rum: 21)',
+            audio_url: 'default',
+            gallery_json: [
+              'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80',
+              'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
+              'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80',
+              'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&auto=format&fit=crop&q=80'
+            ],
+            love_story_json: [
+              { year: '2021', title: 'Pertama Bertemu', story: 'Berawal dari pertemuan tidak sengaja di sebuah seminar nasional di Bandung.', photo_url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&auto=format&fit=crop&q=80' },
+              { year: '2025', title: 'Lamaran Resmi', story: 'Mengikat janji suci di hadapan kedua keluarga besar dengan penuh haru & doa.', photo_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop&q=80' }
+            ],
+            envelopes_json: [
+              { bank: 'BCA', number: '1234567890', holder: 'Yoga Pratama' },
+              { bank: 'Mandiri', number: '0987654321', holder: 'Anindita Kirana' }
+            ],
+            is_published: false,
+            custom_theme_json: customTheme
+          };
+        }
+
+        currentWedding = trialWedding;
+        populateStudioForm(trialWedding);
+        return;
+      }
+
       try {
         const client = window.supabaseClient;
         if (!client || !currentUser) return;
@@ -2488,6 +2628,10 @@
     function updateIframeSrc(slug) {
       const frame = document.getElementById('live-preview-frame');
       if (!frame) return;
+      if (isTrialMode) {
+        frame.src = `/u.html?admin_template_preview=true&preview=true&to=Bpk.+Budi+Santoso+%26+Partner`;
+        return;
+      }
       const url = `/u.html?slug=${slug}&preview=true&to=Bpk.+Budi+Santoso+%26+Partner`;
       frame.src = url;
     }
@@ -2518,14 +2662,12 @@
       });
     }
 
-    function broadcastToIframe(actionType = 'LIVE_PREVIEW_UPDATE') {
-      markAsUnsaved();
-
-      const frame = document.getElementById('live-preview-frame');
+    function buildPreviewPayload() {
       const tpl = templatesList.find(t => t.id === selectedTemplateId);
-      const payload = {
+      return {
         wedding: {
-          slug: getValSafe('wedding-slug'),
+          template_id: selectedTemplateId,
+          slug: getValSafe('wedding-slug') || (isTrialMode ? 'trial-preview' : ''),
           cover_photo: currentWedding?.cover_photo || currentWedding?.custom_theme_json?.cover_photo || null,
           groom_nickname: getValSafe('groom-nickname'),
           groom_fullname: getValSafe('groom-fullname'),
@@ -2558,6 +2700,17 @@
         presetSlug: tpl?.slug || 'minimalist-sage',
         custom_theme_json: customTheme
       };
+    }
+
+    function broadcastToIframe(actionType = 'LIVE_PREVIEW_UPDATE') {
+      markAsUnsaved();
+
+      const frame = document.getElementById('live-preview-frame');
+      const payload = buildPreviewPayload();
+
+      if (isTrialMode) {
+        persistTrialState();
+      }
 
       if (frame && frame.contentWindow) {
         try {
@@ -2904,7 +3057,7 @@
 
       const filePath = `users/${userId}/${cleanKey}_${Date.now()}_${Math.floor(100 + Math.random() * 900)}.${ext}`;
 
-      if (!client || !client.storage) {
+      if (isTrialMode || !client || !client.storage) {
         return new Promise((resolve) => {
           const reader = new FileReader();
           reader.onload = (e) => resolve(e.target.result);
@@ -2934,6 +3087,10 @@
     }
 
     async function persistCustomThemeImmediate() {
+      if (isTrialMode) {
+        persistTrialState();
+        return;
+      }
       if (!currentWedding || !currentUser || !window.supabaseClient) return;
       try {
         await window.supabaseClient
@@ -3621,6 +3778,13 @@
 
       setPhotoPreview(type, url, infoText);
 
+      if (isTrialMode) {
+        broadcastToIframe();
+        const photoLabel = type === 'cover' ? 'Sampul Depan' : (type === 'groom' ? 'Mempelai Pria' : 'Mempelai Wanita');
+        showToast(`✓ Foto ${photoLabel} diterapkan ke Preview Trial!`, 'success');
+        return;
+      }
+
       try {
         localStorage.setItem(STORAGE_KEYS.WEDDING, JSON.stringify(currentWedding));
       } catch (e) {
@@ -3701,6 +3865,13 @@
       setPhotoPreview(type, null);
       const input = document.getElementById(`file-input-${type}`) || document.getElementById(`${type}-photo-file-input`);
       if (input) input.value = '';
+
+      if (isTrialMode) {
+        broadcastToIframe();
+        const photoLabel = type === 'cover' ? 'Sampul' : (type === 'groom' ? 'Pria' : 'Wanita');
+        showToast(`Foto ${photoLabel} dihapus dari Preview Trial.`, 'info');
+        return;
+      }
 
       try {
         localStorage.setItem(STORAGE_KEYS.WEDDING, JSON.stringify(currentWedding));
@@ -4188,31 +4359,37 @@
       }
 
       try {
-        const client = window.supabaseClient;
-        if (!client) throw new Error('Supabase client tidak siap');
+        let audioUrl = '';
+        if (isTrialMode) {
+          audioUrl = URL.createObjectURL(file);
+        } else {
+          const client = window.supabaseClient;
+          if (!client) throw new Error('Supabase client tidak siap');
 
-        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const filePath = `users/${currentUser?.id || 'anon'}/audio_${Date.now()}_${cleanName}`;
+          const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const filePath = `users/${currentUser?.id || 'anon'}/audio_${Date.now()}_${cleanName}`;
 
-        const { data, error } = await client.storage
-          .from('wedding-media')
-          .upload(filePath, file, {
-            contentType: file.type || 'audio/mpeg',
-            upsert: true
-          });
+          const { data, error } = await client.storage
+            .from('wedding-media')
+            .upload(filePath, file, {
+              contentType: file.type || 'audio/mpeg',
+              upsert: true
+            });
 
-        if (error) checkRlsError(error);
+          if (error) checkRlsError(error);
 
-        const { data: publicData } = client.storage
-          .from('wedding-media')
-          .getPublicUrl(filePath);
+          const { data: publicData } = client.storage
+            .from('wedding-media')
+            .getPublicUrl(filePath);
 
-        const audioUrl = publicData.publicUrl;
-        if (audioUrl) sessionUserUploadedUrls.add(audioUrl);
+          audioUrl = publicData.publicUrl;
+          if (audioUrl) sessionUserUploadedUrls.add(audioUrl);
+        }
+
         const audioInput = document.getElementById('audio-url');
         const oldAudioUrl = audioInput?.value?.trim() || null;
         if (audioInput) audioInput.value = audioUrl;
-        await safeDeleteOldUserFile(oldAudioUrl, { newUrl: audioUrl });
+        if (!isTrialMode) await safeDeleteOldUserFile(oldAudioUrl, { newUrl: audioUrl });
         const presetSelect = document.getElementById('preset-audio-select');
         if (presetSelect) presetSelect.value = 'custom';
         document.getElementById('custom-audio-wrapper')?.classList.remove('hidden');
@@ -4347,6 +4524,11 @@
     }
 
     function openLivePreview() {
+      if (isTrialMode) {
+        persistTrialState();
+        livePreviewWindow = window.open(`/u.html?trial=true&preview=true&to=Bpk.+Budi+Santoso+%26+Partner`, 'mb_live_preview');
+        return;
+      }
       const slug = getValSafe('wedding-slug') || currentWedding?.slug || 'preview';
       const url = `/u?slug=${slug}&preview=true&to=Bpk.+Budi+Santoso+%26+Partner`;
       livePreviewWindow = window.open(url, 'mb_live_preview');
@@ -4356,6 +4538,13 @@
     // SAVE ALL CHANGES TO SUPABASE
     // ==========================================
     async function saveWeddingAll() {
+      if (isTrialMode) {
+        persistTrialState();
+        markAsSaved();
+        showToast('✓ Desain Trial tersimpan sementara di browser! Klik "Beli Lisensi" untuk publikasi link undangan custom.', 'success', 4000);
+        return;
+      }
+
       const slug = getValSafe('wedding-slug');
       if (!slug) {
         showToast('Link/slug undangan tidak boleh kosong!', 'warning');
@@ -4482,13 +4671,22 @@
       if (!window.compressImageToWebP) throw new Error('Kompresor WebP belum dimuat');
       const compressed = await window.compressImageToWebP(file, maxWidth, quality);
 
-      const client = window.supabaseClient;
-      if (!client) throw new Error('Supabase client tidak siap');
-
       const origKb = Math.round(compressed.originalSize / 1024);
       const compKb = Math.round(compressed.compressedSize / 1024);
       const percentDiff = Math.round((1 - compKb / Math.max(origKb, 1)) * 100);
       const infoText = `WebP: ${origKb}KB → ${compKb}KB (-${percentDiff}%)`;
+
+      if (isTrialMode) {
+        return {
+          url: compressed.dataUrl,
+          publicUrl: compressed.dataUrl,
+          dataUrl: compressed.dataUrl,
+          infoText: infoText + ' (Trial Preview)'
+        };
+      }
+
+      const client = window.supabaseClient;
+      if (!client) throw new Error('Supabase client tidak siap');
 
       const userId = currentUser?.id || 'guest';
       const cleanFolder = (folder || 'photo').replace(/[^a-z0-9_-]/gi, '');

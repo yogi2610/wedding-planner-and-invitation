@@ -1919,8 +1919,54 @@ class InvitationEngine {
 
     const urlParams = new URLSearchParams(window.location.search);
     const isAdminTemplatePreview = urlParams.get('admin_template_preview') === 'true';
+    const isTrialPreview = urlParams.get('trial') === 'true';
 
-    // 0. Simulasi Data Undangan Lengkap Khusus Master Template Builder Studio Admin & Katalog Landing Page
+    // 0A. Mode Trial Studio (Pengunjung Landing Page dari localStorage)
+    if (isTrialPreview) {
+      try {
+        const trialRaw = localStorage.getItem('mb_trial_wedding_state');
+        if (trialRaw) {
+          const parsed = JSON.parse(trialRaw);
+          const wData = parsed.wedding || parsed;
+          const presetSlug = parsed.presetSlug || 'minimalist-sage';
+          const tplId = wData.template_id;
+
+          try {
+            let query = client.from('templates').select('*');
+            if (tplId) query = query.eq('id', tplId);
+            else query = query.eq('slug', presetSlug);
+            const { data: tpl } = await query.maybeSingle();
+            if (tpl) this.template = tpl;
+          } catch (e) {}
+
+          this.wedding = {
+            ...wData,
+            id: 'admin-preview-sim',
+            slug: 'trial-preview',
+            is_published: true
+          };
+          this.customTheme = wData.custom_theme_json || parsed.custom_theme_json || {};
+          this.guestName = urlParams.get('to') || urlParams.get('dear') || 'Tamu Kehormatan';
+          return true;
+        }
+      } catch (e) {
+        console.warn('Gagal memuat state trial dari localStorage:', e);
+      }
+      // Fallback ke preview simulasi jika localStorage kosong
+      this.wedding = {
+        id: 'admin-preview-sim',
+        slug: 'trial-preview',
+        groom_nickname: 'Yoga',
+        bride_nickname: 'Anin',
+        groom_fullname: 'Raden Yoga Pratama, S.Kom.',
+        bride_fullname: 'dr. Anindita Kirana Dewi',
+        is_published: true
+      };
+      this.guestName = urlParams.get('to') || urlParams.get('dear') || 'Tamu Kehormatan';
+      return true;
+    }
+
+    // 0B. Simulasi Data Undangan Lengkap Khusus Master Template Builder Studio Admin & Katalog Landing Page
     if (isAdminTemplatePreview) {
       const tplId = urlParams.get('tpl_id');
       const tplSlug = urlParams.get('tpl_slug');
