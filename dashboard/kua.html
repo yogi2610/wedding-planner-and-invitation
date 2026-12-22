@@ -454,7 +454,9 @@
         title: 'Urus Surat Pengantar RT / RW',
         subtitle: 'Diurus di wilayah tempat tinggal masing-masing calon pengantin',
         badge: 'Tahap Awal',
-        result: 'Surat Pengantar RT/RW yang sudah di-TTD & Stempel untuk dibawa ke Kantor Kelurahan masing-masing',
+        resultItems: [
+          { id: 's1_res_1', label: 'Surat Pengantar RT/RW yang sudah di-TTD & Stempel untuk dibawa ke Kantor Kelurahan masing-masing' }
+        ],
         docGroups: [
           {
             groupTitle: 'Dokumen yang Disiapkan',
@@ -474,7 +476,10 @@
         subtitle: 'Masing-masing calon pengantin memeriksakan diri di Puskesmas sesuai domisili KTP (disarankan pagi sebelum pukul 11.00 WIB karena ada cek laboratorium)',
         badge: 'Kesehatan & ELSIMIL',
         locationType: 'puskesmas',
-        result: '1) Surat Keterangan Sehat / Sertifikat Layak Nikah (bisa diunduh via aplikasi daerah seperti JakSehat jika tersedia) • 2) Data untuk mengisi ELSIMIL (Elektronik Siap Nikah dan Siap Hamil)',
+        resultItems: [
+          { id: 's2_res_1', label: 'Surat Keterangan Sehat / Sertifikat Layak Nikah (bisa diunduh via aplikasi daerah seperti JakSehat jika tersedia)' },
+          { id: 's2_res_2', label: 'Data untuk mengisi ELSIMIL (Elektronik Siap Nikah dan Siap Hamil)' }
+        ],
         extraInfo: [
           { label: 'Rangkaian Cek CPP (Pria)', text: 'Cek fisik, lab darah lengkap, skrining triple eliminasi (HIV, Sifilis, Hepatitis B), dan konseling pranikah.' },
           { label: 'Rangkaian Cek CPW (Wanita)', text: 'Cek fisik, lab darah lengkap, ukur LILA (Lingkar Lengan Atas), Suntik Tetanus Toxoid (TT/Td), tablet tambah darah (Fe), dan konseling pranikah.' }
@@ -499,7 +504,12 @@
         title: 'Urus Dokumen di Kantor Kelurahan Masing-Masing',
         subtitle: 'Mengurus formulir resmi pengantar nikah model N1 sampai N4 di Kelurahan sesuai KTP masing-masing',
         badge: 'Formulir N1–N4',
-        result: '1) N1 – Pengantar Nikah • 2) N2 – Permohonan Kehendak Nikah • 3) N3 – Persetujuan Calon Pengantin • 4) N4 – Surat Izin Orang Tua',
+        resultItems: [
+          { id: 's3_res_1', label: 'N1 – Pengantar Nikah' },
+          { id: 's3_res_2', label: 'N2 – Permohonan Kehendak Nikah' },
+          { id: 's3_res_3', label: 'N3 – Persetujuan Calon Pengantin' },
+          { id: 's3_res_4', label: 'N4 – Surat Izin Orang Tua' }
+        ],
         docGroups: [
           {
             groupTitle: 'Dokumen yang Dibawa ke Kelurahan',
@@ -522,7 +532,9 @@
         subtitle: 'Wajib jika lokasi akad berbeda kecamatan dengan KTP (PMA No. 20/2019 & PMA No. 30/2024: kewenangan pencatatan & penghulu mengikuti kecamatan tempat akad berlangsung)',
         badge: 'Beda Kecamatan',
         locationType: 'kua_asal',
-        result: 'Surat Rekomendasi Nikah Resmi dari KUA masing-masing kecamatan yang ditujukan ke KUA Lokasi Akad',
+        resultItems: [
+          { id: 's4_res_1', label: 'Surat Rekomendasi Nikah Resmi dari KUA masing-masing kecamatan yang ditujukan ke KUA Lokasi Akad' }
+        ],
         docGroups: [
           {
             groupTitle: 'Dokumen yang Dibawa ke KUA Asal',
@@ -545,7 +557,9 @@
         subtitle: 'Daftar online melalui SIMKAH Kemenag lalu bawa seluruh berkas fisik gabungan ke KUA kecamatan tempat akad nikah dilangsungkan',
         badge: 'SIMKAH & KUA Akad',
         locationType: 'kua_akad',
-        result: 'Izin Nikah dan Pencatatan Resmi di KUA Lokasi Akad',
+        resultItems: [
+          { id: 's5_res_1', label: 'Izin Nikah dan Pencatatan Resmi di KUA Lokasi Akad' }
+        ],
         docGroups: [
           {
             groupTitle: 'Aksi Pendaftaran',
@@ -592,7 +606,9 @@
         subtitle: 'Pelunasan biaya pencatatan (jika akad di luar KUA/jam kerja) melalui kode billing resmi, verifikasi fisik, dan ikut BIMWIN',
         badge: 'PNBP & BIMWIN',
         locationType: 'kua_akad',
-        result: 'Jadwal akad nikah terkonfirmasi & berkas siap untuk penerbitan Buku Nikah pada hari akad',
+        resultItems: [
+          { id: 's6_res_1', label: 'Jadwal akad nikah terkonfirmasi & berkas siap untuk penerbitan Buku Nikah pada hari akad' }
+        ],
         docGroups: [
           {
             groupTitle: 'Tugas & Persyaratan Tahap 6',
@@ -611,7 +627,9 @@
         subtitle: 'Pelaksanaan ijab qabul bersama penghulu KUA Lokasi Akad dan serah terima Buku Nikah resmi',
         badge: 'Hari-H',
         locationType: 'kua_akad',
-        result: 'Akad Nikah Sah Secara Agama & Negara (Buku Nikah Resmi Diterbitkan)',
+        resultItems: [
+          { id: 's7_res_1', label: 'Akad Nikah Sah Secara Agama & Negara (Buku Nikah Resmi Diterbitkan)' }
+        ],
         docGroups: [
           {
             groupTitle: 'Checklist Hari-H',
@@ -624,12 +642,19 @@
       }
     ];
 
+    function getStageAllCheckItems(stage) {
+      const list = [];
+      (stage.docGroups || []).forEach(grp => {
+        (grp.items || []).forEach(it => list.push(it));
+      });
+      (stage.resultItems || []).forEach(it => list.push(it));
+      return list;
+    }
+
     function getAllDocItems() {
       const list = [];
       KUA_STAGES.forEach(st => {
-        st.docGroups.forEach(grp => {
-          grp.items.forEach(it => list.push(it));
-        });
+        getStageAllCheckItems(st).forEach(it => list.push(it));
       });
       return list;
     }
@@ -816,9 +841,23 @@
 
       container.innerHTML = KUA_STAGES.map(stage => {
         const isStageDone = kuaProgress.checked_tasks.includes(stage.id);
-        const stageDocs = stage.docGroups.flatMap(g => g.items);
-        const stageDocsDone = stageDocs.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
+        const stageAllItems = getStageAllCheckItems(stage);
+        const stageDocsDone = stageAllItems.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
         const locBanner = buildLocationBanner(stage.locationType);
+        const resultsHtml = (stage.resultItems || []).map((res, idx) => {
+          const isChecked = kuaProgress.checked_docs.includes(res.id);
+          return `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer select-none ${isChecked ? 'bg-emerald-50/70 border-emerald-200 text-slate-600' : 'bg-white/90 border-rose-200/80 hover:border-rose-300 text-rose-950'}">
+              <input 
+                type="checkbox" 
+                ${isChecked ? 'checked' : ''} 
+                onchange="toggleDocItem('${res.id}')" 
+                class="mt-0.5 rounded border-rose-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+              >
+              <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'font-semibold'}">${(stage.resultItems || []).length > 1 ? `${idx + 1}. ` : ''}${escapeHtml(res.label)}</span>
+            </label>
+          `;
+        }).join('');
 
         const extraHtml = stage.extraInfo ? `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -868,7 +907,7 @@
                     <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isStageDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
                       ${escapeHtml(stage.badge)}
                     </span>
-                    <span class="text-[11px] font-semibold text-slate-500">${stageDocsDone}/${stageDocs.length} berkas siap</span>
+                    <span class="text-[11px] font-semibold text-slate-500">${stageDocsDone}/${stageAllItems.length} item siap</span>
                   </div>
                   <h3 class="font-serif text-xl font-bold text-slate-900">${escapeHtml(stage.title)}</h3>
                   <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(stage.subtitle)}</p>
@@ -891,10 +930,15 @@
               ${extraHtml}
               ${groupsHtml}
 
-              <!-- Hasil Tahapan -->
-              <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200/80 text-xs flex items-start gap-2.5">
-                <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px] shrink-0 mt-0.5">HASIL</span>
-                <p class="text-rose-950 font-semibold leading-relaxed">${escapeHtml(stage.result)}</p>
+              <!-- Hasil Tahapan (List Menurun & Dapat Diceklis) -->
+              <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white font-bold text-[10px] tracking-wider">HASIL YANG DIDAPAT</span>
+                  <span class="text-[11px] font-semibold text-rose-900/70">Centang jika dokumen hasil sudah diterima</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                  ${resultsHtml}
+                </div>
               </div>
             </div>
           </article>
@@ -903,8 +947,8 @@
 
       // Render View 2: Ringkasan Ceklist Dokumen Saja
       docsContainer.innerHTML = KUA_STAGES.map(stage => {
-        const stageDocs = stage.docGroups.flatMap(g => g.items);
-        const stageDocsDone = stageDocs.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
+        const stageAllItems = getStageAllCheckItems(stage);
+        const stageDocsDone = stageAllItems.filter(d => kuaProgress.checked_docs.includes(d.id)).length;
         return `
           <div class="bg-white rounded-3xl border border-stone-200/80 p-5 sm:p-6 space-y-3 shadow-2xs">
             <div class="flex items-center justify-between border-b border-stone-100 pb-3">
@@ -912,22 +956,23 @@
                 <span class="w-7 h-7 rounded-xl bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center">${stage.number}</span>
                 <h3 class="font-serif text-lg font-bold text-slate-900">${escapeHtml(stage.title)}</h3>
               </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${stageDocsDone === stageDocs.length ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-slate-600'}">
-                ${stageDocsDone} / ${stageDocs.length}
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${stageDocsDone === stageAllItems.length ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-slate-600'}">
+                ${stageDocsDone} / ${stageAllItems.length}
               </span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${stageDocs.map(doc => {
+              ${stageAllItems.map(doc => {
                 const isChecked = kuaProgress.checked_docs.includes(doc.id);
+                const isResult = (stage.resultItems || []).some(r => r.id === doc.id);
                 return `
-                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer select-none ${isChecked ? 'bg-emerald-50/60 border-emerald-200 text-slate-500' : 'bg-stone-50/50 border-stone-200 hover:border-amber-300 text-slate-800'}">
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer select-none ${isChecked ? 'bg-emerald-50/60 border-emerald-200 text-slate-500' : (isResult ? 'bg-rose-50/50 border-rose-200 hover:border-rose-300 text-rose-950' : 'bg-stone-50/50 border-stone-200 hover:border-amber-300 text-slate-800')}">
                     <input 
                       type="checkbox" 
                       ${isChecked ? 'checked' : ''} 
                       onchange="toggleDocItem('${doc.id}')" 
                       class="mt-0.5 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                     >
-                    <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'font-medium'}">${escapeHtml(doc.label)}</span>
+                    <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'font-medium'}">${isResult ? '<span class="inline-block px-1.5 py-0.2 rounded bg-rose-600 text-white text-[9px] font-bold mr-1">HASIL</span>' : ''}${escapeHtml(doc.label)}</span>
                   </label>
                 `;
               }).join('')}
@@ -952,6 +997,20 @@
       const idx = kuaProgress.checked_docs.indexOf(docId);
       if (idx >= 0) kuaProgress.checked_docs.splice(idx, 1);
       else kuaProgress.checked_docs.push(docId);
+
+      // Auto-sync "Tandai Selesai" when all checklist items in the stage are checked
+      const ownerStage = KUA_STAGES.find(st => getStageAllCheckItems(st).some(it => it.id === docId));
+      if (ownerStage) {
+        const stageItems = getStageAllCheckItems(ownerStage);
+        const allChecked = stageItems.length > 0 && stageItems.every(it => kuaProgress.checked_docs.includes(it.id));
+        const taskIdx = kuaProgress.checked_tasks.indexOf(ownerStage.id);
+        if (allChecked && taskIdx < 0) {
+          kuaProgress.checked_tasks.push(ownerStage.id);
+        } else if (!allChecked && taskIdx >= 0) {
+          kuaProgress.checked_tasks.splice(taskIdx, 1);
+        }
+      }
+
       renderStages();
       await persistKuaProgress();
     }
